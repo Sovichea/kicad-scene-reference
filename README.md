@@ -50,7 +50,7 @@ python -m pip install -e .
 kicad-reference sources list
 ```
 
-Acquire and extract the registered Board set:
+Acquire and extract the registered board set:
 
 ```sh
 kicad-reference batch \
@@ -156,16 +156,14 @@ The PoC is frozen when:
 6. Unsupported records remain explicit and restricted sources cannot enter a
    public catalog.
 
-Further work should evaluate the production architecture before expanding
-toward 100 boards. The STM32H750 Revision D1 remains a connectivity benchmark
-and a failed layout-quality benchmark; it is not polished in this phase.
+The expanded run now exceeds the original 100-source target. Further work
+should evaluate the production architecture before expanding further or
+publishing a hosted catalog. The STM32H750 Revision D1 remains a connectivity
+benchmark and a failed layout-quality benchmark; it is not polished in this
+phase.
 
 ## License
 
 Repository source code is MIT. Extracted board data inherits the upstream
 board license; see each board summary and the attribution file. Do not publish
 restricted vendor data.
-
-
-
-
