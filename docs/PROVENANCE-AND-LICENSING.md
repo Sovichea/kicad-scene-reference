@@ -16,6 +16,14 @@ Every source in `src/kicad_scene_reference/data/sources.json` records:
 - acquisition status and reason when a source cannot be fetched;
 - expected evidence counts for later validation.
 
+## Promoting a candidate
+
+Candidate manifests under `sources/candidates/` are the discovery input.
+`tools/promote_candidates.py` resolves the current repository commit, downloads
+the exact board file, records SHA-256 and size, applies the license policy and
+rewrites `data/sources.json`. Run it again only with an intentional cache and
+replacement decision; the generated registry is the authoritative pinned set.
+
 ## Reproducing an extraction
 
 1. Fetch the artifact and verify its SHA-256 and declared size.

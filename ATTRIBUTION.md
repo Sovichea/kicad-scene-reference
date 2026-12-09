@@ -1,8 +1,10 @@
 # Source attribution
 
-The initial reference corpus was built from these upstream projects. Each
-board's exact revision, URL and content hash is recorded in
-`src/kicad_scene_reference/data/sources.json` and in its `summary.json`.
+The expanded reference corpus contains 86 public catalog boards and a larger
+local-only validation set. Each board's exact revision, URL, license and
+content hash is recorded in `src/kicad_scene_reference/data/sources.json` and
+in its `summary.json`. The table below lists the initial public families; the
+registry is authoritative for the complete set.
 
 | Source | License | Attribution |
 |---|---|---|
@@ -15,6 +17,8 @@ board's exact revision, URL and content hash is recorded in
 | Antmicro HDMI/MIPI bridge | Apache-2.0 | Antmicro HDMI/MIPI bridge |
 | Olimex iCE40HX1K-EVB | Apache-2.0 | Olimex iCE40HX1K-EVB Rev B |
 | Olimex BB-PWR-8009 | Apache-2.0 | Olimex BB-PWR-8009 Rev A |
+| Additional Antmicro boards | Apache-2.0 / CC-BY-SA-4.0 | Antmicro open hardware projects |
+| Additional Olimex boards | Apache-2.0 / MIT / GPL-3.0 | Olimex open hardware projects |
 
 CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
 

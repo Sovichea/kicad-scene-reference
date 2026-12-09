@@ -1,0 +1,19 @@
+{
+  "schema": "kicad-scene-reference-candidates/1",
+  "name": "final-expansion",
+  "candidates": [
+    {"id": "antmicro-fomu-programmer", "repo": "antmicro/fomu-programmer", "path": "PCB/PCB.PcbDoc", "format": "altium", "manufacturer": "Antmicro", "family": "FPGA", "product": "Fomu programmer", "kind": "reference"},
+    {"id": "antmicro-google-coral-baseboard", "repo": "antmicro/google-coral-baseboard", "path": "PCB/PCB.PcbDoc", "format": "altium", "manufacturer": "Antmicro", "family": "Edge AI", "product": "Google Coral baseboard", "kind": "reference"},
+    {"id": "antmicro-riscv-badge-hw", "repo": "antmicro/riscv-badge-hw", "path": "FE310_Badge/PCB/PCB.PcbDoc", "format": "altium", "manufacturer": "Antmicro", "family": "RISC-V", "product": "RISC-V badge", "kind": "reference"},
+    {"id": "antmicro-zynq-video-board", "repo": "antmicro/zynq-video-board", "path": "PCB/Zynq-Video-Board.PcbDoc", "format": "altium", "manufacturer": "Antmicro", "family": "Zynq", "product": "Zynq video board", "kind": "reference"},
+    {"id": "antmicro-ultrascale-plus-processing-module", "repo": "antmicro/ultrascale-plus-processing-module", "path": "PCB/PCB.PcbDoc", "format": "altium", "manufacturer": "Antmicro", "family": "FPGA", "product": "UltraScale+ processing module", "kind": "reference"},
+    {"id": "antmicro-apalis-smart-vision-baseboard", "repo": "antmicro/apalis-smart-vision-baseboard", "path": "PCB/Apalis-Smart-Vision-Baseboard.PcbDoc", "format": "altium", "manufacturer": "Antmicro", "family": "Vision", "product": "Apalis smart vision baseboard", "kind": "reference"},
+
+    {"id": "olimex-agonlight2", "repo": "OLIMEX/AgonLight2", "path": "HARDWARE/AgonLight2_Rev_B/AgonLight2_Rev_B.kicad_pcb", "manufacturer": "Olimex", "family": "Retro", "product": "AgonLight2", "kind": "reference"},
+    {"id": "olimex-rp2040-pico-pc", "repo": "OLIMEX/RP2040-PICO-PC", "path": "HARDWARE/RP2040-PICO-PC hardware revision D/RP2040-PICO-PC_rev_D.kicad_pcb", "manufacturer": "Olimex", "family": "RP2040", "product": "RP2040-PICO-PC", "kind": "reference"},
+    {"id": "olimex-vga2hdmi", "repo": "OLIMEX/VGA2HDMI", "path": "HARDWARE/VGA2HDMI-REV.C/VGA2HDMI_Rev_C.kicad_pcb", "manufacturer": "Olimex", "family": "Video", "product": "VGA2HDMI", "kind": "reference"},
+    {"id": "olimex-esp32-s3-devkit-lipo", "repo": "OLIMEX/ESP32-S3-DevKit-LiPo", "path": "HARDWARE/ESP32-S3-DevKit-LiPo_Rev_B/ESP32-S3-DevKit-LiPo_Rev_B.kicad_pcb", "manufacturer": "Olimex", "family": "ESP32", "product": "ESP32-S3-DevKit-LiPo", "kind": "reference"},
+    {"id": "olimex-esp32-poe2", "repo": "OLIMEX/ESP32-POE2", "path": "HARDWARE/ESP32-PoE2_Rev_B/ESP32-PoE2_Rev_B.kicad_pcb", "manufacturer": "Olimex", "family": "ESP32", "product": "ESP32-PoE2", "kind": "reference"},
+    {"id": "olimex-rk3328-som-ebv", "repo": "OLIMEX/RK3328-SOM-EBV", "path": "HARDWARE/RK3328-SOM-EVB_Rev-A/RK3328-SOM-EVB_Rev_A.kicad_pcb", "manufacturer": "Olimex", "family": "RK3328", "product": "RK3328 SOM EVB", "kind": "reference"}
+  ]
+}

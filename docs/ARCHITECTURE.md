@@ -38,7 +38,9 @@ The reference package depends on `kicad-scene` but production code in
 ## Data flow
 
 ```text
-sources.json
+sources/candidates/*.json
+  -> promotion (resolve commit, download, hash, license policy)
+  -> sources.json
   -> acquisition (HTTPS/file, hash, size, archive members)
   -> optional KiCad CLI conversion (Eagle/Altium/PADS)
   -> native KiCad importer OR ODB++ importer

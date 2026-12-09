@@ -16,8 +16,9 @@ extraction were proven before catalog or pattern expansion.
 | 8 | Per-group quality metrics and supported exclusions | Complete |
 | 9 | Manifest catalog, compressed package, search and per-board retrieval | Complete |
 | 10 | Self-contained viewer and PNG review aid | Complete |
-| 11 | Ten-board conversion target | 9 validated; MB1381B source blocked |
-| 12 | Freeze PoC and define production evaluation gates | Complete |
+| 11 | Ten-board conversion target | Exceeded: 104 validated boards; MB1381B source blocked |
+| 12 | Automated discovery and promotion to 100+ sources | Complete: 108 pinned sources |
+| 13 | Freeze PoC and define production evaluation gates | Complete |
 
 ## Sequence rationale
 
@@ -30,14 +31,15 @@ extraction were proven before catalog or pattern expansion.
    decoupling groups cannot be inferred from proximity alone.
 4. **Catalog after stable artifacts.** The package manifest pins exact bytes;
    rebuilding before contracts settle would invalidate retrieval evidence.
-5. **Freeze before 100-board expansion.** The PoC accepts explicit unsupported
+5. **Freeze before broad expansion.** The PoC accepts explicit unsupported
    data instead of hiding conversion defects behind volume.
 
 ## Future production stages
 
 1. Obtain a public `kicad-scene` tree-loading API or formalize the guarded
    legacy-normalization boundary.
-2. Add a source discovery and license-review queue for 100+ boards.
+2. Expand the committed candidate manifests and license-review queue beyond
+   the current 108 sources.
 3. Expand ODB++ feature coverage and validate against more manufacturing
    exports, including negative planes and blind/buried drills.
 4. Add Gerber/Excellon geometry-only references with explicit loss of

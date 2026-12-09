@@ -3,11 +3,13 @@
 A searchable engineering reference corpus for PCB placement and routing,
 extracted from professionally designed open hardware boards.
 
-Status: **proof of concept, 2026-12**. Nine boards with verified placement,
-copper evidence, functional-block patterns and a compressed retrieval catalog
-are working. The ST MB1381B conversion target is implemented and documented,
-but its vendor archive is not reachable from this environment; the expected
-MB1381B evidence remains recorded in the source registry and validation plan.
+Status: **expanded proof of concept, 2026-12**. 108 pinned sources are
+registered; 104 available boards have verified placement, copper evidence,
+functional-block patterns and extraction validation; the public catalog
+contains 86 redistributable boards. The ST MB1381B conversion target is
+implemented and documented, but its vendor archive is not reachable from this
+environment; the expected MB1381B evidence remains recorded in the source
+registry and validation plan.
 
 This repository is deliberately separate from `kicad-scene`, analogous to
 `kicad-scene-library`. The core scene, native PCB parser, geometry engine and
@@ -85,8 +87,9 @@ kicad-reference patterns outputs/package antmicro-jetson-nano-baseboard --kind d
 | Source | Path | Status |
 |---|---|---|
 | Native KiCad 5-10 | Direct parser plus in-memory legacy normalization | Validated |
-| Eagle | KiCad CLI import, validated report and native reload | Validated on Arduino Uno |
-| Altium, PADS, CADSTAR, Fabmaster, PCAD, SolidWorks | KiCad CLI import | Adapter present; board-specific validation pending |
+| Eagle | KiCad CLI import, validated report and native reload | Validated on Arduino Uno; three legacy binary Eagle files are explicitly unsupported |
+| Altium | KiCad CLI import, validated report and native reload | Validated on six Antmicro Altium boards |
+| PADS, CADSTAR, Fabmaster, PCAD, SolidWorks | KiCad CLI import | Adapter present; board-specific validation pending |
 | ODB++ | Independent parser for matrix, components, EDA subnets, lines, pads, arcs, surfaces, drills and profile | Validated against KiCad-exported ODB++ |
 | Gerber/Excellon | Geometry-only route not enabled in this PoC | Explicitly unsupported |
 
@@ -113,14 +116,16 @@ See [docs/PROVENANCE-AND-LICENSING.md](docs/PROVENANCE-AND-LICENSING.md).
 
 ## Current PoC results
 
-- 9 public boards acquired, converted or imported, extracted and validated.
-- 1,299 components, 4,643 pads, 25,958 routed tracks and 2,397 vias across
-  the initial batch.
-- 180 functional patterns across 6 pattern kinds.
-- 36.75 MB expanded catalog; 2.18 MB compressed package.
+- 108 pinned sources: 104 available and validated, 3 legacy Eagle files
+  explicitly unsupported, and MB1381B blocked/restricted.
+- 104 verified boards: 10,272 components, 177,141 pads, 180,803 routed
+  tracks, 23,232 vias and 5,349 zones.
+- 1,227 extracted patterns across 7 kinds; 1,096 patterns on 86 public boards.
+- 97 native KiCad, 6 Altium, 4 Eagle and 1 ODB++ source format.
+- 350.6 MB expanded catalog; 16.8 MB compressed package.
 - ICE40 native-vs-ODB++ parity: 0 origin, rotation, side or pad-net mismatches
   over 341 compared pads; 279 vias on both views.
-- 24 deterministic tests pass; optional integration tests pass for ICE40 and
+- 25 deterministic tests pass; optional integration tests pass for ICE40 and
   Uno when the local source cache is configured.
 
 Measured details, commands and limitations are in
@@ -160,6 +165,7 @@ and a failed layout-quality benchmark; it is not polished in this phase.
 Repository source code is MIT. Extracted board data inherits the upstream
 board license; see each board summary and the attribution file. Do not publish
 restricted vendor data.
+
 
 
 

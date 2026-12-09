@@ -131,7 +131,7 @@ def command_acquire(args) -> int:
     cache = Path(args.cache)
     selected = [sources_by_id(registry)[args.source_id]] if args.source_id else [
         item for item in registry.get("sources", [])
-        if item.get("sha256") and (item.get("acquisition") or {}).get("status") not in ("blocked", "manual")
+        if item.get("sha256") and (item.get("acquisition") or {}).get("status") not in ("blocked", "manual", "unsupported")
     ]
     rows = []
     failed = []
@@ -178,6 +178,14 @@ def command_batch(args) -> int:
     results = []
     for source in registry.get("sources", []):
         if args.source and source["id"] not in args.source:
+            continue
+        acquisition = source.get("acquisition") or {}
+        if acquisition.get("status") in ("blocked", "unsupported", "manual"):
+            results.append({
+                "id": source["id"],
+                "status": "skipped",
+                "reason": f"acquisition marked {acquisition['status']}: {acquisition.get('reason', '')}".strip(),
+            })
             continue
         if source.get("sha256") is None:
             results.append({"id": source["id"], "status": "skipped", "reason": "source artifact hash not registered"})

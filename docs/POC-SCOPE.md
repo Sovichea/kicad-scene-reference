@@ -1,6 +1,6 @@
 # PoC scope and stopping criteria
 
-Status: proof of concept frozen after the initial nine-board extraction.
+Status: expanded proof of concept frozen at 104 validated boards and 86 public catalog boards.
 
 ## Objective
 
@@ -44,7 +44,7 @@ service in this phase.
 The PoC stops when all of the following are true:
 
 1. At least eight professional boards have a reproducible source descriptor,
-   content hash and extraction result. **Met: 9.**
+   content hash and extraction result. **Met: 104.**
 2. Component origins, rotations, sides and pad positions pass constructed
    transform tests. **Met.**
 3. At least one board has an independent native-versus-ODB++ parity result.
@@ -65,7 +65,7 @@ The PoC stops when all of the following are true:
 
 | Requirement | Evidence | Status |
 |---|---|---|
-| Reproducible acquisition and provenance | source registry, hashes, fetch reports, provenance in every artifact | Met for 9 public boards |
+| Reproducible acquisition and provenance | source registry, hashes, fetch reports, provenance in every artifact | Met for 104 validated boards; 86 public |
 | Verified component and pad locations | constructed transforms, native/ODB parity, 341 pads compared | Met with documented custom-pad warning |
 | Correct orientation and side transforms | top/bottom round-trip tests, ODB +Y-up conversion, ODB bottom component parity | Met |
 | Verified electrical connectivity | net graph from pads/tracks/vias/zones; ODB EDA subnet mapping; native net comparison | Met for supported records |

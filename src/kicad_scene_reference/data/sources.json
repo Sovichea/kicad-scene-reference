@@ -1,271 +1,2933 @@
 {
+  "revision": "expanded-2026-12",
   "schema": "kicad-scene-reference-sources/1",
-  "revision": "initial-poc",
   "sources": [
     {
-      "id": "arduino-uno-rev3e",
-      "board_id": "arduino-uno-rev3e",
-      "manufacturer": "Arduino",
-      "family": "Uno",
-      "product": "A000066",
-      "revision": "Rev3e",
+      "board_id": "antmicro-ac922-interposer",
+      "commit": "af997fb59a865589dd9897bab7fc26fb82a180d4",
+      "family": "Interposer",
+      "format": "kicad",
+      "id": "antmicro-ac922-interposer",
       "kind": "reference",
-      "format": "eagle",
-      "url": "https://raw.githubusercontent.com/arduino/docs-content/dab66ecbd6ad52cd742da6c19c5b6330a7f2caae/content/hardware/uno/boards/uno-rev3/downloads/A000066-cad-files.zip",
-      "source_page": "https://docs.arduino.cc/hardware/uno-rev3/",
-      "commit": "dab66ecbd6ad52cd742da6c19c5b6330a7f2caae",
-      "sha256": "532b306cb153846eafc0ca9fe991d7a4dfa0c52dcefafa2efeaebf4b845ec820",
-      "size_bytes": 303265,
-      "member": "A000066-cad-files/UNO-TH_Rev3e.brd",
-      "member_sha256": "599de43d9f8a0e1474564f75c732b474fee696529cf7f0cb38ab2511b51261f3",
       "license": {
-        "spdx": "CC-BY-SA-4.0",
-        "name": "Creative Commons Attribution-ShareAlike 4.0 International",
-        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "redistribution": "allowed",
+        "attribution": "Antmicro AC922 interposer",
+        "name": "Apache License 2.0",
         "publish_derived": true,
-        "attribution": "Arduino Uno Rev3e CAD files, Arduino, CC BY-SA 4.0"
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
       },
-      "converter": "kicad-cli pcb import --format eagle",
+      "manufacturer": "Antmicro",
       "notes": [
-        "The source archive is an Eagle board; KiCad import is the validated conversion path.",
-        "The Arduino demo in kicad-scene is a derived mechanical benchmark, not this reference extraction."
-      ]
+        "GitHub path: ac922interposer.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "AC922 interposer",
+      "revision": "main-af997fb",
+      "sha256": "b9649705805ecfde6e1fb1a93d430d991fc29fc148ddf08a9a06a117c4c7e83a",
+      "size_bytes": 150015,
+      "source_page": "https://github.com/antmicro/ac922interposer",
+      "url": "https://raw.githubusercontent.com/antmicro/ac922interposer/af997fb59a865589dd9897bab7fc26fb82a180d4/ac922interposer.kicad_pcb"
     },
     {
-      "id": "antmicro-qomu-dev-board",
-      "board_id": "antmicro-qomu-dev-board",
-      "manufacturer": "Antmicro",
-      "family": "Qomu",
-      "product": "Qomu development board",
-      "revision": "main-73d7716",
-      "kind": "reference",
+      "board_id": "antmicro-alvium-flexible-csi-adapter",
+      "commit": "7c5c0b478f7f18a83ab69071e3e5975728fc81a4",
+      "family": "Camera",
       "format": "kicad",
-      "url": "https://raw.githubusercontent.com/antmicro/qomu-dev-board/73d77165bd394f650a374168129094ee2da821b9/qomu-board.kicad_pcb",
-      "source_page": "https://github.com/antmicro/qomu-dev-board",
-      "commit": "73d77165bd394f650a374168129094ee2da821b9",
-      "sha256": "a5cdd3522637a905e0d927c71ae900cdd139b6e588cde219c54b27423185c415",
-      "size_bytes": 421060,
+      "id": "antmicro-alvium-flexible-csi-adapter",
+      "kind": "reference",
       "license": {
-        "spdx": "CC-BY-SA-4.0",
-        "name": "Creative Commons Attribution-ShareAlike 4.0 International",
-        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "redistribution": "allowed",
+        "attribution": "Antmicro Alvium flexible CSI adapter",
+        "name": "Apache License 2.0",
         "publish_derived": true,
-        "attribution": "Antmicro Qomu development board, CC BY-SA 4.0"
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
       },
+      "manufacturer": "Antmicro",
+      "notes": [
+        "GitHub path: 100mm-single-same-side/antmicro-alvium-flex-csi-adapter_100mm-single-same-side.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "Alvium flexible CSI adapter",
+      "revision": "main-7c5c0b4",
+      "sha256": "957057bc019144ee180f9608075283c9aea5c3463e72d1746769f4c0af6db673",
+      "size_bytes": 219867,
+      "source_page": "https://github.com/antmicro/alvium-flexible-csi-adapter",
+      "url": "https://raw.githubusercontent.com/antmicro/alvium-flexible-csi-adapter/7c5c0b478f7f18a83ab69071e3e5975728fc81a4/100mm-single-same-side/antmicro-alvium-flex-csi-adapter_100mm-single-same-side.kicad_pcb"
+    },
+    {
+      "board_id": "antmicro-apalis-smart-vision-baseboard",
+      "commit": "5879b04fbb608f7b22cdc06da4a45a24ab3f6da2",
+      "family": "Vision",
+      "format": "altium",
+      "id": "antmicro-apalis-smart-vision-baseboard",
+      "kind": "reference",
+      "license": {
+        "attribution": "Antmicro Apalis smart vision baseboard",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Antmicro",
+      "notes": [
+        "GitHub path: PCB/Apalis-Smart-Vision-Baseboard.PcbDoc",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "Apalis smart vision baseboard",
+      "revision": "master-5879b04",
+      "sha256": "ed9d1ea3153cf13a4198687056e43248fa93a439d7e0afb6c86c06e1c079a3b1",
+      "size_bytes": 10979328,
+      "source_page": "https://github.com/antmicro/apalis-smart-vision-baseboard",
+      "url": "https://raw.githubusercontent.com/antmicro/apalis-smart-vision-baseboard/5879b04fbb608f7b22cdc06da4a45a24ab3f6da2/PCB/Apalis-Smart-Vision-Baseboard.PcbDoc"
+    },
+    {
+      "board_id": "antmicro-arty-expansion-board",
+      "commit": "715431bdda7c410146e381fa4a3a8fe375c77611",
+      "family": "FPGA",
+      "format": "kicad",
+      "id": "antmicro-arty-expansion-board",
+      "kind": "reference",
+      "license": {
+        "attribution": "Antmicro Arty A7 expansion board",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Antmicro",
+      "notes": [
+        "GitHub path: arty-a7-expansion.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "Arty A7 expansion board",
+      "revision": "main-715431b",
+      "sha256": "0f4e33c940b14b220f2e12e012166a67d90875bcd5b2f3e5d2a43fba51f858c5",
+      "size_bytes": 1025631,
+      "source_page": "https://github.com/antmicro/arty-expansion-board",
+      "url": "https://raw.githubusercontent.com/antmicro/arty-expansion-board/715431bdda7c410146e381fa4a3a8fe375c77611/arty-a7-expansion.kicad_pcb"
+    },
+    {
+      "board_id": "antmicro-cvbs-mipi-bridge",
+      "commit": "7cbcec2bceaf6e1efd25cce1d73ff4989dfcfe02",
+      "family": "Video",
+      "format": "kicad",
+      "id": "antmicro-cvbs-mipi-bridge",
+      "kind": "reference",
+      "license": {
+        "attribution": "Antmicro CVBS to MIPI bridge",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Antmicro",
+      "notes": [
+        "GitHub path: cvbs-mipi-bridge.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "CVBS to MIPI bridge",
+      "revision": "main-7cbcec2",
+      "sha256": "1c88012c335bfe17c5485c4a1989f4cc62273228fc53cc91af09e2a326bafed5",
+      "size_bytes": 6891002,
+      "source_page": "https://github.com/antmicro/cvbs-mipi-bridge",
+      "url": "https://raw.githubusercontent.com/antmicro/cvbs-mipi-bridge/7cbcec2bceaf6e1efd25cce1d73ff4989dfcfe02/cvbs-mipi-bridge.kicad_pcb"
+    },
+    {
+      "board_id": "antmicro-dc-scm-rot-jumper-card",
+      "commit": "c9ae62e1924d879fc68ec40821711d3e858a50e0",
+      "family": "DC-SCM",
+      "format": "kicad",
+      "id": "antmicro-dc-scm-rot-jumper-card",
+      "kind": "reference",
+      "license": {
+        "attribution": "Antmicro DC-SCM RoT jumper card",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Antmicro",
+      "notes": [
+        "GitHub path: dc-scm-rot-jumper-card.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "DC-SCM RoT jumper card",
+      "revision": "master-c9ae62e",
+      "sha256": "b163f63024c698478903a1cf54efa7dddfdb8d7eadda33e50cb5afb4612ef089",
+      "size_bytes": 270299,
+      "source_page": "https://github.com/antmicro/dc-scm-rot-jumper-card",
+      "url": "https://raw.githubusercontent.com/antmicro/dc-scm-rot-jumper-card/c9ae62e1924d879fc68ec40821711d3e858a50e0/dc-scm-rot-jumper-card.kicad_pcb"
+    },
+    {
+      "board_id": "antmicro-ddr4-spd-breakout",
+      "commit": "1ed9fb8b33fa73aa72a3add3c12b6f1b8b89c881",
+      "family": "DDR4",
+      "format": "kicad",
+      "id": "antmicro-ddr4-spd-breakout",
+      "kind": "reference",
+      "license": {
+        "attribution": "Antmicro DDR4 SPD breakout board",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Antmicro",
+      "notes": [
+        "GitHub path: ddr4-spd-breakout.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "DDR4 SPD breakout board",
+      "revision": "master-1ed9fb8",
+      "sha256": "5e772832b73b4ae989116b489acad8101b6395a7742ba371e96281c9c9f460c0",
+      "size_bytes": 957080,
+      "source_page": "https://github.com/antmicro/ddr4-spd-breakout-board",
+      "url": "https://raw.githubusercontent.com/antmicro/ddr4-spd-breakout-board/1ed9fb8b33fa73aa72a3add3c12b6f1b8b89c881/ddr4-spd-breakout.kicad_pcb"
+    },
+    {
+      "board_id": "antmicro-ddr5-testbed",
+      "commit": "5db9286b45b5ad9b44f2d82230609038476f95b9",
+      "family": "DDR5",
+      "format": "kicad",
+      "id": "antmicro-ddr5-testbed",
+      "kind": "reference",
+      "license": {
+        "attribution": "Antmicro DDR5 testbed",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Antmicro",
+      "notes": [
+        "GitHub path: ddr5-testbed.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "DDR5 testbed",
+      "revision": "main-5db9286",
+      "sha256": "8cfcf156d523abab998d94b9595d539aaae31baa403f0925d38024add8a64610",
+      "size_bytes": 4750638,
+      "source_page": "https://github.com/antmicro/ddr5-testbed",
+      "url": "https://raw.githubusercontent.com/antmicro/ddr5-testbed/5db9286b45b5ad9b44f2d82230609038476f95b9/ddr5-testbed.kicad_pcb"
+    },
+    {
+      "board_id": "antmicro-dual-ipex-csi-interposer",
+      "commit": "6b6bd0af5aafe13c02377d534a23a6373922f350",
+      "family": "Camera",
+      "format": "kicad",
+      "id": "antmicro-dual-ipex-csi-interposer",
+      "kind": "reference",
+      "license": {
+        "attribution": "Antmicro Dual I-PEX CSI interposer",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Antmicro",
+      "notes": [
+        "GitHub path: dual-ipex-csi-interposer.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "Dual I-PEX CSI interposer",
+      "revision": "main-6b6bd0a",
+      "sha256": "aa46f0018b1e73e7af97d4b38f14ad50d19a662bc9bee965c6d24ed69b8b47f7",
+      "size_bytes": 633689,
+      "source_page": "https://github.com/antmicro/dual-ipex-csi-interposer",
+      "url": "https://raw.githubusercontent.com/antmicro/dual-ipex-csi-interposer/6b6bd0af5aafe13c02377d534a23a6373922f350/dual-ipex-csi-interposer.kicad_pcb"
+    },
+    {
+      "board_id": "antmicro-environment-sensor",
+      "commit": "c8761240928e3aeb25eb5d77977b3b764567f9e0",
+      "family": "Environment sensor",
+      "format": "kicad",
+      "id": "antmicro-environment-sensor",
+      "kind": "reference",
+      "license": {
+        "attribution": "Antmicro environment sensor, Apache-2.0",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0"
+      },
+      "manufacturer": "Antmicro",
+      "product": "Environment sensor",
+      "revision": "main-c876124",
+      "sha256": "493b0ee9eb319d68ea5c16f3ffa0dfcabeb585e1d0c35b6c45223b357ea2febc",
+      "size_bytes": 6304983,
+      "source_page": "https://github.com/antmicro/environment-sensor",
+      "url": "https://raw.githubusercontent.com/antmicro/environment-sensor/c8761240928e3aeb25eb5d77977b3b764567f9e0/environment-sensor.kicad_pcb"
+    },
+    {
+      "board_id": "antmicro-flickerless-led-driver",
+      "commit": "9c6c76db2cb172410f9d1948c787443243fbc0d7",
+      "family": "LED",
+      "format": "kicad",
+      "id": "antmicro-flickerless-led-driver",
+      "kind": "reference",
+      "license": {
+        "attribution": "Antmicro Flickerless LED driver",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Antmicro",
+      "notes": [
+        "GitHub path: lz1-led-driver.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "Flickerless LED driver",
+      "revision": "main-9c6c76d",
+      "sha256": "17597d3dd19123aa867f56e9882d0cae803ae94397591576992057e0baf70e06",
+      "size_bytes": 2766704,
+      "source_page": "https://github.com/antmicro/flickerless-led-driver",
+      "url": "https://raw.githubusercontent.com/antmicro/flickerless-led-driver/9c6c76db2cb172410f9d1948c787443243fbc0d7/lz1-led-driver.kicad_pcb"
+    },
+    {
+      "board_id": "antmicro-fmc-sata-adapter",
+      "commit": "866fb1306a17373578b81aa0f960f1993844c409",
+      "family": "FMC",
+      "format": "kicad",
+      "id": "antmicro-fmc-sata-adapter",
+      "kind": "reference",
+      "license": {
+        "attribution": "Antmicro FMC to SATA adapter",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Antmicro",
+      "notes": [
+        "GitHub path: fmc2sata.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "FMC to SATA adapter",
+      "revision": "master-866fb13",
+      "sha256": "f0aaa768b37340fbc0552c2d603aeb4d6c3d9f086ac907ba6a98846542119ec3",
+      "size_bytes": 1889294,
+      "source_page": "https://github.com/antmicro/fmc-sata-adapter",
+      "url": "https://raw.githubusercontent.com/antmicro/fmc-sata-adapter/866fb1306a17373578b81aa0f960f1993844c409/fmc2sata.kicad_pcb"
+    },
+    {
+      "board_id": "antmicro-fomu-programmer",
+      "commit": "fe5e46d752875ad5d965ddb7acefd215c1c1e6ba",
+      "family": "FPGA",
+      "format": "altium",
+      "id": "antmicro-fomu-programmer",
+      "kind": "reference",
+      "license": {
+        "attribution": "Antmicro Fomu programmer",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Antmicro",
+      "notes": [
+        "GitHub path: PCB/PCB.PcbDoc",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "Fomu programmer",
+      "revision": "master-fe5e46d",
+      "sha256": "a56d423b1eec2b557d042b3baed61d01d0d45f8562e49460899fae88e5f695f5",
+      "size_bytes": 3184128,
+      "source_page": "https://github.com/antmicro/fomu-programmer",
+      "url": "https://raw.githubusercontent.com/antmicro/fomu-programmer/fe5e46d752875ad5d965ddb7acefd215c1c1e6ba/PCB/PCB.PcbDoc"
+    },
+    {
+      "board_id": "antmicro-gem-baseboard",
+      "commit": "21fecf7ca824db7bf481671b3e9ed3e44667d78a",
+      "family": "GEM",
+      "format": "kicad",
+      "id": "antmicro-gem-baseboard",
+      "kind": "reference",
+      "license": {
+        "attribution": "Antmicro GEM baseboard",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Antmicro",
+      "notes": [
+        "GitHub path: gem-demo-board.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "GEM baseboard",
+      "revision": "master-21fecf7",
+      "sha256": "d4151fcf9b4ee2159a3e807cf6d04793489bd55c4acee1dda95b41fb8e14c89c",
+      "size_bytes": 1592414,
+      "source_page": "https://github.com/antmicro/gem-baseboard",
+      "url": "https://raw.githubusercontent.com/antmicro/gem-baseboard/21fecf7ca824db7bf481671b3e9ed3e44667d78a/gem-demo-board.kicad_pcb"
+    },
+    {
+      "board_id": "antmicro-gem1-adapter",
+      "commit": "8ad3fbd891b2957791dde75a8a1e3214da2e1492",
+      "family": "GEM",
+      "format": "kicad",
+      "id": "antmicro-gem1-adapter",
+      "kind": "reference",
+      "license": {
+        "attribution": "Antmicro GEM1 adapter",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Antmicro",
+      "notes": [
+        "GitHub path: zglue-gem1-adapter.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "GEM1 adapter",
+      "revision": "master-8ad3fbd",
+      "sha256": "8228f872feb40725c486d9c58e5d62cc2a65da30d904cff2a7bea2900bba3981",
+      "size_bytes": 640535,
+      "source_page": "https://github.com/antmicro/gem1-adapter",
+      "url": "https://raw.githubusercontent.com/antmicro/gem1-adapter/8ad3fbd891b2957791dde75a8a1e3214da2e1492/zglue-gem1-adapter.kicad_pcb"
+    },
+    {
+      "board_id": "antmicro-gem2-adapter",
+      "commit": "fd825b909c102cf4a356239e40a03763ff69a492",
+      "family": "GEM",
+      "format": "kicad",
+      "id": "antmicro-gem2-adapter",
+      "kind": "reference",
+      "license": {
+        "attribution": "Antmicro GEM2 adapter",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Antmicro",
+      "notes": [
+        "GitHub path: gem2-adapter.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "GEM2 adapter",
+      "revision": "master-fd825b9",
+      "sha256": "3ef51f85b148213b09105b9ffd6a330e6b0c4a83ccb44bed9f82b5256923e98a",
+      "size_bytes": 636687,
+      "source_page": "https://github.com/antmicro/gem2-adapter",
+      "url": "https://raw.githubusercontent.com/antmicro/gem2-adapter/fd825b909c102cf4a356239e40a03763ff69a492/gem2-adapter.kicad_pcb"
+    },
+    {
+      "board_id": "antmicro-gmsl-deserializer",
+      "commit": "43d9aad97bb4ee6b41d31b778ddc4b8d0eceaa63",
+      "family": "GMSL",
+      "format": "kicad",
+      "id": "antmicro-gmsl-deserializer",
+      "kind": "reference",
+      "license": {
+        "attribution": "Antmicro GMSL2 deserializer",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Antmicro",
+      "notes": [
+        "GitHub path: gmsl-deserializer.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "GMSL2 deserializer",
+      "revision": "main-43d9aad",
+      "sha256": "85ce074fbe28119dd255a336a26358324c64322e60c6e1279d474e0bc3ce87d2",
+      "size_bytes": 11767996,
+      "source_page": "https://github.com/antmicro/gmsl-deserializer",
+      "url": "https://raw.githubusercontent.com/antmicro/gmsl-deserializer/43d9aad97bb4ee6b41d31b778ddc4b8d0eceaa63/gmsl-deserializer.kicad_pcb"
+    },
+    {
+      "board_id": "antmicro-gmsl-serializer",
+      "commit": "58641df7b331050bbb4456cb4cb73e3975ae9de9",
+      "family": "GMSL",
+      "format": "kicad",
+      "id": "antmicro-gmsl-serializer",
+      "kind": "reference",
+      "license": {
+        "attribution": "Antmicro GMSL2 serializer",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Antmicro",
+      "notes": [
+        "GitHub path: gmsl-serializer.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "GMSL2 serializer",
+      "revision": "main-58641df",
+      "sha256": "74f3ac14070b4a65eb5d290f86022b75b7ed4754e43f27fd3737f03ff016bef6",
+      "size_bytes": 6613276,
+      "source_page": "https://github.com/antmicro/gmsl-serializer",
+      "url": "https://raw.githubusercontent.com/antmicro/gmsl-serializer/58641df7b331050bbb4456cb4cb73e3975ae9de9/gmsl-serializer.kicad_pcb"
+    },
+    {
+      "board_id": "antmicro-google-coral-baseboard",
+      "commit": "1958e554ffe243a874930245e18f2636c58ed1b8",
+      "family": "Edge AI",
+      "format": "altium",
+      "id": "antmicro-google-coral-baseboard",
+      "kind": "reference",
+      "license": {
+        "attribution": "Antmicro Google Coral baseboard",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Antmicro",
+      "notes": [
+        "GitHub path: PCB/PCB.PcbDoc",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "Google Coral baseboard",
+      "revision": "main-1958e55",
+      "sha256": "a6761afe4bb69964f4fd60f21832c80b95b4052871ea4f37bf19a231684c4ec4",
+      "size_bytes": 8836096,
+      "source_page": "https://github.com/antmicro/google-coral-baseboard",
+      "url": "https://raw.githubusercontent.com/antmicro/google-coral-baseboard/1958e554ffe243a874930245e18f2636c58ed1b8/PCB/PCB.PcbDoc"
+    },
+    {
+      "board_id": "antmicro-hdmi-edid-debug-board",
+      "commit": "615be304c1d2a9ef7a1195692e9f67fb8a41cab3",
+      "family": "HDMI",
+      "format": "kicad",
+      "id": "antmicro-hdmi-edid-debug-board",
+      "kind": "reference",
+      "license": {
+        "attribution": "Antmicro HDMI EDID debug board",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Antmicro",
+      "notes": [
+        "GitHub path: hdmi-edid-debug-board.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "HDMI EDID debug board",
+      "revision": "main-615be30",
+      "sha256": "bb547fe1a4ecd7b1a2a3e0a288007219390a17e383a9c659b1bd293997ac3194",
+      "size_bytes": 6119529,
+      "source_page": "https://github.com/antmicro/hdmi-edid-debug-board",
+      "url": "https://raw.githubusercontent.com/antmicro/hdmi-edid-debug-board/615be304c1d2a9ef7a1195692e9f67fb8a41cab3/hdmi-edid-debug-board.kicad_pcb"
+    },
+    {
+      "board_id": "antmicro-hdmi-mipi-bridge",
+      "commit": "6c683289a3191ee6c92cf4f9065ca9b6cb2c0784",
+      "family": "Video bridge",
+      "format": "kicad",
+      "id": "antmicro-hdmi-mipi-bridge",
+      "kind": "reference",
+      "license": {
+        "attribution": "Antmicro HDMI MIPI bridge, Apache-2.0",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0"
+      },
+      "manufacturer": "Antmicro",
+      "product": "HDMI to MIPI bridge",
+      "revision": "main-6c68328",
+      "sha256": "565fee5d249c0389b434458f0e5d21a97d377ae6d861dedfbdf5b4e5d5cd86a8",
+      "size_bytes": 8634620,
+      "source_page": "https://github.com/antmicro/hdmi-mipi-bridge",
+      "url": "https://raw.githubusercontent.com/antmicro/hdmi-mipi-bridge/6c683289a3191ee6c92cf4f9065ca9b6cb2c0784/antmicro-hdmi-mipi-bridge-hw.kicad_pcb"
+    },
+    {
+      "board_id": "antmicro-icicle-hdmi-breakout",
+      "commit": "980f83d361badaf41af262ddb71eb9cb293cdb0d",
+      "family": "HDMI",
+      "format": "kicad",
+      "id": "antmicro-icicle-hdmi-breakout",
+      "kind": "reference",
+      "license": {
+        "attribution": "Antmicro Icicle HDMI breakout",
+        "name": "MIT License",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "MIT",
+        "url": "https://api.github.com/licenses/mit"
+      },
+      "manufacturer": "Antmicro",
+      "notes": [
+        "GitHub path: icicle-hdmi-breakout.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "Icicle HDMI breakout",
+      "revision": "master-980f83d",
+      "sha256": "8eb66d9e2865e8fa73b2347add3d950352a146e5e0978b56fe25f3fc108a16c1",
+      "size_bytes": 461439,
+      "source_page": "https://github.com/antmicro/icicle-hdmi-breakout",
+      "url": "https://raw.githubusercontent.com/antmicro/icicle-hdmi-breakout/980f83d361badaf41af262ddb71eb9cb293cdb0d/icicle-hdmi-breakout.kicad_pcb"
+    },
+    {
+      "board_id": "antmicro-ict-baseboard",
+      "commit": "181d6ed7d2d9dfb358dd2b64046e3debdf4ee9ac",
+      "family": "ICT baseboard",
+      "format": "kicad",
+      "id": "antmicro-ict-baseboard",
+      "kind": "reference",
+      "license": {
+        "attribution": "Antmicro ICT baseboard, Apache-2.0",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0"
+      },
+      "manufacturer": "Antmicro",
+      "product": "FT4232H in-circuit-test baseboard",
+      "revision": "main-181d6ed",
+      "sha256": "d76de363354abeddab36c3c5caa4968446f35a13fb102bb54bfc626a8c905807",
+      "size_bytes": 11315540,
+      "source_page": "https://github.com/antmicro/ict-baseboard",
+      "url": "https://raw.githubusercontent.com/antmicro/ict-baseboard/181d6ed7d2d9dfb358dd2b64046e3debdf4ee9ac/ict-baseboard.kicad_pcb"
+    },
+    {
+      "board_id": "antmicro-jetson-nano-baseboard",
+      "commit": "d8d0b2d71ab4cc4bcdb204a09f78be40d4c8cda3",
+      "family": "Jetson Nano baseboard",
+      "format": "kicad",
+      "id": "antmicro-jetson-nano-baseboard",
+      "kind": "reference",
+      "license": {
+        "attribution": "Antmicro Jetson Nano baseboard, Apache-2.0",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0"
+      },
+      "manufacturer": "Antmicro",
+      "notes": [
+        "Large multilayer board with high-speed interfaces; primary acquisition-scale stress case."
+      ],
+      "product": "Jetson Nano/TX2 NX/Xavier NX baseboard",
+      "revision": "main-d8d0b2d",
+      "sha256": "8fc7b361091f1ab5b2026f65fc0c0ea42e16caa705cd52e63c3c48e6ba887252",
+      "size_bytes": 26870665,
+      "source_page": "https://github.com/antmicro/jetson-nano-baseboard",
+      "url": "https://raw.githubusercontent.com/antmicro/jetson-nano-baseboard/d8d0b2d71ab4cc4bcdb204a09f78be40d4c8cda3/jetson-nano-baseboard.kicad_pcb"
+    },
+    {
+      "board_id": "antmicro-job-storage-expansion",
+      "commit": "ff4f6849db5f23e5d651a9c7f5dddf0064ad2851",
+      "family": "Jetson Orin baseboard",
+      "format": "kicad",
+      "id": "antmicro-job-storage-expansion",
+      "kind": "reference",
+      "license": {
+        "attribution": "Antmicro Jetson Orin storage expansion, Apache-2.0",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0"
+      },
+      "manufacturer": "Antmicro",
+      "product": "Storage expansion",
+      "revision": "main-ff4f684",
+      "sha256": "e4d4e9c1ad49af05a2027e78112fbeed79c4802f272f7aa4f69c3e253db8b349",
+      "size_bytes": 7078401,
+      "source_page": "https://github.com/antmicro/job-storage-expansion",
+      "url": "https://raw.githubusercontent.com/antmicro/job-storage-expansion/ff4f6849db5f23e5d651a9c7f5dddf0064ad2851/jetson-orin-baseboard-storage-expansion.kicad_pcb"
+    },
+    {
+      "board_id": "antmicro-lpddr4-testbed",
+      "commit": "93e67cfc3f267443d9b637073688457e8f5c1f91",
+      "family": "LPDDR4",
+      "format": "kicad",
+      "id": "antmicro-lpddr4-testbed",
+      "kind": "reference",
+      "license": {
+        "attribution": "Antmicro LPDDR4 testbed",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Antmicro",
+      "notes": [
+        "GitHub path: lpddr4-testbed.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "LPDDR4 testbed",
+      "revision": "main-93e67cf",
+      "sha256": "1e8281a7e5eb7cd833e1117264f8766d850b5632610f1fc7b8a90c2d9f7bc792",
+      "size_bytes": 5401885,
+      "source_page": "https://github.com/antmicro/lpddr4-testbed",
+      "url": "https://raw.githubusercontent.com/antmicro/lpddr4-testbed/93e67cfc3f267443d9b637073688457e8f5c1f91/lpddr4-testbed.kicad_pcb"
+    },
+    {
+      "board_id": "antmicro-m2-oculink-adapter",
+      "commit": "067f60727046cd0c0db1d39c51c9396f89f48b65",
+      "family": "PCIe",
+      "format": "kicad",
+      "id": "antmicro-m2-oculink-adapter",
+      "kind": "reference",
+      "license": {
+        "attribution": "Antmicro M.2 OCuLink adapter",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Antmicro",
+      "notes": [
+        "GitHub path: antmicro-m2-oculink-adapter-hw.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "M.2 OCuLink adapter",
+      "revision": "main-067f607",
+      "sha256": "9a6d5edb57d075730ce6091585560d3e0d8e9666fd5e066f07831b49d09bd190",
+      "size_bytes": 1385677,
+      "source_page": "https://github.com/antmicro/m2-oculink-adapter",
+      "url": "https://raw.githubusercontent.com/antmicro/m2-oculink-adapter/067f60727046cd0c0db1d39c51c9396f89f48b65/antmicro-m2-oculink-adapter-hw.kicad_pcb"
+    },
+    {
+      "board_id": "antmicro-m2-pcie-adapter",
+      "commit": "11844f18ce14393043affde9e7aa8d51c0cd3ba7",
+      "family": "M.2",
+      "format": "kicad",
+      "id": "antmicro-m2-pcie-adapter",
+      "kind": "reference",
+      "license": {
+        "attribution": "Antmicro M.2 PCIe adapter",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Antmicro",
+      "notes": [
+        "GitHub path: m2-pcie-adapter.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "M.2 PCIe adapter",
+      "revision": "main-11844f1",
+      "sha256": "36533460dd1e940f87672a101aca968ff0e2cc1687a26e02b32b2177f95414f5",
+      "size_bytes": 1865463,
+      "source_page": "https://github.com/antmicro/m2-pcie-adapter",
+      "url": "https://raw.githubusercontent.com/antmicro/m2-pcie-adapter/11844f18ce14393043affde9e7aa8d51c0cd3ba7/m2-pcie-adapter.kicad_pcb"
+    },
+    {
+      "board_id": "antmicro-m2-smart-iot-module",
+      "commit": "c986781e695ddd2d98287446182a0243d5538d26",
+      "family": "M.2",
+      "format": "kicad",
+      "id": "antmicro-m2-smart-iot-module",
+      "kind": "reference",
+      "license": {
+        "attribution": "Antmicro M.2 smart IoT module",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Antmicro",
+      "notes": [
+        "GitHub path: m2-smart-iot-module.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "M.2 smart IoT module",
+      "revision": "main-c986781",
+      "sha256": "f896ed0bbff4ac861b16cfb62fcc806081172f9eeed8313f13086871a9002b7e",
+      "size_bytes": 3100475,
+      "source_page": "https://github.com/antmicro/m2-smart-iot-module",
+      "url": "https://raw.githubusercontent.com/antmicro/m2-smart-iot-module/c986781e695ddd2d98287446182a0243d5538d26/m2-smart-iot-module.kicad_pcb"
+    },
+    {
+      "board_id": "antmicro-oculink-pcie-adapter",
+      "commit": "6dbb2afa5311c425ac2d3057646f83c626d0f8a2",
+      "family": "PCIe",
+      "format": "kicad",
+      "id": "antmicro-oculink-pcie-adapter",
+      "kind": "reference",
+      "license": {
+        "attribution": "Antmicro OCuLink to PCIe x16 adapter",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Antmicro",
+      "notes": [
+        "GitHub path: oculink-to-pcie-adapter.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "OCuLink to PCIe x16 adapter",
+      "revision": "main-6dbb2af",
+      "sha256": "545e0c2aeb3c701c5146cb7901a6ab53a2cd3c5360562a99f5a465b8707e8967",
+      "size_bytes": 10469640,
+      "source_page": "https://github.com/antmicro/oculink-pcie-adapter",
+      "url": "https://raw.githubusercontent.com/antmicro/oculink-pcie-adapter/6dbb2afa5311c425ac2d3057646f83c626d0f8a2/oculink-to-pcie-adapter.kicad_pcb"
+    },
+    {
+      "board_id": "antmicro-optiga-tpm",
+      "commit": "e708e7fb2e808baee222dfdc8625663d305d759e",
+      "family": "Security",
+      "format": "kicad",
+      "id": "antmicro-optiga-tpm",
+      "kind": "reference",
+      "license": {
+        "attribution": "Antmicro OPTIGA TPM board",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Antmicro",
+      "notes": [
+        "GitHub path: optiga-tpm.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "OPTIGA TPM board",
+      "revision": "main-e708e7f",
+      "sha256": "8076d46188e95aaabdfc27ee8afc47aafe172908516694534634e1740e610632",
+      "size_bytes": 1252368,
+      "source_page": "https://github.com/antmicro/optiga-tpm",
+      "url": "https://raw.githubusercontent.com/antmicro/optiga-tpm/e708e7fb2e808baee222dfdc8625663d305d759e/optiga-tpm.kicad_pcb"
+    },
+    {
+      "board_id": "antmicro-ov5640-dual-camera-board",
+      "commit": "055001427fade37ac5752579b36f8737d5baf7dd",
+      "family": "Camera",
+      "format": "kicad",
+      "id": "antmicro-ov5640-dual-camera-board",
+      "kind": "reference",
+      "license": {
+        "attribution": "Antmicro OV5640 dual camera board",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Antmicro",
+      "notes": [
+        "GitHub path: OV5640-dual-camera-board.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "OV5640 dual camera board",
+      "revision": "main-0550014",
+      "sha256": "ae30733b7799702b6785e3770add6419657614b41b5a14a5b483b7777d7e0366",
+      "size_bytes": 1411267,
+      "source_page": "https://github.com/antmicro/ov5640-dual-camera-board",
+      "url": "https://raw.githubusercontent.com/antmicro/ov5640-dual-camera-board/055001427fade37ac5752579b36f8737d5baf7dd/OV5640-dual-camera-board.kicad_pcb"
+    },
+    {
+      "board_id": "antmicro-ov9281-camera-board",
+      "commit": "ea69666fa06f66a0691e50eebff9356cc2a08e32",
+      "family": "Camera",
+      "format": "kicad",
+      "id": "antmicro-ov9281-camera-board",
+      "kind": "reference",
+      "license": {
+        "attribution": "Antmicro OV9281 dual camera board",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Antmicro",
+      "notes": [
+        "GitHub path: ov9281-dual-camera-board.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "OV9281 dual camera board",
+      "revision": "main-ea69666",
+      "sha256": "9a73c217474afa28fb8cb29f26af0eab4f69481db1f7559e9a1aa26540d7f382",
+      "size_bytes": 5743997,
+      "source_page": "https://github.com/antmicro/ov9281-camera-board",
+      "url": "https://raw.githubusercontent.com/antmicro/ov9281-camera-board/ea69666fa06f66a0691e50eebff9356cc2a08e32/ov9281-dual-camera-board.kicad_pcb"
+    },
+    {
+      "board_id": "antmicro-pdm-microphone-board",
+      "commit": "20813e2bc99f52837a780334b16a30c2afb7644c",
+      "family": "Audio",
+      "format": "kicad",
+      "id": "antmicro-pdm-microphone-board",
+      "kind": "reference",
+      "license": {
+        "attribution": "Antmicro PDM microphone board",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Antmicro",
+      "notes": [
+        "GitHub path: microphone-board.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "PDM microphone board",
+      "revision": "main-20813e2",
+      "sha256": "b8ca2f61207bbf620d56df6a9bdfbb13b9cc89d3d1b16767d0ed725b8a93c9f6",
+      "size_bytes": 729755,
+      "source_page": "https://github.com/antmicro/pdm-microphone-board",
+      "url": "https://raw.githubusercontent.com/antmicro/pdm-microphone-board/20813e2bc99f52837a780334b16a30c2afb7644c/microphone-board.kicad_pcb"
+    },
+    {
+      "board_id": "antmicro-pmod-i3c-driver",
+      "commit": "34ae91fd4dcdcf06fddfb54e5a9414f0b1f7fe70",
+      "family": "I3C",
+      "format": "kicad",
+      "id": "antmicro-pmod-i3c-driver",
+      "kind": "reference",
+      "license": {
+        "attribution": "Antmicro Pmod I3C driver",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Antmicro",
+      "notes": [
+        "GitHub path: pmod-i3c-driver.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "Pmod I3C driver",
+      "revision": "main-34ae91f",
+      "sha256": "a733ca478e1958579b005733b805aa9d917e00e4b4c599f47168b47858607a6f",
+      "size_bytes": 3475044,
+      "source_page": "https://github.com/antmicro/pmod-i3c-driver",
+      "url": "https://raw.githubusercontent.com/antmicro/pmod-i3c-driver/34ae91fd4dcdcf06fddfb54e5a9414f0b1f7fe70/pmod-i3c-driver.kicad_pcb"
+    },
+    {
+      "board_id": "antmicro-pmod-i3c-sensor-board",
+      "commit": "5ee5d34ff918422fe7af59f7ffdc9d4bdabf18a7",
+      "family": "I3C",
+      "format": "kicad",
+      "id": "antmicro-pmod-i3c-sensor-board",
+      "kind": "reference",
+      "license": {
+        "attribution": "Antmicro Pmod I3C sensor board",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Antmicro",
+      "notes": [
+        "GitHub path: pmod-i3c-sensor-board.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "Pmod I3C sensor board",
+      "revision": "main-5ee5d34",
+      "sha256": "46b3d94b4574a698f273c4324e7b5a5bcb1779663b037b6bdecfe43bc2017b74",
+      "size_bytes": 3092547,
+      "source_page": "https://github.com/antmicro/pmod-i3c-sensor-board",
+      "url": "https://raw.githubusercontent.com/antmicro/pmod-i3c-sensor-board/5ee5d34ff918422fe7af59f7ffdc9d4bdabf18a7/pmod-i3c-sensor-board.kicad_pcb"
+    },
+    {
+      "board_id": "antmicro-poe-usb-c-pd-converter",
+      "commit": "f9fdd79ce0428b7c195dcbecbb56e55076da3324",
+      "family": "Power",
+      "format": "kicad",
+      "id": "antmicro-poe-usb-c-pd-converter",
+      "kind": "reference",
+      "license": {
+        "attribution": "Antmicro PoE to USB-C PD converter",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Antmicro",
+      "notes": [
+        "GitHub path: antmicro-poe-to-usbc-pd-adapter.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "PoE to USB-C PD converter",
+      "revision": "main-f9fdd79",
+      "sha256": "16faaeb29795ae603cee465f580b673af53c16102d103f748ec72c782cf61e2b",
+      "size_bytes": 13479038,
+      "source_page": "https://github.com/antmicro/poe-usb-c-pd-converter",
+      "url": "https://raw.githubusercontent.com/antmicro/poe-usb-c-pd-converter/f9fdd79ce0428b7c195dcbecbb56e55076da3324/antmicro-poe-to-usbc-pd-adapter.kicad_pcb"
+    },
+    {
+      "board_id": "antmicro-qomu-dev-board",
+      "commit": "73d77165bd394f650a374168129094ee2da821b9",
+      "family": "Qomu",
+      "format": "kicad",
+      "id": "antmicro-qomu-dev-board",
+      "kind": "reference",
+      "license": {
+        "attribution": "Antmicro Qomu development board, CC BY-SA 4.0",
+        "name": "Creative Commons Attribution-ShareAlike 4.0 International",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "CC-BY-SA-4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "manufacturer": "Antmicro",
       "notes": [
         "Legacy KiCad 5 module/fp_text syntax is normalized in memory.",
         "Six documented copper layers with conventional vias."
-      ]
+      ],
+      "product": "Qomu development board",
+      "revision": "main-73d7716",
+      "sha256": "a5cdd3522637a905e0d927c71ae900cdd139b6e588cde219c54b27423185c415",
+      "size_bytes": 421060,
+      "source_page": "https://github.com/antmicro/qomu-dev-board",
+      "url": "https://raw.githubusercontent.com/antmicro/qomu-dev-board/73d77165bd394f650a374168129094ee2da821b9/qomu-board.kicad_pcb"
     },
     {
-      "id": "antmicro-jetson-nano-baseboard",
-      "board_id": "antmicro-jetson-nano-baseboard",
-      "manufacturer": "Antmicro",
-      "family": "Jetson Nano baseboard",
-      "product": "Jetson Nano/TX2 NX/Xavier NX baseboard",
-      "revision": "main-d8d0b2d",
-      "kind": "reference",
+      "board_id": "antmicro-quickfeather-dev-board",
+      "commit": "0d9464a02326a0a42880fd395301e15f458c54c1",
+      "family": "FPGA",
       "format": "kicad",
-      "url": "https://raw.githubusercontent.com/antmicro/jetson-nano-baseboard/d8d0b2d71ab4cc4bcdb204a09f78be40d4c8cda3/jetson-nano-baseboard.kicad_pcb",
-      "source_page": "https://github.com/antmicro/jetson-nano-baseboard",
-      "commit": "d8d0b2d71ab4cc4bcdb204a09f78be40d4c8cda3",
-      "sha256": "8fc7b361091f1ab5b2026f65fc0c0ea42e16caa705cd52e63c3c48e6ba887252",
-      "size_bytes": 26870665,
+      "id": "antmicro-quickfeather-dev-board",
+      "kind": "reference",
       "license": {
-        "spdx": "Apache-2.0",
-        "name": "Apache License 2.0",
-        "url": "https://www.apache.org/licenses/LICENSE-2.0",
-        "redistribution": "allowed",
+        "attribution": "Antmicro QuickFeather development board",
+        "name": "Creative Commons Attribution Share Alike 4.0 International",
         "publish_derived": true,
-        "attribution": "Antmicro Jetson Nano baseboard, Apache-2.0"
+        "redistribution": "allowed",
+        "spdx": "CC-BY-SA-4.0",
+        "url": "https://api.github.com/licenses/cc-by-sa-4.0"
       },
+      "manufacturer": "Antmicro",
       "notes": [
-        "Large multilayer board with high-speed interfaces; primary acquisition-scale stress case."
-      ]
+        "GitHub path: quickfeather-board.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "QuickFeather development board",
+      "revision": "main-0d9464a",
+      "sha256": "75acfe647abf9bdad269613ad9d7bd75749e51a82cc8d4776ca83bcdb69ffc48",
+      "size_bytes": 5439382,
+      "source_page": "https://github.com/antmicro/quickfeather-dev-board",
+      "url": "https://raw.githubusercontent.com/antmicro/quickfeather-dev-board/0d9464a02326a0a42880fd395301e15f458c54c1/quickfeather-board.kicad_pcb"
     },
     {
-      "id": "antmicro-ict-baseboard",
-      "board_id": "antmicro-ict-baseboard",
-      "manufacturer": "Antmicro",
-      "family": "ICT baseboard",
-      "product": "FT4232H in-circuit-test baseboard",
-      "revision": "main-181d6ed",
-      "kind": "reference",
+      "board_id": "antmicro-raspberry-pi-cm4-csi-adapter",
+      "commit": "c69ae13fbcd7c879f9e21386e9785ea9e6c029dc",
+      "family": "CM4",
       "format": "kicad",
-      "url": "https://raw.githubusercontent.com/antmicro/ict-baseboard/181d6ed7d2d9dfb358dd2b64046e3debdf4ee9ac/ict-baseboard.kicad_pcb",
-      "source_page": "https://github.com/antmicro/ict-baseboard",
-      "commit": "181d6ed7d2d9dfb358dd2b64046e3debdf4ee9ac",
-      "sha256": "d76de363354abeddab36c3c5caa4968446f35a13fb102bb54bfc626a8c905807",
-      "size_bytes": 11315540,
-      "license": {
-        "spdx": "Apache-2.0",
-        "name": "Apache License 2.0",
-        "url": "https://www.apache.org/licenses/LICENSE-2.0",
-        "redistribution": "allowed",
-        "publish_derived": true,
-        "attribution": "Antmicro ICT baseboard, Apache-2.0"
-      }
-    },
-    {
-      "id": "antmicro-environment-sensor",
-      "board_id": "antmicro-environment-sensor",
-      "manufacturer": "Antmicro",
-      "family": "Environment sensor",
-      "product": "Environment sensor",
-      "revision": "main-c876124",
+      "id": "antmicro-raspberry-pi-cm4-csi-adapter",
       "kind": "reference",
-      "format": "kicad",
-      "url": "https://raw.githubusercontent.com/antmicro/environment-sensor/c8761240928e3aeb25eb5d77977b3b764567f9e0/environment-sensor.kicad_pcb",
-      "source_page": "https://github.com/antmicro/environment-sensor",
-      "commit": "c8761240928e3aeb25eb5d77977b3b764567f9e0",
-      "sha256": "493b0ee9eb319d68ea5c16f3ffa0dfcabeb585e1d0c35b6c45223b357ea2febc",
-      "size_bytes": 6304983,
       "license": {
-        "spdx": "Apache-2.0",
+        "attribution": "Antmicro Raspberry Pi CM4 CSI adapter",
         "name": "Apache License 2.0",
-        "url": "https://www.apache.org/licenses/LICENSE-2.0",
-        "redistribution": "allowed",
         "publish_derived": true,
-        "attribution": "Antmicro environment sensor, Apache-2.0"
-      }
-    },
-    {
-      "id": "antmicro-job-storage-expansion",
-      "board_id": "antmicro-job-storage-expansion",
-      "manufacturer": "Antmicro",
-      "family": "Jetson Orin baseboard",
-      "product": "Storage expansion",
-      "revision": "main-ff4f684",
-      "kind": "reference",
-      "format": "kicad",
-      "url": "https://raw.githubusercontent.com/antmicro/job-storage-expansion/ff4f6849db5f23e5d651a9c7f5dddf0064ad2851/jetson-orin-baseboard-storage-expansion.kicad_pcb",
-      "source_page": "https://github.com/antmicro/job-storage-expansion",
-      "commit": "ff4f6849db5f23e5d651a9c7f5dddf0064ad2851",
-      "sha256": "e4d4e9c1ad49af05a2027e78112fbeed79c4802f272f7aa4f69c3e253db8b349",
-      "size_bytes": 7078401,
-      "license": {
+        "redistribution": "allowed",
         "spdx": "Apache-2.0",
-        "name": "Apache License 2.0",
-        "url": "https://www.apache.org/licenses/LICENSE-2.0",
-        "redistribution": "allowed",
-        "publish_derived": true,
-        "attribution": "Antmicro Jetson Orin storage expansion, Apache-2.0"
-      }
-    },
-    {
-      "id": "antmicro-hdmi-mipi-bridge",
-      "board_id": "antmicro-hdmi-mipi-bridge",
-      "manufacturer": "Antmicro",
-      "family": "Video bridge",
-      "product": "HDMI to MIPI bridge",
-      "revision": "main-6c68328",
-      "kind": "reference",
-      "format": "kicad",
-      "url": "https://raw.githubusercontent.com/antmicro/hdmi-mipi-bridge/6c683289a3191ee6c92cf4f9065ca9b6cb2c0784/antmicro-hdmi-mipi-bridge-hw.kicad_pcb",
-      "source_page": "https://github.com/antmicro/hdmi-mipi-bridge",
-      "commit": "6c683289a3191ee6c92cf4f9065ca9b6cb2c0784",
-      "sha256": "565fee5d249c0389b434458f0e5d21a97d377ae6d861dedfbdf5b4e5d5cd86a8",
-      "size_bytes": 8634620,
-      "license": {
-        "spdx": "Apache-2.0",
-        "name": "Apache License 2.0",
-        "url": "https://www.apache.org/licenses/LICENSE-2.0",
-        "redistribution": "allowed",
-        "publish_derived": true,
-        "attribution": "Antmicro HDMI MIPI bridge, Apache-2.0"
-      }
-    },
-    {
-      "id": "olimex-ice40hx1k-evb",
-      "board_id": "olimex-ice40hx1k-evb",
-      "manufacturer": "Olimex",
-      "family": "iCE40",
-      "product": "iCE40HX1K-EVB",
-      "revision": "Rev_B-main-91f3b5a",
-      "kind": "reference",
-      "format": "kicad",
-      "url": "https://raw.githubusercontent.com/OLIMEX/iCE40HX1K-EVB/91f3b5aff50258ddb40c021a21d4fd871633fc80/iCE40HX1K-EVB_Rev_B.kicad_pcb",
-      "source_page": "https://github.com/OLIMEX/iCE40HX1K-EVB",
-      "commit": "91f3b5aff50258ddb40c021a21d4fd871633fc80",
-      "sha256": "18407352cb5c31bc5c93804af764220f158017b8d2e7f2da5585a5155d188ca1",
-      "size_bytes": 859725,
-      "license": {
-        "spdx": "Apache-2.0",
-        "name": "Apache License 2.0",
-        "url": "https://www.apache.org/licenses/LICENSE-2.0",
-        "redistribution": "allowed",
-        "publish_derived": true,
-        "attribution": "Olimex iCE40HX1K-EVB, Apache-2.0"
+        "url": "https://api.github.com/licenses/apache-2.0"
       },
-      "notes": ["Legacy KiCad 4/5 module syntax is normalized in memory."]
+      "manufacturer": "Antmicro",
+      "notes": [
+        "GitHub path: rpi-cm4-csi-adapter.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "Raspberry Pi CM4 CSI adapter",
+      "revision": "master-c69ae13",
+      "sha256": "a6d6f66b2d87f9e4cd6a32723ee2d004df981a21942543e543b2265aeb45ccea",
+      "size_bytes": 337307,
+      "source_page": "https://github.com/antmicro/raspberry-pi-cm4-csi-adapter",
+      "url": "https://raw.githubusercontent.com/antmicro/raspberry-pi-cm4-csi-adapter/c69ae13fbcd7c879f9e21386e9785ea9e6c029dc/rpi-cm4-csi-adapter.kicad_pcb"
     },
     {
-      "id": "olimex-bb-pwr-8009",
-      "board_id": "olimex-bb-pwr-8009",
+      "board_id": "antmicro-riscv-badge-hw",
+      "commit": "ba9a857708928626baf28a787999afedcbb3f27d",
+      "family": "RISC-V",
+      "format": "altium",
+      "id": "antmicro-riscv-badge-hw",
+      "kind": "reference",
+      "license": {
+        "attribution": "Antmicro RISC-V badge",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Antmicro",
+      "notes": [
+        "GitHub path: FE310_Badge/PCB/PCB.PcbDoc",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "RISC-V badge",
+      "revision": "master-ba9a857",
+      "sha256": "3efb2200957952d33f3cf923f500ab8e457e5c5335c777c68b5c528d850a1288",
+      "size_bytes": 7471616,
+      "source_page": "https://github.com/antmicro/riscv-badge-hw",
+      "url": "https://raw.githubusercontent.com/antmicro/riscv-badge-hw/ba9a857708928626baf28a787999afedcbb3f27d/FE310_Badge/PCB/PCB.PcbDoc"
+    },
+    {
+      "board_id": "antmicro-rpi-led-flex-board",
+      "commit": "f3173e1bc9bad25c041942ed070d1fbf81a141f4",
+      "family": "LED",
+      "format": "kicad",
+      "id": "antmicro-rpi-led-flex-board",
+      "kind": "reference",
+      "license": {
+        "attribution": "Antmicro Raspberry Pi LED flex board",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Antmicro",
+      "notes": [
+        "GitHub path: rpi-led-flex-board.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "Raspberry Pi LED flex board",
+      "revision": "master-f3173e1",
+      "sha256": "e59ebe57b3e66b85c65aff7feba4ec67b1a0ee4faaff3fdc7a70767f177b0b78",
+      "size_bytes": 280363,
+      "source_page": "https://github.com/antmicro/rpi-led-flex-board",
+      "url": "https://raw.githubusercontent.com/antmicro/rpi-led-flex-board/f3173e1bc9bad25c041942ed070d1fbf81a141f4/rpi-led-flex-board.kicad_pcb"
+    },
+    {
+      "board_id": "antmicro-scalenode-cm4-baseboard",
+      "commit": "77f5bf281d13e43154cac9645f7cc22a82e56971",
+      "family": "CM4",
+      "format": "kicad",
+      "id": "antmicro-scalenode-cm4-baseboard",
+      "kind": "reference",
+      "license": {
+        "attribution": "Antmicro ScaleNode CM4 baseboard",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Antmicro",
+      "notes": [
+        "GitHub path: scalenode-cm4-baseboard.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "ScaleNode CM4 baseboard",
+      "revision": "main-77f5bf2",
+      "sha256": "e20413ed7ab5184c46a377437e5fd4560ea3920add5019f25e05df479844e5fa",
+      "size_bytes": 9824235,
+      "source_page": "https://github.com/antmicro/scalenode-cm4-baseboard",
+      "url": "https://raw.githubusercontent.com/antmicro/scalenode-cm4-baseboard/77f5bf281d13e43154cac9645f7cc22a82e56971/scalenode-cm4-baseboard.kicad_pcb"
+    },
+    {
+      "board_id": "antmicro-sdi-fiber-adapter",
+      "commit": "e496cd34dfe9626a09184513fb3891cd92e85ed7",
+      "family": "SDI",
+      "format": "kicad",
+      "id": "antmicro-sdi-fiber-adapter",
+      "kind": "reference",
+      "license": {
+        "attribution": "Antmicro SDI fiber adapter",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Antmicro",
+      "notes": [
+        "GitHub path: sdi-fiber-adapter.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "SDI fiber adapter",
+      "revision": "main-e496cd3",
+      "sha256": "6211b74896799c87c2286333ef89d0580885630af414fcad440200b63926b6a8",
+      "size_bytes": 10814638,
+      "source_page": "https://github.com/antmicro/sdi-fiber-adapter",
+      "url": "https://raw.githubusercontent.com/antmicro/sdi-fiber-adapter/e496cd34dfe9626a09184513fb3891cd92e85ed7/sdi-fiber-adapter.kicad_pcb"
+    },
+    {
+      "board_id": "antmicro-signal-integrity-test-board",
+      "commit": "de0b5922c372481bb146cbd1d0a9f3b7e97c124a",
+      "family": "Signal integrity",
+      "format": "kicad",
+      "id": "antmicro-signal-integrity-test-board",
+      "kind": "reference",
+      "license": {
+        "attribution": "Antmicro Signal integrity test board",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Antmicro",
+      "notes": [
+        "GitHub path: si-simulation-test-board.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "Signal integrity test board",
+      "revision": "main-de0b592",
+      "sha256": "ad22910fb65d87b9506a860a2fc9a6ad8ddb0af7743be3a9df40e4edd2c2a318",
+      "size_bytes": 6810488,
+      "source_page": "https://github.com/antmicro/signal-integrity-test-board",
+      "url": "https://raw.githubusercontent.com/antmicro/signal-integrity-test-board/de0b5922c372481bb146cbd1d0a9f3b7e97c124a/si-simulation-test-board.kicad_pcb"
+    },
+    {
+      "board_id": "antmicro-snickerdoodle-hdmi-breakout",
+      "commit": "9db37622e9689cb15c963ae09098debdce183cd1",
+      "family": "HDMI",
+      "format": "kicad",
+      "id": "antmicro-snickerdoodle-hdmi-breakout",
+      "kind": "reference",
+      "license": {
+        "attribution": "Antmicro Snickerdoodle HDMI breakout",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Antmicro",
+      "notes": [
+        "GitHub path: snickerdoodle-hdmi-breakout.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "Snickerdoodle HDMI breakout",
+      "revision": "master-9db3762",
+      "sha256": "bdc23ed404020d90c72e1e561ca735dfd4c5e6565c92144c545e3451a36c2d45",
+      "size_bytes": 550291,
+      "source_page": "https://github.com/antmicro/snickerdoodle-hdmi-breakout",
+      "url": "https://raw.githubusercontent.com/antmicro/snickerdoodle-hdmi-breakout/9db37622e9689cb15c963ae09098debdce183cd1/snickerdoodle-hdmi-breakout.kicad_pcb"
+    },
+    {
+      "board_id": "antmicro-stm32h7-hdmi-board-sodimm",
+      "commit": "27e3ac9968983f236155c288ded30beb1a2d24a1",
+      "family": "STM32H7",
+      "format": "kicad",
+      "id": "antmicro-stm32h7-hdmi-board-sodimm",
+      "kind": "reference",
+      "license": {
+        "attribution": "Antmicro STM32H7 HDMI SO-DIMM module",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Antmicro",
+      "notes": [
+        "GitHub path: stm32h7-hdmi-board-sodimm-module.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "STM32H7 HDMI SO-DIMM module",
+      "revision": "main-27e3ac9",
+      "sha256": "72ba10d7a92f976e731acc248958ac02d0b7b3dbe5e2f5ccbab0b2008803bf3e",
+      "size_bytes": 10455231,
+      "source_page": "https://github.com/antmicro/stm32h7-hdmi-board-sodimm",
+      "url": "https://raw.githubusercontent.com/antmicro/stm32h7-hdmi-board-sodimm/27e3ac9968983f236155c288ded30beb1a2d24a1/stm32h7-hdmi-board-sodimm-module.kicad_pcb"
+    },
+    {
+      "board_id": "antmicro-stm32h7-renode-reference-platform",
+      "commit": "d310559a53ee0968312c8d0c203e4dca83eeb8ea",
+      "family": "STM32H7",
+      "format": "kicad",
+      "id": "antmicro-stm32h7-renode-reference-platform",
+      "kind": "reference",
+      "license": {
+        "attribution": "Antmicro STM32H7 Renode reference platform",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Antmicro",
+      "notes": [
+        "GitHub path: stm32h7-renode-reference-platform.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "STM32H7 Renode reference platform",
+      "revision": "main-d310559",
+      "sha256": "e89f082a3e5c4ae069b00c4471c19659c45bcf4dc312783a2806428ad5ca64d7",
+      "size_bytes": 26160216,
+      "source_page": "https://github.com/antmicro/stm32h7-renode-reference-platform",
+      "url": "https://raw.githubusercontent.com/antmicro/stm32h7-renode-reference-platform/d310559a53ee0968312c8d0c203e4dca83eeb8ea/stm32h7-renode-reference-platform.kicad_pcb"
+    },
+    {
+      "board_id": "antmicro-thunderbolt-pcie-adapter",
+      "commit": "0ae5bbe967dff2b973bcf84522a081cee28a156c",
+      "family": "PCIe",
+      "format": "kicad",
+      "id": "antmicro-thunderbolt-pcie-adapter",
+      "kind": "reference",
+      "license": {
+        "attribution": "Antmicro Thunderbolt PCIe adapter",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Antmicro",
+      "notes": [
+        "GitHub path: thunderbolt-pcie-adapter.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "Thunderbolt PCIe adapter",
+      "revision": "main-0ae5bbe",
+      "sha256": "547136e29d3159e1601139e48ee33c31974cf621d3c3135da898d60227600bd2",
+      "size_bytes": 17889858,
+      "source_page": "https://github.com/antmicro/thunderbolt-pcie-adapter",
+      "url": "https://raw.githubusercontent.com/antmicro/thunderbolt-pcie-adapter/0ae5bbe967dff2b973bcf84522a081cee28a156c/thunderbolt-pcie-adapter.kicad_pcb"
+    },
+    {
+      "board_id": "antmicro-ultrascale-plus-processing-module",
+      "commit": "8e71dc712335f34c49cdd4c68274371a19d75aa1",
+      "family": "FPGA",
+      "format": "altium",
+      "id": "antmicro-ultrascale-plus-processing-module",
+      "kind": "reference",
+      "license": {
+        "attribution": "Antmicro UltraScale+ processing module",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Antmicro",
+      "notes": [
+        "GitHub path: PCB/PCB.PcbDoc",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "UltraScale+ processing module",
+      "revision": "main-8e71dc7",
+      "sha256": "ff214325379f14ffa4d1b3666f03523af7dee9c994c9d9d638f3dc6c142eaf7a",
+      "size_bytes": 13677568,
+      "source_page": "https://github.com/antmicro/ultrascale-plus-processing-module",
+      "url": "https://raw.githubusercontent.com/antmicro/ultrascale-plus-processing-module/8e71dc712335f34c49cdd4c68274371a19d75aa1/PCB/PCB.PcbDoc"
+    },
+    {
+      "board_id": "antmicro-video-signal-booster",
+      "commit": "fd3fc0da35751ee6df3eb3f23c8cff0b6695afe2",
+      "family": "Video",
+      "format": "kicad",
+      "id": "antmicro-video-signal-booster",
+      "kind": "reference",
+      "license": {
+        "attribution": "Antmicro Video signal booster",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Antmicro",
+      "notes": [
+        "GitHub path: video-booster-board.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "Video signal booster",
+      "revision": "master-fd3fc0d",
+      "sha256": "1216d699370de70ac235321072888abb5d56ffcce521ade92a4c296f09891aa1",
+      "size_bytes": 1067686,
+      "source_page": "https://github.com/antmicro/video-signal-booster-board",
+      "url": "https://raw.githubusercontent.com/antmicro/video-signal-booster-board/fd3fc0da35751ee6df3eb3f23c8cff0b6695afe2/video-booster-board.kicad_pcb"
+    },
+    {
+      "board_id": "antmicro-vna-se-probe",
+      "commit": "96d6af354c2ff3c1c5f82fabbc4676161fc8804b",
+      "family": "RF",
+      "format": "kicad",
+      "id": "antmicro-vna-se-probe",
+      "kind": "reference",
+      "license": {
+        "attribution": "Antmicro VNA single-ended probe",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Antmicro",
+      "notes": [
+        "GitHub path: vna-se-probe.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "VNA single-ended probe",
+      "revision": "main-96d6af3",
+      "sha256": "1703354f0982ee26e0a91629fcad54de821e46f6e212e6be69691d9ac053cf97",
+      "size_bytes": 529458,
+      "source_page": "https://github.com/antmicro/vna-se-probe",
+      "url": "https://raw.githubusercontent.com/antmicro/vna-se-probe/96d6af354c2ff3c1c5f82fabbc4676161fc8804b/vna-se-probe.kicad_pcb"
+    },
+    {
+      "board_id": "antmicro-zynq-video-board",
+      "commit": "fb10d6a6b6960906044d4c05b4417c9619c36558",
+      "family": "Zynq",
+      "format": "altium",
+      "id": "antmicro-zynq-video-board",
+      "kind": "reference",
+      "license": {
+        "attribution": "Antmicro Zynq video board",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Antmicro",
+      "notes": [
+        "GitHub path: PCB/Zynq-Video-Board.PcbDoc",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "Zynq video board",
+      "revision": "main-fb10d6a",
+      "sha256": "c73c7d6bf2853b40a4905b5f9b73be115c705458c1cca187140f23bf13ab8995",
+      "size_bytes": 13270528,
+      "source_page": "https://github.com/antmicro/zynq-video-board",
+      "url": "https://raw.githubusercontent.com/antmicro/zynq-video-board/fb10d6a6b6960906044d4c05b4417c9619c36558/PCB/Zynq-Video-Board.PcbDoc"
+    },
+    {
+      "board_id": "arduino-uno-rev3e",
+      "commit": "dab66ecbd6ad52cd742da6c19c5b6330a7f2caae",
+      "converter": "kicad-cli pcb import --format eagle",
+      "family": "Uno",
+      "format": "eagle",
+      "id": "arduino-uno-rev3e",
+      "kind": "reference",
+      "license": {
+        "attribution": "Arduino Uno Rev3e CAD files, Arduino, CC BY-SA 4.0",
+        "name": "Creative Commons Attribution-ShareAlike 4.0 International",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "CC-BY-SA-4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "manufacturer": "Arduino",
+      "member": "A000066-cad-files/UNO-TH_Rev3e.brd",
+      "member_sha256": "599de43d9f8a0e1474564f75c732b474fee696529cf7f0cb38ab2511b51261f3",
+      "notes": [
+        "The source archive is an Eagle board; KiCad import is the validated conversion path.",
+        "The Arduino demo in kicad-scene is a derived mechanical benchmark, not this reference extraction."
+      ],
+      "product": "A000066",
+      "revision": "Rev3e",
+      "sha256": "532b306cb153846eafc0ca9fe991d7a4dfa0c52dcefafa2efeaebf4b845ec820",
+      "size_bytes": 303265,
+      "source_page": "https://docs.arduino.cc/hardware/uno-rev3/",
+      "url": "https://raw.githubusercontent.com/arduino/docs-content/dab66ecbd6ad52cd742da6c19c5b6330a7f2caae/content/hardware/uno/boards/uno-rev3/downloads/A000066-cad-files.zip"
+    },
+    {
+      "board_id": "olimex-a20-can",
+      "commit": "814c949ccf66dcef14b31112e0f52c8be825a527",
+      "family": "CAN",
+      "format": "kicad",
+      "id": "olimex-a20-can",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex A20 CAN board",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
       "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: A20-CAN_Rev_A.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "A20 CAN board",
+      "revision": "master-814c949",
+      "sha256": "00673bedecdea0d9678282e36626ae9ed172931862d05cf0e3978d73e0e1fe59",
+      "size_bytes": 303117,
+      "source_page": "https://github.com/OLIMEX/A20-CAN",
+      "url": "https://raw.githubusercontent.com/OLIMEX/A20-CAN/814c949ccf66dcef14b31112e0f52c8be825a527/A20-CAN_Rev_A.kicad_pcb"
+    },
+    {
+      "board_id": "olimex-a20-can-iso",
+      "commit": "ca00943e6385a4c8b9c4c8e3a69489aa078ce446",
+      "family": "CAN",
+      "format": "kicad",
+      "id": "olimex-a20-can-iso",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex A20 CAN isolated",
+        "name": "Other",
+        "publish_derived": false,
+        "redistribution": "unknown",
+        "spdx": "NOASSERTION",
+        "url": null
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: HARDWARE/A20-CAN-ISO-Rev_B/A20-CAN-ISO_Rev_B.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "A20 CAN isolated",
+      "revision": "master-ca00943",
+      "sha256": "ea1fca3937be4a21ea45d80dcf93cbfd1e5de6bb718fc2896e81291d08f0fec9",
+      "size_bytes": 477930,
+      "source_page": "https://github.com/OLIMEX/A20-CAN-ISO",
+      "url": "https://raw.githubusercontent.com/OLIMEX/A20-CAN-ISO/ca00943e6385a4c8b9c4c8e3a69489aa078ce446/HARDWARE/A20-CAN-ISO-Rev_B/A20-CAN-ISO_Rev_B.kicad_pcb"
+    },
+    {
+      "board_id": "olimex-agonlight2",
+      "commit": "b7f2a21c282813efd8cdf26573eb5126876432a8",
+      "family": "Retro",
+      "format": "kicad",
+      "id": "olimex-agonlight2",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex AgonLight2",
+        "name": "GNU General Public License v3.0",
+        "publish_derived": false,
+        "redistribution": "allowed",
+        "spdx": "GPL-3.0",
+        "url": "https://api.github.com/licenses/gpl-3.0"
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: HARDWARE/AgonLight2_Rev_B/AgonLight2_Rev_B.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "AgonLight2",
+      "revision": "main-b7f2a21",
+      "sha256": "9de838c4f4158f3e0b8a86baad73ab8dc76eb0dc4c81d91df441e75815b39b2d",
+      "size_bytes": 2125113,
+      "source_page": "https://github.com/OLIMEX/AgonLight2",
+      "url": "https://raw.githubusercontent.com/OLIMEX/AgonLight2/b7f2a21c282813efd8cdf26573eb5126876432a8/HARDWARE/AgonLight2_Rev_B/AgonLight2_Rev_B.kicad_pcb"
+    },
+    {
+      "board_id": "olimex-bb-ads1262",
+      "commit": "9f6355028bd39f561dc8089305e6606508a35c3a",
+      "family": "Analog",
+      "format": "kicad",
+      "id": "olimex-bb-ads1262",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex BB-ADS1262 ADC",
+        "name": "GNU General Public License v3.0",
+        "publish_derived": false,
+        "redistribution": "allowed",
+        "spdx": "GPL-3.0",
+        "url": "https://api.github.com/licenses/gpl-3.0"
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: HARDWARE/BB-ADS1262_Rev.A1/BB-ADS1262-Rev.A.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "BB-ADS1262 ADC",
+      "revision": "master-9f63550",
+      "sha256": "812c9ad20dabed9be3b428b46b531bf088dbc793acb160d985d7813d59488d71",
+      "size_bytes": 196403,
+      "source_page": "https://github.com/OLIMEX/BB-ADS1262",
+      "url": "https://raw.githubusercontent.com/OLIMEX/BB-ADS1262/9f6355028bd39f561dc8089305e6606508a35c3a/HARDWARE/BB-ADS1262_Rev.A1/BB-ADS1262-Rev.A.kicad_pcb"
+    },
+    {
+      "board_id": "olimex-bb-ch340t",
+      "commit": "5a938742d46b68978651677682e20d56c27dc8c4",
+      "family": "USB",
+      "format": "kicad",
+      "id": "olimex-bb-ch340t",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex BB-CH340T USB serial",
+        "name": "GNU General Public License v3.0",
+        "publish_derived": false,
+        "redistribution": "allowed",
+        "spdx": "GPL-3.0",
+        "url": "https://api.github.com/licenses/gpl-3.0"
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: HARDWARE/BB-CH340T-Rev.B/bb-ch340t.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "BB-CH340T USB serial",
+      "revision": "master-5a93874",
+      "sha256": "dd60730483be65c1405532ef03d4da6feb6f986e5d7ddc283cff7f3126d89c4c",
+      "size_bytes": 198477,
+      "source_page": "https://github.com/OLIMEX/BB-CH340T",
+      "url": "https://raw.githubusercontent.com/OLIMEX/BB-CH340T/5a938742d46b68978651677682e20d56c27dc8c4/HARDWARE/BB-CH340T-Rev.B/bb-ch340t.kicad_pcb"
+    },
+    {
+      "board_id": "olimex-bb-pwr-3608",
+      "commit": "fbd5d7a62807edf2343c445dd1cd43e81bbbb84e",
+      "family": "Power",
+      "format": "kicad",
+      "id": "olimex-bb-pwr-3608",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex BB-PWR-3608 converter",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: BB-PWR-3608_revA.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "BB-PWR-3608 converter",
+      "revision": "master-fbd5d7a",
+      "sha256": "71024ad4c4fd62cb05c6e1bf0b1daecb1eb90e5b46c51b153ccc6d9373a8729a",
+      "size_bytes": 64054,
+      "source_page": "https://github.com/OLIMEX/BB-PWR-3608",
+      "url": "https://raw.githubusercontent.com/OLIMEX/BB-PWR-3608/fbd5d7a62807edf2343c445dd1cd43e81bbbb84e/BB-PWR-3608_revA.kicad_pcb"
+    },
+    {
+      "board_id": "olimex-bb-pwr-8009",
+      "commit": "7212aa316ec45b24c6625b199ef836c351ad1c37",
       "family": "Breadboard power",
+      "format": "kicad",
+      "id": "olimex-bb-pwr-8009",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex BB-PWR-8009, Apache-2.0",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0"
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "Simple two-layer power board used as a placement/pattern sanity case."
+      ],
       "product": "BB-PWR-8009",
       "revision": "Rev_A-main-7212aa3",
-      "kind": "reference",
-      "format": "kicad",
-      "url": "https://raw.githubusercontent.com/OLIMEX/BB-PWR-8009/7212aa316ec45b24c6625b199ef836c351ad1c37/BB-PWR-8009_revA.kicad_pcb",
-      "source_page": "https://github.com/OLIMEX/BB-PWR-8009",
-      "commit": "7212aa316ec45b24c6625b199ef836c351ad1c37",
       "sha256": "7c0f75262f47fef61f292a0e7cd6cb39160c2e243065b512641f35c8179e4427",
       "size_bytes": 69698,
-      "license": {
-        "spdx": "Apache-2.0",
-        "name": "Apache License 2.0",
-        "url": "https://www.apache.org/licenses/LICENSE-2.0",
-        "redistribution": "allowed",
-        "publish_derived": true,
-        "attribution": "Olimex BB-PWR-8009, Apache-2.0"
-      },
-      "notes": ["Simple two-layer power board used as a placement/pattern sanity case."]
+      "source_page": "https://github.com/OLIMEX/BB-PWR-8009",
+      "url": "https://raw.githubusercontent.com/OLIMEX/BB-PWR-8009/7212aa316ec45b24c6625b199ef836c351ad1c37/BB-PWR-8009_revA.kicad_pcb"
     },
     {
-      "id": "st-mb1381b",
-      "board_id": "st-mb1381b",
-      "manufacturer": "STMicroelectronics",
-      "family": "STM32H745/H750 Discovery",
-      "product": "MB1381B",
-      "revision": "H745XI variant",
+      "board_id": "olimex-bb-pwr-8113",
+      "commit": "60a06fa5f1a5af99f0ab4949a8bc9a0536634ed6",
+      "family": "Power",
+      "format": "kicad",
+      "id": "olimex-bb-pwr-8113",
       "kind": "reference",
-      "format": "odbpp",
-      "url": "https://www.st.com/resource/en/board_manufacturing_specification/mb1381-manufacturing.zip",
-      "altium_url": "https://www.st.com/resource/en/board_manufacturing_specification/mb1381-bdp.zip",
-      "source_page": "https://www.st.com/en/evaluation-tools/stm32h750b-dk.html",
-      "commit": null,
-      "sha256": null,
-      "size_bytes": null,
       "license": {
-        "spdx": "LicenseRef-ST-Proprietary",
-        "name": "ST board design files; public availability does not grant redistribution",
-        "url": "https://www.st.com/en/evaluation-tools/stm32h750b-dk.html",
-        "redistribution": "restricted",
+        "attribution": "Olimex BB-PWR-8113",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: BB-PWR-8113_revA.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "BB-PWR-8113",
+      "revision": "master-60a06fa",
+      "sha256": "f000bffae2c5dd00d69dd0b007a257123f8040a6d237cebc99901583dd8e3f89",
+      "size_bytes": 83233,
+      "source_page": "https://github.com/OLIMEX/BB-PWR-8113",
+      "url": "https://raw.githubusercontent.com/OLIMEX/BB-PWR-8113/60a06fa5f1a5af99f0ab4949a8bc9a0536634ed6/BB-PWR-8113_revA.kicad_pcb"
+    },
+    {
+      "board_id": "olimex-eduardu",
+      "commit": "84b12a3d890595e957b45f00c2eda1bcfea5964b",
+      "family": "Education",
+      "format": "kicad",
+      "id": "olimex-eduardu",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex eduArdu",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: HARDWARE/eduArdu_Rev_B/eduArdu_Rev_B.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "eduArdu",
+      "revision": "master-84b12a3",
+      "sha256": "e6ae55f218a8f8920e0ca38bae47d99623d32d5fa31d126af5c62c0ac38641e5",
+      "size_bytes": 621952,
+      "source_page": "https://github.com/OLIMEX/eduArdu",
+      "url": "https://raw.githubusercontent.com/OLIMEX/eduArdu/84b12a3d890595e957b45f00c2eda1bcfea5964b/HARDWARE/eduArdu_Rev_B/eduArdu_Rev_B.kicad_pcb"
+    },
+    {
+      "board_id": "olimex-esp-prog",
+      "commit": "8dfb3bb217bd9967871e181cad9a7f7fb1343ac5",
+      "family": "ESP",
+      "format": "kicad",
+      "id": "olimex-esp-prog",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex ESP-PROG programmer",
+        "name": "GNU General Public License v3.0",
         "publish_derived": false,
-        "attribution": "STMicroelectronics MB1381B board design files"
+        "redistribution": "allowed",
+        "spdx": "GPL-3.0",
+        "url": "https://api.github.com/licenses/gpl-3.0"
       },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: HARDWARE/ESP-PROG-Rev.C/ESP-PROG_Rev.C.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "ESP-PROG programmer",
+      "revision": "master-8dfb3bb",
+      "sha256": "5bf2ac43c912bfe089efb79cd9c2a15c45c6c2723aead188453499424030fc12",
+      "size_bytes": 127722,
+      "source_page": "https://github.com/OLIMEX/ESP-PROG",
+      "url": "https://raw.githubusercontent.com/OLIMEX/ESP-PROG/8dfb3bb217bd9967871e181cad9a7f7fb1343ac5/HARDWARE/ESP-PROG-Rev.C/ESP-PROG_Rev.C.kicad_pcb"
+    },
+    {
+      "board_id": "olimex-esp32-c5-evb",
+      "commit": "60432de9b1d850da9bc7362a1e400b46761e897d",
+      "family": "ESP32",
+      "format": "kicad",
+      "id": "olimex-esp32-c5-evb",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex ESP32-C5-EVB",
+        "name": "MIT License",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "MIT",
+        "url": "https://api.github.com/licenses/mit"
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: HARDWARE/ESP32-C5-EVB-Rev.A/ESP32-C5-EVB_Rev_A.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "ESP32-C5-EVB",
+      "revision": "main-60432de",
+      "sha256": "d8e1d16a5ee86987b62110f4e7e3b5e078a88dafbc3c8ca8a2e641190d8f1ab1",
+      "size_bytes": 1681669,
+      "source_page": "https://github.com/OLIMEX/ESP32-C5-EVB",
+      "url": "https://raw.githubusercontent.com/OLIMEX/ESP32-C5-EVB/60432de9b1d850da9bc7362a1e400b46761e897d/HARDWARE/ESP32-C5-EVB-Rev.A/ESP32-C5-EVB_Rev_A.kicad_pcb"
+    },
+    {
+      "board_id": "olimex-esp32-devkit-lipo",
+      "commit": "1ebbbb5ceaa84b1d67631d8d542d7f6128c19fc1",
+      "family": "ESP32",
+      "format": "kicad",
+      "id": "olimex-esp32-devkit-lipo",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex ESP32-DevKit-LiPo",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: HARDWARE/ESP32-DevKit-LiPo-Rev.D/ESP32-DevKit-Lipo_Rev_D.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "ESP32-DevKit-LiPo",
+      "revision": "master-1ebbbb5",
+      "sha256": "eb6916c0d523665b694a1fbd38be6568acc2bc03eb46891d0e295c85b6449d73",
+      "size_bytes": 462394,
+      "source_page": "https://github.com/OLIMEX/ESP32-DevKit-LiPo",
+      "url": "https://raw.githubusercontent.com/OLIMEX/ESP32-DevKit-LiPo/1ebbbb5ceaa84b1d67631d8d542d7f6128c19fc1/HARDWARE/ESP32-DevKit-LiPo-Rev.D/ESP32-DevKit-Lipo_Rev_D.kicad_pcb"
+    },
+    {
+      "board_id": "olimex-esp32-gateway",
+      "commit": "d45c9bc8120534b130a4f8bb8fa6cd3dc78e4ea0",
+      "family": "ESP32",
+      "format": "kicad",
+      "id": "olimex-esp32-gateway",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex ESP32-GATEWAY",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: HARDWARE/Hardware revision H/ESP32-GATEWAY_Rev_H.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "ESP32-GATEWAY",
+      "revision": "master-d45c9bc",
+      "sha256": "1dba390f94f88df45d112b59aedfe48d0e45241f82d2483e820cc7aaea7ac725",
+      "size_bytes": 754329,
+      "source_page": "https://github.com/OLIMEX/ESP32-GATEWAY",
+      "url": "https://raw.githubusercontent.com/OLIMEX/ESP32-GATEWAY/d45c9bc8120534b130a4f8bb8fa6cd3dc78e4ea0/HARDWARE/Hardware%20revision%20H/ESP32-GATEWAY_Rev_H.kicad_pcb"
+    },
+    {
+      "board_id": "olimex-esp32-poe",
+      "commit": "deb38a377d50eadb04ddc7118a17a5ae58b1ee53",
+      "family": "ESP32",
+      "format": "kicad",
+      "id": "olimex-esp32-poe",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex ESP32-PoE",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: HARDWARE/ESP32-PoE-hardware-revision-G1/ESP32-PoE_Rev_G1.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "ESP32-PoE",
+      "revision": "master-deb38a3",
+      "sha256": "884f7d308826da7703d7da6ae273f54b5c83102534405d58d47719330040db68",
+      "size_bytes": 803255,
+      "source_page": "https://github.com/OLIMEX/ESP32-POE",
+      "url": "https://raw.githubusercontent.com/OLIMEX/ESP32-POE/deb38a377d50eadb04ddc7118a17a5ae58b1ee53/HARDWARE/ESP32-PoE-hardware-revision-G1/ESP32-PoE_Rev_G1.kicad_pcb"
+    },
+    {
+      "board_id": "olimex-esp32-poe2",
+      "commit": "2298e609769a2bdc516b0e3894ee2901db9fcbaa",
+      "family": "ESP32",
+      "format": "kicad",
+      "id": "olimex-esp32-poe2",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex ESP32-PoE2",
+        "name": "GNU General Public License v3.0",
+        "publish_derived": false,
+        "redistribution": "allowed",
+        "spdx": "GPL-3.0",
+        "url": "https://api.github.com/licenses/gpl-3.0"
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: HARDWARE/ESP32-PoE2_Rev_B/ESP32-PoE2_Rev_B.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "ESP32-PoE2",
+      "revision": "main-2298e60",
+      "sha256": "8f0baf9976b35337475b8cebffeae8ab8a3416c6ace2a2f843e0da4e7254adef",
+      "size_bytes": 3308675,
+      "source_page": "https://github.com/OLIMEX/ESP32-POE2",
+      "url": "https://raw.githubusercontent.com/OLIMEX/ESP32-POE2/2298e609769a2bdc516b0e3894ee2901db9fcbaa/HARDWARE/ESP32-PoE2_Rev_B/ESP32-PoE2_Rev_B.kicad_pcb"
+    },
+    {
+      "board_id": "olimex-esp32-pro",
+      "commit": "4f0251d76ce7a32c4f80ddc5e80c84cca8a69094",
+      "family": "ESP32",
+      "format": "kicad",
+      "id": "olimex-esp32-pro",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex ESP32-PRO",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: HARDWARE/REV-B1/ESP32-PRO_Rev_B1.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "ESP32-PRO",
+      "revision": "master-4f0251d",
+      "sha256": "c4912bd44022aa774f779ca66e9b2fa7bd7fff2a557ad350787f9cfd333d9f08",
+      "size_bytes": 861210,
+      "source_page": "https://github.com/OLIMEX/ESP32-PRO",
+      "url": "https://raw.githubusercontent.com/OLIMEX/ESP32-PRO/4f0251d76ce7a32c4f80ddc5e80c84cca8a69094/HARDWARE/REV-B1/ESP32-PRO_Rev_B1.kicad_pcb"
+    },
+    {
+      "board_id": "olimex-esp32-s3-devkit-lipo",
+      "commit": "98e62ae2b9b1e52448ec585089730defb45ba869",
+      "family": "ESP32",
+      "format": "kicad",
+      "id": "olimex-esp32-s3-devkit-lipo",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex ESP32-S3-DevKit-LiPo",
+        "name": "GNU General Public License v3.0",
+        "publish_derived": false,
+        "redistribution": "allowed",
+        "spdx": "GPL-3.0",
+        "url": "https://api.github.com/licenses/gpl-3.0"
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: HARDWARE/ESP32-S3-DevKit-LiPo_Rev_B/ESP32-S3-DevKit-LiPo_Rev_B.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "ESP32-S3-DevKit-LiPo",
+      "revision": "main-98e62ae",
+      "sha256": "381719f1a1124874a4369bfedebbc98d378fe6abf39d009a775668859eee8cab",
+      "size_bytes": 712831,
+      "source_page": "https://github.com/OLIMEX/ESP32-S3-DevKit-LiPo",
+      "url": "https://raw.githubusercontent.com/OLIMEX/ESP32-S3-DevKit-LiPo/98e62ae2b9b1e52448ec585089730defb45ba869/HARDWARE/ESP32-S3-DevKit-LiPo_Rev_B/ESP32-S3-DevKit-LiPo_Rev_B.kicad_pcb"
+    },
+    {
+      "board_id": "olimex-esp32-sbc-fabgl",
+      "commit": "41d29f087e3ca05e07179c1a1e783370f264df31",
+      "family": "ESP32",
+      "format": "kicad",
+      "id": "olimex-esp32-sbc-fabgl",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex ESP32-SBC-FabGL",
+        "name": "GNU General Public License v3.0",
+        "publish_derived": false,
+        "redistribution": "allowed",
+        "spdx": "GPL-3.0",
+        "url": "https://api.github.com/licenses/gpl-3.0"
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: HARDWARE/Hardware-revision-A/ESP32-SBC-FabGL_Rev_A.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "ESP32-SBC-FabGL",
+      "revision": "main-41d29f0",
+      "sha256": "8e54ce7950b6297430d0f67b0939d289032ba07ec121bdff4f9fd9c5a28c6cf9",
+      "size_bytes": 858671,
+      "source_page": "https://github.com/OLIMEX/ESP32-SBC-FabGL",
+      "url": "https://raw.githubusercontent.com/OLIMEX/ESP32-SBC-FabGL/41d29f087e3ca05e07179c1a1e783370f264df31/HARDWARE/Hardware-revision-A/ESP32-SBC-FabGL_Rev_A.kicad_pcb"
+    },
+    {
       "acquisition": {
-        "status": "blocked",
-        "reason": "vendor ZIP endpoint timed out repeatedly from this environment; the schematic PDF endpoint is reachable",
-        "local_only": true
+        "reason": "KiCad 10 Eagle XML importer rejected the legacy binary .brd",
+        "status": "unsupported"
       },
+      "board_id": "olimex-esp8266-evb",
+      "commit": "02d9c1ef525b9dc7b952d500dbc367b56137ce0e",
+      "family": "ESP8266",
+      "format": "eagle",
+      "id": "olimex-esp8266-evb",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex ESP8266-EVB",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: HARDWARE/ESP8266-EVB/ESP8266-EVB revision A1/ESP8266-EVB_Rev_A1.brd",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "ESP8266-EVB",
+      "revision": "master-02d9c1e",
+      "sha256": "d1b28fac32565aa7add548b0f212adf18dad34c4a549061cbfcb3ce69df26766",
+      "size_bytes": 154217,
+      "source_page": "https://github.com/OLIMEX/ESP8266",
+      "url": "https://raw.githubusercontent.com/OLIMEX/ESP8266/02d9c1ef525b9dc7b952d500dbc367b56137ce0e/HARDWARE/ESP8266-EVB/ESP8266-EVB%20revision%20A1/ESP8266-EVB_Rev_A1.brd"
+    },
+    {
+      "board_id": "olimex-ice40-adc",
+      "commit": "29b29e62b31e05a2605d2c6f48c5753a11c376de",
+      "family": "iCE40",
+      "format": "kicad",
+      "id": "olimex-ice40-adc",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex iCE40-ADC",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: ICE40-ADC_Rev_A.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "iCE40-ADC",
+      "revision": "master-29b29e6",
+      "sha256": "f1cd7bacb77cc34637d6aa332d14c756d6befd9cf169d444086b0bdd328e7efb",
+      "size_bytes": 404501,
+      "source_page": "https://github.com/OLIMEX/iCE40-ADC",
+      "url": "https://raw.githubusercontent.com/OLIMEX/iCE40-ADC/29b29e62b31e05a2605d2c6f48c5753a11c376de/ICE40-ADC_Rev_A.kicad_pcb"
+    },
+    {
+      "board_id": "olimex-ice40-dac",
+      "commit": "b6d07810472baf2f97e0c40a7aba44fa3798ae9b",
+      "family": "iCE40",
+      "format": "kicad",
+      "id": "olimex-ice40-dac",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex iCE40-DAC",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: ICE40-DAC_Rev_A.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "iCE40-DAC",
+      "revision": "master-b6d0781",
+      "sha256": "283fb8ad75406fbeb281be0872090a9f90acde4f63cd3496a503605fb95319da",
+      "size_bytes": 364157,
+      "source_page": "https://github.com/OLIMEX/iCE40-DAC",
+      "url": "https://raw.githubusercontent.com/OLIMEX/iCE40-DAC/b6d07810472baf2f97e0c40a7aba44fa3798ae9b/ICE40-DAC_Rev_A.kicad_pcb"
+    },
+    {
+      "board_id": "olimex-ice40-dio",
+      "commit": "6c8b27b36c55a7c2b59877957e7eb389e367c208",
+      "family": "iCE40",
+      "format": "kicad",
+      "id": "olimex-ice40-dio",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex iCE40-DIO",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: ICE40-DIO_Rev_A.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "iCE40-DIO",
+      "revision": "master-6c8b27b",
+      "sha256": "82a1e7d91157f50c6e5a7e555ef68e674fea94946f1d2c9ad4d7b64c432c80d0",
+      "size_bytes": 526833,
+      "source_page": "https://github.com/OLIMEX/iCE40-DIO",
+      "url": "https://raw.githubusercontent.com/OLIMEX/iCE40-DIO/6c8b27b36c55a7c2b59877957e7eb389e367c208/ICE40-DIO_Rev_A.kicad_pcb"
+    },
+    {
+      "board_id": "olimex-ice40-io",
+      "commit": "3a3b2f184c1ed9bb821931a1c8fdc41a736a2329",
+      "family": "iCE40",
+      "format": "kicad",
+      "id": "olimex-ice40-io",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex iCE40-IO",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: ICE40-IO_Rev_A.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "iCE40-IO",
+      "revision": "master-3a3b2f1",
+      "sha256": "c924ca00d107fc74d9af095677776e7d13434704e5ed94a51aee3e250e562322",
+      "size_bytes": 375257,
+      "source_page": "https://github.com/OLIMEX/iCE40-IO",
+      "url": "https://raw.githubusercontent.com/OLIMEX/iCE40-IO/3a3b2f184c1ed9bb821931a1c8fdc41a736a2329/ICE40-IO_Rev_A.kicad_pcb"
+    },
+    {
+      "board_id": "olimex-ice40hx1k-evb",
+      "commit": "91f3b5aff50258ddb40c021a21d4fd871633fc80",
+      "family": "iCE40",
+      "format": "kicad",
+      "id": "olimex-ice40hx1k-evb",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex iCE40HX1K-EVB, Apache-2.0",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0"
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "Legacy KiCad 4/5 module syntax is normalized in memory."
+      ],
+      "product": "iCE40HX1K-EVB",
+      "revision": "Rev_B-main-91f3b5a",
+      "sha256": "18407352cb5c31bc5c93804af764220f158017b8d2e7f2da5585a5155d188ca1",
+      "size_bytes": 859725,
+      "source_page": "https://github.com/OLIMEX/iCE40HX1K-EVB",
+      "url": "https://raw.githubusercontent.com/OLIMEX/iCE40HX1K-EVB/91f3b5aff50258ddb40c021a21d4fd871633fc80/iCE40HX1K-EVB_Rev_B.kicad_pcb"
+    },
+    {
+      "board_id": "olimex-ice40hx8k-evb",
+      "commit": "dba688dedb3ae08d05e81a0f56a847f155622d21",
+      "family": "iCE40",
+      "format": "kicad",
+      "id": "olimex-ice40hx8k-evb",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex iCE40HX8K-EVB",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: HARDWARE/REV-B/iCE40HX8K-EVB_Rev_B.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "iCE40HX8K-EVB",
+      "revision": "master-dba688d",
+      "sha256": "6810ccf4715e23af209a037592a44c507b0d99f2739a921f9f5a4c52637b728e",
+      "size_bytes": 1773218,
+      "source_page": "https://github.com/OLIMEX/iCE40HX8K-EVB",
+      "url": "https://raw.githubusercontent.com/OLIMEX/iCE40HX8K-EVB/dba688dedb3ae08d05e81a0f56a847f155622d21/HARDWARE/REV-B/iCE40HX8K-EVB_Rev_B.kicad_pcb"
+    },
+    {
+      "board_id": "olimex-lime2-sata",
+      "commit": "85eee9c17ee13af65617d73bdd94de7ec49cfb42",
+      "family": "A20",
+      "format": "kicad",
+      "id": "olimex-lime2-sata",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex Lime2 SATA",
+        "name": "No machine-recognized license",
+        "publish_derived": false,
+        "redistribution": "unknown",
+        "spdx": "NOASSERTION",
+        "url": ""
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: HARDWARE/Lime2-SATA/Lime2-SATA_RevA/Lime2-SATA_RevA.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "Lime2 SATA",
+      "revision": "master-85eee9c",
+      "sha256": "67c02290de86c42e826450119433263b3b4dc97e9bfcdebf798f50b6bd1cf441",
+      "size_bytes": 77146,
+      "source_page": "https://github.com/OLIMEX/OLINUXINO",
+      "url": "https://raw.githubusercontent.com/OLIMEX/OLINUXINO/85eee9c17ee13af65617d73bdd94de7ec49cfb42/HARDWARE/Lime2-SATA/Lime2-SATA_RevA/Lime2-SATA_RevA.kicad_pcb"
+    },
+    {
+      "board_id": "olimex-lora-868-915",
+      "commit": "85fb92fd0220317cd7999c5aa88ecb7bd148f785",
+      "family": "LoRa",
+      "format": "kicad",
+      "id": "olimex-lora-868-915",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex LoRa 868/915 module",
+        "name": "GNU General Public License v3.0",
+        "publish_derived": false,
+        "redistribution": "allowed",
+        "spdx": "GPL-3.0",
+        "url": "https://api.github.com/licenses/gpl-3.0"
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: HARDWARE/LoRa-Rev-C/LoRa_Rev_C.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "LoRa 868/915 module",
+      "revision": "main-85fb92f",
+      "sha256": "6631ca79c4195d7e5afc0ac33071cf432e321bd5913b4bbd6e45466961d89e69",
+      "size_bytes": 174947,
+      "source_page": "https://github.com/OLIMEX/LoRa-868-915",
+      "url": "https://raw.githubusercontent.com/OLIMEX/LoRa-868-915/85fb92fd0220317cd7999c5aa88ecb7bd148f785/HARDWARE/LoRa-Rev-C/LoRa_Rev_C.kicad_pcb"
+    },
+    {
+      "board_id": "olimex-minibot",
+      "commit": "ebf0419795b32a59a2dfd3a6aff0802dccd31dc5",
+      "family": "Robotics",
+      "format": "kicad",
+      "id": "olimex-minibot",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex MiniBot",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: HARDWARE/MiniBot_RevA.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "MiniBot",
+      "revision": "master-ebf0419",
+      "sha256": "d2a7df1ee9e7ad942f98a14ddfbef6430b20669a1adf19b84f4011355a75ab6c",
+      "size_bytes": 150980,
+      "source_page": "https://github.com/OLIMEX/Minibot",
+      "url": "https://raw.githubusercontent.com/OLIMEX/Minibot/ebf0419795b32a59a2dfd3a6aff0802dccd31dc5/HARDWARE/MiniBot_RevA.kicad_pcb"
+    },
+    {
+      "board_id": "olimex-mod-bme280",
+      "commit": "0980411ee673c1f20e52b47e3f987c05577e3fcd",
+      "family": "Sensor",
+      "format": "kicad",
+      "id": "olimex-mod-bme280",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex MOD-BME280 sensor",
+        "name": "GNU General Public License v3.0",
+        "publish_derived": false,
+        "redistribution": "allowed",
+        "spdx": "GPL-3.0",
+        "url": "https://api.github.com/licenses/gpl-3.0"
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: HARDWARE/MOD-BME280-Rev.B/MOD-BME280_RevB.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "MOD-BME280 sensor",
+      "revision": "master-0980411",
+      "sha256": "09de44931d920c064acc1826b408809f325e0120978cf309289dad451785968c",
+      "size_bytes": 46802,
+      "source_page": "https://github.com/OLIMEX/MOD-BME280",
+      "url": "https://raw.githubusercontent.com/OLIMEX/MOD-BME280/0980411ee673c1f20e52b47e3f987c05577e3fcd/HARDWARE/MOD-BME280-Rev.B/MOD-BME280_RevB.kicad_pcb"
+    },
+    {
+      "board_id": "olimex-mod-ir-temp",
+      "commit": "0791313dc5c60e40c4222d1b6760af72cdaf2e49",
+      "family": "Sensor",
+      "format": "kicad",
+      "id": "olimex-mod-ir-temp",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex MOD-IR-TEMP",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: HARDWARE/REV.A/MOD-IR-TEMP_RevA.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "MOD-IR-TEMP",
+      "revision": "master-0791313",
+      "sha256": "540bcd85a4d7d301aab0ee1ed43116fc58d31edddb694f1d176f28ee7412234f",
+      "size_bytes": 31651,
+      "source_page": "https://github.com/OLIMEX/MOD-IR-TEMP",
+      "url": "https://raw.githubusercontent.com/OLIMEX/MOD-IR-TEMP/0791313dc5c60e40c4222d1b6760af72cdaf2e49/HARDWARE/REV.A/MOD-IR-TEMP_RevA.kicad_pcb"
+    },
+    {
+      "board_id": "olimex-mod-lcd2-8rtp",
+      "commit": "fc0f4fef674d5dedef82f0480e5199f7c1e549d4",
+      "family": "Display",
+      "format": "kicad",
+      "id": "olimex-mod-lcd2-8rtp",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex MOD-LCD2.8RTP",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: HARDWARE/SCHEMATICS/Hardware-revision-D/MOD-LCD2.8RTP_Rev_D.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "MOD-LCD2.8RTP",
+      "revision": "master-fc0f4fe",
+      "sha256": "675290eb6adfa16501d5cdb7e9f5fdcd56f46f1bab10b391f20ab055dfa0c2bd",
+      "size_bytes": 653617,
+      "source_page": "https://github.com/OLIMEX/MOD-LCD2.8RTP",
+      "url": "https://raw.githubusercontent.com/OLIMEX/MOD-LCD2.8RTP/fc0f4fef674d5dedef82f0480e5199f7c1e549d4/HARDWARE/SCHEMATICS/Hardware-revision-D/MOD-LCD2.8RTP_Rev_D.kicad_pcb"
+    },
+    {
+      "board_id": "olimex-mod-mpu9150",
+      "commit": "6eb430673ff885007765ddbee873303c38c08ebc",
+      "family": "Sensor",
+      "format": "kicad",
+      "id": "olimex-mod-mpu9150",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex MOD-MPU9150",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: HARDWARE/MOD-MPU9150-Rev.A/mod-mpu9150.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "MOD-MPU9150",
+      "revision": "master-6eb4306",
+      "sha256": "dec437663b9ff2b7d969d2853876c6f67651b40238ab998ffb3d44b763a000ac",
+      "size_bytes": 124511,
+      "source_page": "https://github.com/OLIMEX/MOD-MPU9150",
+      "url": "https://raw.githubusercontent.com/OLIMEX/MOD-MPU9150/6eb430673ff885007765ddbee873303c38c08ebc/HARDWARE/MOD-MPU9150-Rev.A/mod-mpu9150.kicad_pcb"
+    },
+    {
+      "board_id": "olimex-mod-oled-128x64",
+      "commit": "56f31fed6ac9ecaf077a48bf09ad2d8f7bc07fa8",
+      "family": "Display",
+      "format": "kicad",
+      "id": "olimex-mod-oled-128x64",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex MOD-OLED-128x64",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: HARDWARE/MOD-OLED-128x64_Rev.A/mod-oled-128x64.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "MOD-OLED-128x64",
+      "revision": "master-56f31fe",
+      "sha256": "405a8ba55bafc8fe75c60eabb1fccf36e216080077f1e4d93f74799718eed703",
+      "size_bytes": 78814,
+      "source_page": "https://github.com/OLIMEX/MOD-OLED-128x64",
+      "url": "https://raw.githubusercontent.com/OLIMEX/MOD-OLED-128x64/56f31fed6ac9ecaf077a48bf09ad2d8f7bc07fa8/HARDWARE/MOD-OLED-128x64_Rev.A/mod-oled-128x64.kicad_pcb"
+    },
+    {
+      "board_id": "olimex-mod-rtc2",
+      "commit": "747d9a6876f4509753c41697189dabfbc9e5e502",
+      "family": "RTC",
+      "format": "kicad",
+      "id": "olimex-mod-rtc2",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex MOD-RTC2",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: Hardware/MOD-RTC2-A/MOD-RTC2_Rev_A.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "MOD-RTC2",
+      "revision": "master-747d9a6",
+      "sha256": "232a06469cda3fd99ef15faeb92dac6554daaa9a985ab39ef388131d79990cf3",
+      "size_bytes": 54250,
+      "source_page": "https://github.com/OLIMEX/MOD-RTC2",
+      "url": "https://raw.githubusercontent.com/OLIMEX/MOD-RTC2/747d9a6876f4509753c41697189dabfbc9e5e502/Hardware/MOD-RTC2-A/MOD-RTC2_Rev_A.kicad_pcb"
+    },
+    {
+      "board_id": "olimex-neo6502kbd",
+      "commit": "9beb9861eab3543a1962f41e82d8c35c8571509f",
+      "family": "6502",
+      "format": "kicad",
+      "id": "olimex-neo6502kbd",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex Neo6502 keyboard",
+        "name": "MIT License",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "MIT",
+        "url": "https://api.github.com/licenses/mit"
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: HARDWARE/Neo6502kbd-Rev.A/Neo6502kbd_Rev_A.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "Neo6502 keyboard",
+      "revision": "main-9beb986",
+      "sha256": "e6c487d39083b7567ae3ff70b34f9aed9dc12b30900302f524f722e082690edf",
+      "size_bytes": 4082145,
+      "source_page": "https://github.com/OLIMEX/Neo6502kbd",
+      "url": "https://raw.githubusercontent.com/OLIMEX/Neo6502kbd/9beb9861eab3543a1962f41e82d8c35c8571509f/HARDWARE/Neo6502kbd-Rev.A/Neo6502kbd_Rev_A.kicad_pcb"
+    },
+    {
+      "acquisition": {
+        "reason": "KiCad 10 Eagle XML importer rejected the legacy binary .brd",
+        "status": "unsupported"
+      },
+      "board_id": "olimex-olimexino-85",
+      "commit": "2084d909d726dab2a898943bce7477428c1d5725",
+      "family": "ATtiny",
+      "format": "eagle",
+      "id": "olimex-olimexino-85",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex OLIMEXINO-85",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: HARDWARE/OLIMEXINO-85-ASM/OLIMEXINO-85_Rev_B.brd",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "OLIMEXINO-85",
+      "revision": "master-2084d90",
+      "sha256": "8d4d5db2dffdf77a38640ce5567f8fac148e1c5686c9fdae6beff35e037b1575",
+      "size_bytes": 21595,
+      "source_page": "https://github.com/OLIMEX/OLIMEXINO-85",
+      "url": "https://raw.githubusercontent.com/OLIMEX/OLIMEXINO-85/2084d909d726dab2a898943bce7477428c1d5725/HARDWARE/OLIMEXINO-85-ASM/OLIMEXINO-85_Rev_B.brd"
+    },
+    {
+      "board_id": "olimex-oshw-ghost",
+      "commit": "6fdce65a7a70b3c95ecc882d88573d0752c6ca86",
+      "family": "Badge",
+      "format": "kicad",
+      "id": "olimex-oshw-ghost",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex OSHW GHOST soldering kit",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: HARDWARE/OSHW-GHOST_Rev_A/OSHW-GHOST_Rev_A.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "OSHW GHOST soldering kit",
+      "revision": "master-6fdce65",
+      "sha256": "f22d981b63038b80d360ce5a2f570f6cc41f6b86fe5558e92d5afa1373915c1a",
+      "size_bytes": 171889,
+      "source_page": "https://github.com/OLIMEX/OSHW-GHOST",
+      "url": "https://raw.githubusercontent.com/OLIMEX/OSHW-GHOST/6fdce65a7a70b3c95ecc882d88573d0752c6ca86/HARDWARE/OSHW-GHOST_Rev_A/OSHW-GHOST_Rev_A.kicad_pcb"
+    },
+    {
+      "board_id": "olimex-pico-evb",
+      "commit": "5a4360986a678dc177df4ea6674fc5769e91e64d",
+      "family": "RP2040",
+      "format": "kicad",
+      "id": "olimex-pico-evb",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex PICO-EVB",
+        "name": "MIT License",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "MIT",
+        "url": "https://api.github.com/licenses/mit"
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: HARDWARE/PICO-EVB_Rev_A/PICO-EVB_Rev_A.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "PICO-EVB",
+      "revision": "main-5a43609",
+      "sha256": "46a15e4a983a8649db9253ce7e541f6b3d7826d1b6a896f5a381420d1bc872b5",
+      "size_bytes": 1545964,
+      "source_page": "https://github.com/OLIMEX/PICO-EVB",
+      "url": "https://raw.githubusercontent.com/OLIMEX/PICO-EVB/5a4360986a678dc177df4ea6674fc5769e91e64d/HARDWARE/PICO-EVB_Rev_A/PICO-EVB_Rev_A.kicad_pcb"
+    },
+    {
+      "board_id": "olimex-rk3328-som-ebv",
+      "commit": "0b6bb8aefd9b1f46acbfe0997752294316314ef4",
+      "family": "RK3328",
+      "format": "kicad",
+      "id": "olimex-rk3328-som-ebv",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex RK3328 SOM EVB",
+        "name": "GNU General Public License v3.0",
+        "publish_derived": false,
+        "redistribution": "allowed",
+        "spdx": "GPL-3.0",
+        "url": "https://api.github.com/licenses/gpl-3.0"
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: HARDWARE/RK3328-SOM-EVB_Rev-A/RK3328-SOM-EVB_Rev_A.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "RK3328 SOM EVB",
+      "revision": "main-0b6bb8a",
+      "sha256": "df2a1d3fcc307f16fe6fce27ef1a026002428270aa83379641e82e468d05628a",
+      "size_bytes": 2705749,
+      "source_page": "https://github.com/OLIMEX/RK3328-SOM-EBV",
+      "url": "https://raw.githubusercontent.com/OLIMEX/RK3328-SOM-EBV/0b6bb8aefd9b1f46acbfe0997752294316314ef4/HARDWARE/RK3328-SOM-EVB_Rev-A/RK3328-SOM-EVB_Rev_A.kicad_pcb"
+    },
+    {
+      "board_id": "olimex-rp2040-pico-pc",
+      "commit": "ed0402adcdf9395f33c8d50def897c33ce96b5c3",
+      "family": "RP2040",
+      "format": "kicad",
+      "id": "olimex-rp2040-pico-pc",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex RP2040-PICO-PC",
+        "name": "GNU General Public License v3.0",
+        "publish_derived": false,
+        "redistribution": "allowed",
+        "spdx": "GPL-3.0",
+        "url": "https://api.github.com/licenses/gpl-3.0"
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: HARDWARE/RP2040-PICO-PC hardware revision D/RP2040-PICO-PC_rev_D.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "RP2040-PICO-PC",
+      "revision": "main-ed0402a",
+      "sha256": "2bc5fb59cd0be14fe387d2fad95afb93416e860502c645b4e617d43c8bfc4f99",
+      "size_bytes": 539683,
+      "source_page": "https://github.com/OLIMEX/RP2040-PICO-PC",
+      "url": "https://raw.githubusercontent.com/OLIMEX/RP2040-PICO-PC/ed0402adcdf9395f33c8d50def897c33ce96b5c3/HARDWARE/RP2040-PICO-PC%20hardware%20revision%20D/RP2040-PICO-PC_rev_D.kicad_pcb"
+    },
+    {
+      "board_id": "olimex-rp2040pc",
+      "commit": "3d81895af984d1bc2bd8709f7901a7cf84ba2084",
+      "family": "RP2040",
+      "format": "kicad",
+      "id": "olimex-rp2040pc",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex RP2040pc",
+        "name": "MIT License",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "MIT",
+        "url": "https://api.github.com/licenses/mit"
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: HARDWARE/RP2040pc-REV.B/RP2040pc_Rev_B.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "RP2040pc",
+      "revision": "main-3d81895",
+      "sha256": "e0da67769fd9eead3bef4f3baa91350e8c61705e3ecb90668fb11d6a9b6e6752",
+      "size_bytes": 3396369,
+      "source_page": "https://github.com/OLIMEX/RP2040pc",
+      "url": "https://raw.githubusercontent.com/OLIMEX/RP2040pc/3d81895af984d1bc2bd8709f7901a7cf84ba2084/HARDWARE/RP2040pc-REV.B/RP2040pc_Rev_B.kicad_pcb"
+    },
+    {
+      "board_id": "olimex-rp2350-pico2-bb48",
+      "commit": "74b030363ca03eea5bfa6dac59cbcd9e4277e910",
+      "family": "RP2350",
+      "format": "kicad",
+      "id": "olimex-rp2350-pico2-bb48",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex RP2350 PICO2 BB48",
+        "name": "MIT License",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "MIT",
+        "url": "https://api.github.com/licenses/mit"
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: HARDWARE/RP2350-PICO2-BB48.REV.A/PICO2-BB48_Rev_A.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "RP2350 PICO2 BB48",
+      "revision": "main-74b0303",
+      "sha256": "fdabaed8dc2027d94100deb2d7dc30c2ff95d1fbefdad8f1790b95cc8c9e2b27",
+      "size_bytes": 2187883,
+      "source_page": "https://github.com/OLIMEX/RP2350-PICO2-BB48",
+      "url": "https://raw.githubusercontent.com/OLIMEX/RP2350-PICO2-BB48/74b030363ca03eea5bfa6dac59cbcd9e4277e910/HARDWARE/RP2350-PICO2-BB48.REV.A/PICO2-BB48_Rev_A.kicad_pcb"
+    },
+    {
+      "board_id": "olimex-rvpc",
+      "commit": "2b9675ba39c29370eafcc6df597609a9d5ea3297",
+      "family": "RISC-V",
+      "format": "kicad",
+      "id": "olimex-rvpc",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex RVPC RISC-V computer",
+        "name": "GNU General Public License v3.0",
+        "publish_derived": false,
+        "redistribution": "allowed",
+        "spdx": "GPL-3.0",
+        "url": "https://api.github.com/licenses/gpl-3.0"
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: HARDWARE/RVPC_Rev.B/RVPC_Rev_B.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "RVPC RISC-V computer",
+      "revision": "main-2b9675b",
+      "sha256": "953ddfa535cb852f60ebe1872d5abddec732d1570f0a359bebff82008bf2ed4e",
+      "size_bytes": 511861,
+      "source_page": "https://github.com/OLIMEX/RVPC",
+      "url": "https://raw.githubusercontent.com/OLIMEX/RVPC/2b9675ba39c29370eafcc6df597609a9d5ea3297/HARDWARE/RVPC_Rev.B/RVPC_Rev_B.kicad_pcb"
+    },
+    {
+      "board_id": "olimex-smt-protoboard",
+      "commit": "4044633dda72d86dade1cda55d402dd9b2e675ae",
+      "family": "Prototyping",
+      "format": "kicad",
+      "id": "olimex-smt-protoboard",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex SMT protoboard",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: smd-protoboard.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "SMT protoboard",
+      "revision": "master-4044633",
+      "sha256": "47fd815ce06f552590d6fab536c861a8a1204460600224bcb81105383cc673ef",
+      "size_bytes": 524664,
+      "source_page": "https://github.com/OLIMEX/SMT-PROTOBOARD",
+      "url": "https://raw.githubusercontent.com/OLIMEX/SMT-PROTOBOARD/4044633dda72d86dade1cda55d402dd9b2e675ae/smd-protoboard.kicad_pcb"
+    },
+    {
+      "acquisition": {
+        "reason": "KiCad 10 Eagle XML importer rejected the legacy binary .brd",
+        "status": "unsupported"
+      },
+      "board_id": "olimex-som204-evb",
+      "commit": "dd67e923b6ed0a680d045570ba4a1db0908b1093",
+      "family": "SOM204",
+      "format": "eagle",
+      "id": "olimex-som204-evb",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex SOM204-EVB",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: SOM204-EVB/SOM204-EVB_Rev_C2.brd",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "SOM204-EVB",
+      "revision": "master-dd67e92",
+      "sha256": "c833890c6e5a3d55ed26d3d6a110589fdf4a2ca82f511c949a53c6e5b82c0181",
+      "size_bytes": 372814,
+      "source_page": "https://github.com/OLIMEX/SOM204",
+      "url": "https://raw.githubusercontent.com/OLIMEX/SOM204/dd67e923b6ed0a680d045570ba4a1db0908b1093/SOM204-EVB/SOM204-EVB_Rev_C2.brd"
+    },
+    {
+      "board_id": "olimex-teres-pcb1-a64-main",
+      "commit": "36193de48e5ff86c6fa309eb75bd450a9f88c4c7",
+      "family": "A64",
+      "format": "kicad",
+      "id": "olimex-teres-pcb1-a64-main",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex TERES A64 main board",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: HARDWARE/A64-TERES/TERES-PCB1-A64-MAIN/Rev.C/TERES_PCB1-A64-MAIN_Rev.C.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "TERES A64 main board",
+      "revision": "rel3-36193de",
+      "sha256": "7ba40451dc452f0bc74f8b9e1414a06b9174c18a39acc8b4c211567def7b9eae",
+      "size_bytes": 2808382,
+      "source_page": "https://github.com/OLIMEX/DIY-LAPTOP",
+      "url": "https://raw.githubusercontent.com/OLIMEX/DIY-LAPTOP/36193de48e5ff86c6fa309eb75bd450a9f88c4c7/HARDWARE/A64-TERES/TERES-PCB1-A64-MAIN/Rev.C/TERES_PCB1-A64-MAIN_Rev.C.kicad_pcb"
+    },
+    {
+      "board_id": "olimex-teres-pcb2-io",
+      "commit": "36193de48e5ff86c6fa309eb75bd450a9f88c4c7",
+      "family": "A64",
+      "format": "kicad",
+      "id": "olimex-teres-pcb2-io",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex TERES IO board",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: HARDWARE/A64-TERES/TERES-PCB2-IO/Rev.B/TERES-PCB2-IO_Rev.B.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "TERES IO board",
+      "revision": "rel3-36193de",
+      "sha256": "9ce68344246a5cdf9bd5906be8e62a8bfad9080c89ef4bce75e19e4bf3556e05",
+      "size_bytes": 145484,
+      "source_page": "https://github.com/OLIMEX/DIY-LAPTOP",
+      "url": "https://raw.githubusercontent.com/OLIMEX/DIY-LAPTOP/36193de48e5ff86c6fa309eb75bd450a9f88c4c7/HARDWARE/A64-TERES/TERES-PCB2-IO/Rev.B/TERES-PCB2-IO_Rev.B.kicad_pcb"
+    },
+    {
+      "board_id": "olimex-tuxcon-kitty",
+      "commit": "64cba773ca8a0d9f5a3612d73fa627ddeef0312d",
+      "family": "Badge",
+      "format": "kicad",
+      "id": "olimex-tuxcon-kitty",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex TuxCon Kitty badge",
+        "name": "Apache License 2.0",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: HARDWARE/REV-A/TuxCon_Kitty_Rev_A.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "TuxCon Kitty badge",
+      "revision": "master-64cba77",
+      "sha256": "11d0cc00965f9f420e8b51c9172ae319b0b98bc90d8017c5927bfbacb5cba981",
+      "size_bytes": 185270,
+      "source_page": "https://github.com/OLIMEX/TuxCon-Kitty",
+      "url": "https://raw.githubusercontent.com/OLIMEX/TuxCon-Kitty/64cba773ca8a0d9f5a3612d73fa627ddeef0312d/HARDWARE/REV-A/TuxCon_Kitty_Rev_A.kicad_pcb"
+    },
+    {
+      "board_id": "olimex-uext-ch390",
+      "commit": "3482be5431e20c475a6c3001b68c04df6a78bc60",
+      "family": "USB",
+      "format": "kicad",
+      "id": "olimex-uext-ch390",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex UEXT-CH390",
+        "name": "MIT License",
+        "publish_derived": true,
+        "redistribution": "allowed",
+        "spdx": "MIT",
+        "url": "https://api.github.com/licenses/mit"
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: HARDWARE/UEXT-CH390_Rev.A/UEXT-CH390_Rev_A.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "UEXT-CH390",
+      "revision": "main-3482be5",
+      "sha256": "1f65e6543f4f312dbfe05249d7572d4c96ef40192e8bbdc461d1e52d4edae29a",
+      "size_bytes": 449201,
+      "source_page": "https://github.com/OLIMEX/UEXT-CH390",
+      "url": "https://raw.githubusercontent.com/OLIMEX/UEXT-CH390/3482be5431e20c475a6c3001b68c04df6a78bc60/HARDWARE/UEXT-CH390_Rev.A/UEXT-CH390_Rev_A.kicad_pcb"
+    },
+    {
+      "board_id": "olimex-urc",
+      "commit": "7defdbb04c0b2b97d60dd8be3b12e7994079ecec",
+      "family": "Remote",
+      "format": "kicad",
+      "id": "olimex-urc",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex Universal remote control",
+        "name": "GNU General Public License v3.0",
+        "publish_derived": false,
+        "redistribution": "allowed",
+        "spdx": "GPL-3.0",
+        "url": "https://api.github.com/licenses/gpl-3.0"
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: HARDWARE/URC_revB.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "Universal remote control",
+      "revision": "master-7defdbb",
+      "sha256": "8ee564847200684ca218645f9e0f736ba1f5290fe6561e5860b07a362a1c86e8",
+      "size_bytes": 181778,
+      "source_page": "https://github.com/OLIMEX/URC",
+      "url": "https://raw.githubusercontent.com/OLIMEX/URC/7defdbb04c0b2b97d60dd8be3b12e7994079ecec/HARDWARE/URC_revB.kicad_pcb"
+    },
+    {
+      "board_id": "olimex-usb-gigabit",
+      "commit": "e30a671f84527391f9f351bd8a0563ab36cceb6f",
+      "family": "Ethernet",
+      "format": "kicad",
+      "id": "olimex-usb-gigabit",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex USB gigabit Ethernet adapter",
+        "name": "Other",
+        "publish_derived": false,
+        "redistribution": "unknown",
+        "spdx": "NOASSERTION",
+        "url": null
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: HARDWARE/USB-GIGABIT-Rev.E/USB-GIGABIT_Rev_E.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "USB gigabit Ethernet adapter",
+      "revision": "master-e30a671",
+      "sha256": "9575bc4e67fd7f524e01df221945cbebf04ddfefbc9074a5fe615050a9062c5b",
+      "size_bytes": 898711,
+      "source_page": "https://github.com/OLIMEX/USB-GIGABIT",
+      "url": "https://raw.githubusercontent.com/OLIMEX/USB-GIGABIT/e30a671f84527391f9f351bd8a0563ab36cceb6f/HARDWARE/USB-GIGABIT-Rev.E/USB-GIGABIT_Rev_E.kicad_pcb"
+    },
+    {
+      "board_id": "olimex-usb-sata",
+      "commit": "339c53bafaf2b73999d9e69a664fcbeb5996dbfc",
+      "family": "Storage",
+      "format": "kicad",
+      "id": "olimex-usb-sata",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex USB to SATA adapter",
+        "name": "Other",
+        "publish_derived": false,
+        "redistribution": "unknown",
+        "spdx": "NOASSERTION",
+        "url": null
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: HARDWARE/USB-SATA-REV.A/usb-sata_Rev.A.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "USB to SATA adapter",
+      "revision": "master-339c53b",
+      "sha256": "afb44d555eb2584ff96b36ae0644eb6ea797ab930cfd845cbc01863f09e912dd",
+      "size_bytes": 271414,
+      "source_page": "https://github.com/OLIMEX/USB-SATA",
+      "url": "https://raw.githubusercontent.com/OLIMEX/USB-SATA/339c53bafaf2b73999d9e69a664fcbeb5996dbfc/HARDWARE/USB-SATA-REV.A/usb-sata_Rev.A.kicad_pcb"
+    },
+    {
+      "board_id": "olimex-vga2hdmi",
+      "commit": "ec9b53a3b0db642798f2ba8afde9397bdaf3da73",
+      "family": "Video",
+      "format": "kicad",
+      "id": "olimex-vga2hdmi",
+      "kind": "reference",
+      "license": {
+        "attribution": "Olimex VGA2HDMI",
+        "name": "GNU General Public License v3.0",
+        "publish_derived": false,
+        "redistribution": "allowed",
+        "spdx": "GPL-3.0",
+        "url": "https://api.github.com/licenses/gpl-3.0"
+      },
+      "manufacturer": "Olimex",
+      "notes": [
+        "GitHub path: HARDWARE/VGA2HDMI-REV.C/VGA2HDMI_Rev_C.kicad_pcb",
+        "Hash and size were measured by tools/promote_candidates.py."
+      ],
+      "product": "VGA2HDMI",
+      "revision": "main-ec9b53a",
+      "sha256": "215a908a3b8f9bd92b13a7b35d3efef68804c7f36ffbe74869cf6df768ad5d92",
+      "size_bytes": 1332132,
+      "source_page": "https://github.com/OLIMEX/VGA2HDMI",
+      "url": "https://raw.githubusercontent.com/OLIMEX/VGA2HDMI/ec9b53a3b0db642798f2ba8afde9397bdaf3da73/HARDWARE/VGA2HDMI-REV.C/VGA2HDMI_Rev_C.kicad_pcb"
+    },
+    {
+      "acquisition": {
+        "local_only": true,
+        "reason": "vendor ZIP endpoint timed out repeatedly from this environment; the schematic PDF endpoint is reachable",
+        "status": "blocked"
+      },
+      "altium_url": "https://www.st.com/resource/en/board_manufacturing_specification/mb1381-bdp.zip",
+      "board_id": "st-mb1381b",
+      "commit": null,
       "expected": {
         "components": 583,
-        "pads": 2292,
-        "eda_snt_matching": 2289,
-        "eda_snt_conflicting": 0,
-        "sdram_resistor_linked_paths": 38,
         "copper_layers": 6,
+        "eda_snt_conflicting": 0,
+        "eda_snt_matching": 2289,
+        "pads": 2292,
+        "sdram_resistor_linked_paths": 38,
         "via_technology": "through"
       },
+      "family": "STM32H745/H750 Discovery",
+      "format": "odbpp",
+      "id": "st-mb1381b",
+      "kind": "reference",
+      "license": {
+        "attribution": "STMicroelectronics MB1381B board design files",
+        "name": "ST board design files; public availability does not grant redistribution",
+        "publish_derived": false,
+        "redistribution": "restricted",
+        "spdx": "LicenseRef-ST-Proprietary",
+        "url": "https://www.st.com/en/evaluation-tools/stm32h750b-dk.html"
+      },
+      "manufacturer": "STMicroelectronics",
       "notes": [
         "First conversion-validation target. Keep the vendor archive and derived geometry in the local cache; never publish it.",
         "Do not infer population from presence alone; use the separate pick-and-place file when available."
-      ]
+      ],
+      "product": "MB1381B",
+      "revision": "H745XI variant",
+      "sha256": null,
+      "size_bytes": null,
+      "source_page": "https://www.st.com/en/evaluation-tools/stm32h750b-dk.html",
+      "url": "https://www.st.com/resource/en/board_manufacturing_specification/mb1381-manufacturing.zip"
     }
   ]
 }

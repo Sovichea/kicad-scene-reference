@@ -1,27 +1,26 @@
-# Corpus acquisition plan and initial coverage
+# Corpus acquisition plan and coverage
 
-## Initial target set
+## Expanded coverage
 
-The PoC targets ten representative boards across manufacturers and design
-styles. Nine were acquired and validated; MB1381B is blocked at the vendor
-download.
+The registry now contains 108 pinned sources. 104 available boards were
+downloaded or converted, extracted and validated. Three legacy binary Eagle
+files are explicitly unsupported, and MB1381B remains blocked and restricted.
 
-| Board | Manufacturer | Format | Layers | Status |
-|---|---|---|---|---|
-| Arduino Uno Rev3e | Arduino | Eagle -> KiCad | 2 | Validated |
-| Qomu development board | Antmicro | KiCad 5 | 6 | Validated |
-| Jetson Nano baseboard | Antmicro | KiCad | 8 | Validated |
-| ICT baseboard | Antmicro | KiCad | 4 | Validated |
-| Environment sensor | Antmicro | KiCad | 4 | Validated |
-| Jetson Orin storage expansion | Antmicro | KiCad | 4 | Validated |
-| HDMI/MIPI bridge | Antmicro | KiCad | 4 | Validated |
-| iCE40HX1K-EVB | Olimex | KiCad 4/5 | 4 | Validated |
-| BB-PWR-8009 | Olimex | KiCad | 2 | Validated |
-| MB1381B | STMicroelectronics | Altium/ODB++ | 6 | Blocked (restricted) |
+| Group | Sources | Available / validated | Public catalog |
+|---|---:|---:|---:|
+| Antmicro | 53 | 53 | 53 |
+| Olimex | 53 | 50 | 32 |
+| Arduino | 1 | 1 | 1 |
+| STMicroelectronics | 1 | 0 | 0 |
+| **Total** | **108** | **104** | **86** |
 
-This set includes legacy module syntax, through-hole and SMD assembly, BGA,
-FPGA, USB, Ethernet, HDMI, camera, SDRAM, power conversion and mixed-signal
-blocks.
+By source format: 97 native KiCad, 6 Altium, 4 Eagle and 1 ODB++.
+
+The verified set includes legacy KiCad module syntax, through-hole and SMD
+assembly, BGA, FPGA, USB, Ethernet, HDMI, camera, DDR/LPDDR, power conversion,
+RF, sensors, badges, retro computers and mixed-signal blocks. The public
+catalog excludes GPL and unknown-license sources until a separate publication
+review is completed.
 
 ## Acquisition
 
@@ -36,7 +35,20 @@ The fetcher accepts HTTPS and local `file://` URLs, enforces a size limit,
 rejects plain HTTP, verifies SHA-256 and declared size, and writes atomically.
 Archive member extraction rejects traversal and verifies member hashes.
 
-## Scaling to 100 boards
+Candidate manifests under `sources/candidates/` are promoted with:
+
+```sh
+python tools/promote_candidates.py sources/candidates/initial-expansion.json
+python tools/promote_candidates.py sources/candidates/second-expansion.json
+python tools/promote_candidates.py sources/candidates/final-expansion.json
+```
+
+Promotion resolves the current commit for each repository, downloads the exact
+file, records SHA-256 and size, applies the license policy and rewrites the
+packaged registry. Candidate manifests and the promotion script are committed;
+downloaded boards and API caches are ignored.
+
+## Scaling beyond the current 108 sources
 
 The registry is data-driven. To scale:
 
@@ -57,8 +69,8 @@ registered source with a hash and then claim complete coverage.
 ## Supported formats in implementation order
 
 1. Native KiCad.
-2. Eagle through KiCad CLI.
-3. Altium through KiCad CLI.
+2. Altium through KiCad CLI (six boards validated).
+3. Eagle through KiCad CLI (Arduino Uno validated; legacy binary files unsupported).
 4. ODB++ manufacturing data.
 5. PADS/CADSTAR/Fabmaster/PCAD/SolidWorks through KiCad CLI (adapter present,
    board-specific validation pending).

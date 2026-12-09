@@ -32,7 +32,7 @@ kicad-reference search outputs/package "Jetson Ethernet"
 
 `python -m pytest -q`:
 
-- 24 tests passed.
+- 25 tests passed.
 - Constructed fixtures cover modern and legacy KiCad, ODB++ component/pad/net
   Y-up conversion, local/global transforms, series and decoupling patterns,
   metrics, catalog verification/tamper detection, viewer rendering and parity.
@@ -47,7 +47,60 @@ Optional integration tests (`tests/test_integration_corpus.py`) were run with
 - Arduino Uno Eagle conversion and extraction: passed.
 - MB1381B: skipped because the vendor archive is not available locally.
 
-## Initial batch results
+## Expanded corpus results
+
+The registry was expanded with automated GitHub discovery and a reproducible
+promotion tool that pins the current commit, downloads the exact board file,
+hashes it and applies the license policy.
+
+| Item | Value |
+|---|---:|
+| Pinned sources | 108 |
+| Available and validated | 104 |
+| Explicitly unsupported | 3 legacy binary Eagle files |
+| Blocked / restricted | 1 (MB1381B) |
+| Verified components | 10,272 |
+| Verified pads | 177,141 |
+| Verified routed tracks | 180,803 |
+| Verified vias | 23,232 |
+| Verified zones | 5,349 |
+| Extracted patterns | 1,227 |
+| Public catalog boards | 86 |
+| Public catalog patterns | 1,096 |
+| Expanded catalog files / bytes | 441 / 350,575,123 |
+| Compressed package files / bytes | 441 / 16,800,056 |
+| Catalog ID | `6b08f3f0c9eee8ee860ed376a4166d32b609e1d0224723cf63506dbb61aee513` |
+| Package ID | `23b543153342a1899daababeb8791ca9e383296ad88991ecef4c2d99986260fd` |
+| Cached full batch time | 197.09 s |
+
+Verified boards by manufacturer: Antmicro 53, Olimex 50, Arduino 1.
+By source format: native KiCad 97, Altium 6, Eagle 1. All 104 available
+sources passed placement-transform and artifact validation. The three
+unsupported Olimex `.brd` files are legacy binary Eagle data rejected by the
+KiCad 10 XML importer; they remain explicitly unsupported rather than being
+counted.
+
+Public catalog pattern distribution:
+
+| Kind | Count |
+|---|---:|
+| Decoupling | 664 |
+| Series termination | 168 |
+| Connector edge | 148 |
+| Power converter | 46 |
+| Crystal / oscillator | 36 |
+| BGA backside decoupling | 30 |
+| USB interface | 4 |
+
+The public catalog excludes 18 local-only or unknown-license boards. GPL
+boards remain extractable locally but require a separate publication review.
+The compressed package and the expanded catalog both verify against their
+manifests.
+
+## Initial nine-board checkpoint
+
+The original nine-board checkpoint is retained as historical evidence; the
+expanded corpus above supersedes it for scale.
 
 | Board | Components | Pads | Tracks | Vias | Zones | Patterns | Validation |
 |---|---:|---:|---:|---:|---:|---:|---|
@@ -65,9 +118,9 @@ Optional integration tests (`tests/test_integration_corpus.py`) were run with
 Pattern kinds: 120 decoupling, 27 series termination, 18 connector edge,
 7 crystal/oscillator, 7 switching converter, 1 USB interface.
 
-The batch completed all nine registered public sources. MB1381B was reported
-as skipped because no artifact hash is registered and the vendor endpoint did
-not return data.
+The initial checkpoint completed all nine sources registered at that time.
+MB1381B was reported as skipped because no artifact hash was registered and
+the vendor endpoint did not return data.
 
 ## Native-versus-manufacturing parity
 
@@ -100,21 +153,10 @@ The constructed ODB++ fixture also verifies:
 - line, pad, via, drill and profile extraction;
 - through-hole pad detection from drill features.
 
-## Batch timing and catalog package
+## Retrieval checks
 
-| Item | Value |
-|---|---:|
-| Cached batch time | 20.11 s |
-| Boards | 9 |
-| Expanded catalog files | 54 |
-| Expanded bytes | 36,747,928 |
-| Compressed package files | 54 |
-| Compressed package bytes | 2,175,993 |
-| Compression | Brotli quality 6, independent streams |
-| Catalog verification | pass |
-| Package verification against original | pass |
-
-Search examples:
+The compressed package uses Brotli quality 6 with independent streams.
+Catalog and package verification both pass. Search examples:
 
 - `Jetson Ethernet` returns the Jetson Nano, ICT and storage-expansion boards.
 - `USB HDMI` returns the HDMI/MIPI bridge and related boards.
@@ -173,6 +215,7 @@ The PoC demonstrates the data flow and retrieval workflow. Before expanding to
 
 Do not expand scope solely to increase board count. Conversion fidelity and
 pattern usefulness are the gating measures.
+
 
 
 
