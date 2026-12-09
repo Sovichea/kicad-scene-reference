@@ -13,6 +13,7 @@ checks. JSON Schema validation is optional.
 | `pattern.schema.json` | item inside `patterns.json` |
 | `catalog.schema.json` | catalog `manifest.json` |
 | `package.schema.json` | compressed package `manifest.json` |
+| `latest.schema.json` | `catalog/latest.json` discovery document |
 
 All coordinates are millimetres in the canonical KiCad screen-space board
 frame unless a field name states otherwise. Local footprint coordinates use
