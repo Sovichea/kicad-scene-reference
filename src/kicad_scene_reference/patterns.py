@@ -225,11 +225,11 @@ def _series_termination(board: BoardData, graph: dict, board_id: str, offset) ->
                     if len(anchor.pads) == len(target.pads) and anchor_ref > target_ref:
                         continue
                     anchor_pad = _nearest_pad(
-                        _pads_on_net(board, anchor_net, {part.reference, target_ref}),
+                        [(anchor, pad) for pad in anchor.pads if pad.net == anchor_net],
                         part.origin_mm,
                     )
                     target_pad = _nearest_pad(
-                        _pads_on_net(board, target_net, {part.reference, anchor_ref}),
+                        [(target, pad) for pad in target.pads if pad.net == target_net],
                         part.origin_mm,
                     )
                     if anchor_pad is None or target_pad is None:

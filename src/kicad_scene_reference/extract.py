@@ -17,6 +17,7 @@ from .metrics import calculate_metrics
 from .model import BoardData
 from .nets import net_class_counts, net_graph, net_summary
 from .patterns import extract_patterns, pattern_summary
+from .pattern_validation import validate_series_endpoints
 from .placement import board_frame_offset, placement_document, placement_summary
 from .provenance import board_fingerprint, write_json
 from .routing import routing_document
@@ -238,6 +239,8 @@ def validate_artifacts(artifacts: dict, *, tolerance: float = 0.002) -> dict:
                 break
     all_nets = {net["name"] for net in summary.get("nets", [])}
     for pattern in patterns.get("patterns", []):
+        if pattern.get("kind") == "series_termination":
+            errors.extend(validate_series_endpoints(pattern, components))
         for member in pattern.get("members", []):
             if member["reference"] not in refs:
                 errors.append(f"{pattern['id']}: unknown member {member['reference']}")

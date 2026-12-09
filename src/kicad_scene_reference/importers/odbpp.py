@@ -199,9 +199,13 @@ class OdbArchive:
         raise OdbError(f"missing step member: {name}")
 
 
-def _units(text: str, default: str = "MM") -> str:
+def _units(text: str, default: str = "INCH") -> str:
+    # ODB++ 8.1 U4, p. 166: file -> product model -> imperial.
     match = re.search(r"^UNITS=(\w+)", text, re.MULTILINE)
-    return match.group(1).upper() if match else default
+    units = match.group(1).upper() if match else default
+    if units not in {"MM", "INCH"}:
+        raise OdbError(f"unsupported coordinate units: {units}")
+    return units
 
 
 def _to_mm(value: float, units: str) -> float:
@@ -294,7 +298,7 @@ def _net_sections(text: str) -> dict[int, str]:
     return names
 
 
-def _eda_mapping(text: str, layer_alias: dict[str, str] | None = None) -> tuple[list[str], dict[tuple[str, int], set[str]], dict[tuple[str, int, int], set[str]], dict[int, str]]:
+def _eda_mapping(text: str, layer_alias: dict[str, str] | None = None, *, feature_roles: dict[tuple[str, int], set[str]] | None = None) -> tuple[list[str], dict[tuple[str, int], set[str]], dict[tuple[str, int, int], set[str]], dict[int, str]]:
     """Return layer names, feature-net map, toeprint-net map and net names."""
     layer_alias = layer_alias or {}
     layer_names: list[str] = []
@@ -303,7 +307,6 @@ def _eda_mapping(text: str, layer_alias: dict[str, str] | None = None) -> tuple[
     toeprint_nets: dict[tuple[str, int, int], set[str]] = defaultdict(set)
     current_net = None
     current_snt = None
-    current_snt_args = None
     for line in text.splitlines():
         if line.startswith("LYR "):
             layer_names = line.split()[1:]
@@ -314,7 +317,8 @@ def _eda_mapping(text: str, layer_alias: dict[str, str] | None = None) -> tuple[
         elif line.startswith("SNT "):
             args = line.split()
             current_snt = args[1] if len(args) > 1 else None
-            current_snt_args = args
+            if current_net is not None and current_snt == "TOP" and len(args) >= 5:
+                toeprint_nets[(args[2], int(args[3]), int(args[4]))].add(current_net)
         elif line.startswith("FID ") and current_net is not None:
             args = line.split()
             if len(args) < 4:
@@ -322,11 +326,11 @@ def _eda_mapping(text: str, layer_alias: dict[str, str] | None = None) -> tuple[
             kind, layer_index, feature_index = args[1], int(args[2]), int(args[3])
             raw_layer = layer_names[layer_index] if 0 <= layer_index < len(layer_names) else ""
             layer_name = layer_alias.get(raw_layer.casefold(), raw_layer)
-            if current_snt == "TOP" and len(current_snt_args or []) >= 5:
-                side, comp, toep = current_snt_args[2], int(current_snt_args[3]), int(current_snt_args[4])
-                toeprint_nets[(side, comp, toep)].add(current_net)
-            if kind == "C" and layer_name or kind == "H" and layer_name and current_snt == "VIA":
-                feature_nets[(layer_name.casefold(), feature_index)].add(current_net)
+            if layer_name and (kind == "C" or (kind == "H" and current_snt == "VIA")):
+                key = (layer_name.casefold(), feature_index)
+                feature_nets[key].add(current_net)
+                if feature_roles is not None and current_snt:
+                    feature_roles.setdefault(key, set()).add(current_snt)
     return layer_names, feature_nets, toeprint_nets, net_names
 
 
@@ -407,9 +411,15 @@ def _parse_features(text: str, layer_units: str) -> tuple[dict[int, Symbol], lis
             continue
         if line.startswith(("@", "&")):
             continue
-        tag = line[0]
-        fields = line.split()
+        fields = line.split(";", 1)[0].split()
         record = fields[0] if fields else ""
+        if record == "SE":
+            if current_contour and current_surface is not None:
+                current_surface.contours.append(current_contour)
+            current_surface = None
+            current_contour = None
+            continue
+        tag = record
         if record in ("OB", "OS", "OC", "OE"):
             if current_surface is None:
                 unsupported.append(f"contour record without surface: {line[:40]}")
@@ -563,18 +573,24 @@ def load_odb_board(path: str | Path, *, pnp_path: str | Path | None = None) -> B
 
 def _load_archive(archive: OdbArchive, source_path: Path, pnp_path: str | Path | None) -> BoardData:
     info = archive.text("misc/info") if archive.has("misc/info") else ""
-    base_units = _units(info, "MM")
+    base_units = _units(info)
+    altium_source = bool(re.search(r"^ODB_SOURCE=Altium Designer", info, re.MULTILINE | re.IGNORECASE))
     step = archive.find_step()
     matrix_text = archive.text("matrix/matrix") if archive.has("matrix/matrix") else ""
     matrix_layers = _parse_matrix(matrix_text)
     feature_dirs = []
+    matrix_copper_names = {
+        row.get("NAME", "").casefold() for row in matrix_layers
+        if row.get("TYPE", "").upper() in {"SIGNAL", "POWER_GROUND", "MIXED", "PLANE"}
+        and row.get("CONTEXT", "BOARD").upper() == "BOARD"
+    }
     for name in archive.names():
         match = re.match(rf"{re.escape(step)}/layers/([^/]+)/features$", name)
         if not match:
             continue
         directory = match.group(1)
         lower = directory.casefold()
-        if lower.endswith(".cu") and not lower.startswith(("drill", "comp")):
+        if lower in matrix_copper_names or (lower.endswith(".cu") and not lower.startswith(("drill", "comp"))):
             feature_dirs.append(directory)
 
     copper_rows = []
@@ -600,9 +616,9 @@ def _load_archive(archive: OdbArchive, source_path: Path, pnp_path: str | Path |
     for row in copper_rows:
         name = row.get("NAME", "")
         upper = name.upper()
-        if "F.CU" in upper or upper == "TOP":
+        if upper in {"F.CU", "TOP", "TOP_LAYER"}:
             canonical = "F.Cu"
-        elif "B.CU" in upper or upper == "BOTTOM":
+        elif upper in {"B.CU", "BOTTOM", "BOTTOM_LAYER"}:
             canonical = "B.Cu"
         else:
             inner_index += 1
@@ -610,9 +626,10 @@ def _load_archive(archive: OdbArchive, source_path: Path, pnp_path: str | Path |
         directory = next((item for item in feature_dirs if item.casefold() == name.casefold()), None)
         if directory is None:
             prefix = name.casefold().split(".")[0]
-            directory = next((item for item in feature_dirs if item.casefold().startswith(prefix)), None)
-        if directory is None and feature_dirs:
-            directory = feature_dirs[len(layer_dirs)] if len(layer_dirs) < len(feature_dirs) else None
+            matches = [item for item in sorted(unused) if item.casefold().startswith(prefix + ".")]
+            if len(matches) == 1:
+                directory = matches[0]
+        # Never assign an unmatched physical layer by directory iteration order.
         if directory is not None:
             unused.discard(directory)
             layer_dirs[canonical] = directory
@@ -637,8 +654,10 @@ def _load_archive(archive: OdbArchive, source_path: Path, pnp_path: str | Path |
             copper_layers.append(canonical)
             stackup.append({"name": canonical, "source_name": directory, "type": "SIGNAL", "polarity": "POSITIVE", "row": len(copper_layers)})
 
-    eda_text = archive.text(archive.resolve_step_member(step, "eda/data")) if archive.has(archive.resolve_step_member(step, "eda/data")) else ""
-    _names, feature_nets, toeprint_nets, net_names = _eda_mapping(eda_text, layer_alias)
+    eda_member = f"{step}/eda/data"
+    eda_text = archive.text(eda_member) if archive.has(eda_member) else ""
+    feature_roles: dict[tuple[str, int], set[str]] = defaultdict(set)
+    _names, feature_nets, toeprint_nets, net_names = _eda_mapping(eda_text, layer_alias, feature_roles=feature_roles)
     net_name_by_index = _net_sections(eda_text)
 
     parts: list[PartData] = []
@@ -646,10 +665,11 @@ def _load_archive(archive: OdbArchive, source_path: Path, pnp_path: str | Path |
     approximations: list[str] = []
     copper_pads: list[dict] = []
     for side, component_dir, code in (("F", "comp_+_top", "T"), ("B", "comp_+_bot", "B")):
-        member = archive.resolve_step_member(step, f"layers/{component_dir}/components")
+        member = f"{step}/layers/{component_dir}/components"
         if not archive.has(member):
             continue
         text = archive.text(member)
+        component_units = _units(text, base_units)
         current_index = None
         current_cmp = None
         for line in text.splitlines():
@@ -662,8 +682,8 @@ def _load_archive(archive: OdbArchive, source_path: Path, pnp_path: str | Path |
                     unsupported.append(f"malformed component record: {line[:60]}")
                     continue
                 try:
-                    x = _to_mm(fields[2], base_units)
-                    y = _to_mm(fields[3], base_units)
+                    x = _to_mm(fields[2], component_units)
+                    y = _to_mm(fields[3], component_units)
                     rotation = float(fields[4])
                     reference = fields[6]
                     package_name = fields[7]
@@ -690,6 +710,8 @@ def _load_archive(archive: OdbArchive, source_path: Path, pnp_path: str | Path |
                     current_cmp.properties[fields[1]] = value
                     if fields[1] == "Value":
                         current_cmp.value = value
+                    elif fields[1] == "Package" and current_cmp.footprint in {"_", "N/A", ""}:
+                        current_cmp.footprint = value
             elif line.startswith("TOP ") and current_cmp is not None and current_index is not None:
                 fields = line.split()
                 if len(fields) < 7:
@@ -697,8 +719,8 @@ def _load_archive(archive: OdbArchive, source_path: Path, pnp_path: str | Path |
                     continue
                 try:
                     toep_index = int(fields[1])
-                    x = _to_mm(fields[2], base_units)
-                    y = _to_mm(fields[3], base_units)
+                    x = _to_mm(fields[2], component_units)
+                    y = _to_mm(fields[3], component_units)
                     pad_rotation = float(fields[4])
                     net_index = int(fields[6])
                     name = fields[-1] if len(fields) >= 9 else str(toep_index)
@@ -707,12 +729,15 @@ def _load_archive(archive: OdbArchive, source_path: Path, pnp_path: str | Path |
                     continue
                 net = net_name_by_index.get(net_index, net_names.get(net_index))
                 evidence = toeprint_nets.get((code, current_index, toep_index), set())
-                if evidence and net is not None and net not in evidence:
+                if evidence and (len(evidence) != 1 or net not in evidence):
                     unsupported.append(
                         f"toeprint net conflict {reference}.{name}: TOP={net} EDA={sorted(evidence)}"
                     )
+                if not evidence:
+                    approximations.append(f"{reference}.{name}: no independent EDA TOP association")
+                number = name.removeprefix(reference + "-") if altium_source else name
                 current_cmp.pads.append(PadData(
-                    number=str(name),
+                    number=str(number),
                     at_mm=(mm(x), mm(y)),
                     net=net,
                     name=str(name),
@@ -735,7 +760,7 @@ def _load_archive(archive: OdbArchive, source_path: Path, pnp_path: str | Path |
     pad_feature_positions = []
     for layer in copper_layers:
         directory = layer_dirs.get(layer, layer.casefold())
-        member = archive.resolve_step_member(step, f"layers/{directory}/features")
+        member = f"{step}/layers/{directory}/features"
         if not archive.has(member):
             candidates = [name for name in archive.names() if name.endswith(f"/layers/{directory}/features")]
             if not candidates:
@@ -747,8 +772,11 @@ def _load_archive(archive: OdbArchive, source_path: Path, pnp_path: str | Path |
         symbols, features, feature_unsupported = _parse_features(text, units)
         unsupported.extend(f"{layer}: {item}" for item in feature_unsupported)
         for feature in features:
-            nets = feature_nets.get((layer.casefold(), feature.index), set())
-            feature.net = min(nets) if nets else None
+            key = (layer.casefold(), feature.index)
+            nets = feature_nets.get(key, set())
+            roles = feature_roles.get(key, set())
+            feature.net = _normalize_net(next(iter(nets))) if len(nets) == 1 else None
+            is_routed_trace = bool(feature.net and roles == {"TRC"})
             if len(nets) > 1:
                 unsupported.append(f"{layer}: feature {feature.index} belongs to multiple nets {sorted(nets)}")
             if feature.kind == "L":
@@ -766,7 +794,7 @@ def _load_archive(archive: OdbArchive, source_path: Path, pnp_path: str | Path |
                         width_mm=mm(width),
                         status="exact" if symbol and symbol.supported else "unsupported",
                     )
-                    (tracks if feature.net else graphics).append(track)
+                    (tracks if is_routed_trace else graphics).append(track)
                 else:
                     unsupported.append(f"{layer}: line {feature.index} has unsupported symbol")
             elif feature.kind == "A":
@@ -789,17 +817,19 @@ def _load_archive(archive: OdbArchive, source_path: Path, pnp_path: str | Path |
                         arc=True,
                         status="bounded",
                     )
-                    (tracks if feature.net else graphics).append(track)
+                    (tracks if is_routed_trace else graphics).append(track)
             elif feature.kind == "P":
                 at = (_to_mm(feature.fields[1], units), _to_mm(feature.fields[2], units))
                 symbol = symbols.get(int(feature.fields[3])) if len(feature.fields) > 3 else None
                 if symbol is not None:
+                    if not symbol.supported:
+                        unsupported.append(f"{layer}: pad symbol {symbol.name} is unsupported")
                     pad_feature_positions.append({
                         "layer": layer,
                         "at": at,
                         "net": feature.net,
                         "symbol": symbol,
-                        "angle": float(feature.fields[7]) if len(feature.fields) > 7 else 0.0,
+                        "angle": float(feature.fields[7]) if len(feature.fields) > 7 else 90.0 * (int(feature.fields[6]) % 4),
                     })
                 else:
                     unsupported.append(f"{layer}: pad {feature.index} has no symbol")
@@ -812,11 +842,13 @@ def _load_archive(archive: OdbArchive, source_path: Path, pnp_path: str | Path |
                         outline=polygon,
                         net=feature.net,
                         fills=[(layer, polygon)],
-                        status="exact",
+                        status="bounded",
                     ))
                 else:
                     unsupported.append(f"{layer}: empty surface {feature.index}")
 
+    if zones:
+        approximations.append("surface contours are polygon projections; native zone equivalence is not established")
     # Drill features and vias.
     drill_layers = [name for name in archive.names() if name.endswith("/features") and "/drill" in name.casefold()]
     raw_layer_names = _eda_layer_names(eda_text)
@@ -824,6 +856,7 @@ def _load_archive(archive: OdbArchive, source_path: Path, pnp_path: str | Path |
         (layer_alias.get(name.casefold(), name).casefold(), feature_index)
         for name, feature_index in _eda_via_features(eda_text, raw_layer_names)
     }
+    drill_rows = {row.get("NAME", "").casefold(): row for row in matrix_layers if row.get("TYPE", "").upper() == "DRILL"}
     drill_positions: list[tuple[tuple[float, float], float, str]] = []
     for member in drill_layers:
         layer_name = member.split("/layers/")[1].split("/")[0]
@@ -831,17 +864,32 @@ def _load_archive(archive: OdbArchive, source_path: Path, pnp_path: str | Path |
         units = _units(text, base_units)
         symbols, features, feature_unsupported = _parse_features(text, units)
         unsupported.extend(f"{layer_name}: {item}" for item in feature_unsupported)
+        drill_row = drill_rows.get(layer_name.casefold(), {})
+        start = layer_alias.get(drill_row.get("START_NAME", "").casefold())
+        end = layer_alias.get(drill_row.get("END_NAME", "").casefold())
+        if start in copper_layers and end in copper_layers:
+            lo, hi = sorted((copper_layers.index(start), copper_layers.index(end)))
+            span = tuple(copper_layers[lo:hi + 1])
+        elif layer_name.casefold() in {"drill_plated_f.cu-b.cu", "drill_plated_b.cu-f.cu"}:
+            span = tuple(copper_layers)
+        else:
+            span = ()
         for feature in features:
             if feature.kind != "P" or len(feature.fields) < 4:
+                unsupported.append(f"{layer_name}: non-round drill feature {feature.index} not projected")
                 continue
             at = (_to_mm(feature.fields[1], units), _to_mm(feature.fields[2], units))
             symbol = symbols.get(int(feature.fields[3]))
             drill = symbol.diameter_mm if symbol and symbol.supported else 0.0
-            drill_positions.append((at, drill, layer_name))
-            if via_feature_ids and (layer_name.casefold(), feature.index) not in via_feature_ids:
+            if (layer_name.casefold(), feature.index) not in via_feature_ids:
+                drill_positions.append((at, drill, layer_name))
                 continue
+            if not span:
+                unsupported.append(f"{layer_name}: unknown via layer span")
             nets = feature_nets.get((layer_name.casefold(), feature.index), set())
-            net = min(nets) if nets else None
+            net = _normalize_net(next(iter(nets))) if len(nets) == 1 else None
+            if len(nets) > 1:
+                unsupported.append(f"{layer_name}: conflicting via net association {feature.index}")
             diameter = drill
             for candidate in pad_feature_positions:
                 if point_distance_mm(candidate["at"], at) <= 0.01:
@@ -852,7 +900,7 @@ def _load_archive(archive: OdbArchive, source_path: Path, pnp_path: str | Path |
                 net=net,
                 diameter_mm=mm(diameter),
                 drill_mm=mm(drill),
-                layers=tuple(copper_layers) if "plated" in layer_name.casefold() else (),
+                layers=span,
                 status="exact" if symbol and symbol.supported else "unsupported",
             ))
 
@@ -864,7 +912,7 @@ def _load_archive(archive: OdbArchive, source_path: Path, pnp_path: str | Path |
             candidate for candidate in pad_feature_positions
             if point_distance_mm(candidate["at"], pad.at_mm) <= 0.02
             and (candidate["layer"] == _outer_layer(part.side))
-            and (candidate["net"] == pad.net or pad.net is None or candidate["net"] is None)
+            and (candidate["net"] == _normalize_net(pad.net) or candidate["net"] is None)
         ]
         if not candidates:
             approximations.append(f"{part.reference}.{pad.number}: copper pad shape not matched")
@@ -889,11 +937,12 @@ def _load_archive(archive: OdbArchive, source_path: Path, pnp_path: str | Path |
                 continue
             match = max(matches, key=lambda item: item[1])
             if match[1] > 0:
-                pad.plated = True
-                pad.pad_type = "thru_hole"
+                drill_layer = match[2].casefold().replace("_", "-")
+                pad.plated = "plated" in drill_layer and "non-plated" not in drill_layer and "nonplated" not in drill_layer
+                pad.pad_type = "thru_hole" if pad.plated else "np_thru_hole"
                 pad.drill_mm = mm(match[1])
                 pad.drill_size_mm = (mm(match[1]), mm(match[1]))
-                pad.layers = tuple(copper_layers)
+                pad.layers = tuple(copper_layers) if pad.plated else ()
 
     # Body and assembly data from pad extents and optional pick-and-place.
     pnp = _parse_pnp(Path(pnp_path) if pnp_path else None)
@@ -1054,7 +1103,7 @@ def _eda_via_features(text: str, layer_names: list[str]) -> list[tuple[str, int]
             current = line.split()[1] if len(line.split()) > 1 else None
         elif line.startswith("FID ") and current == "VIA":
             fields = line.split()
-            if len(fields) >= 4:
+            if len(fields) >= 4 and fields[1] == "H":
                 index = int(fields[2])
                 if 0 <= index < len(layer_names):
                     result.append((layer_names[index], int(fields[3])))
