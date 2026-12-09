@@ -18,8 +18,10 @@ a source net remain unconnected and features without an EDA subnet remain
 from __future__ import annotations
 
 import math
+import os
 import re
 import tarfile
+import tempfile
 import zipfile
 from collections import defaultdict
 from dataclasses import dataclass, field
@@ -65,6 +67,7 @@ class OdbArchive:
     _root: Path | None = None
     _names: dict[str, str] = field(default_factory=dict)
     _originals: dict[str, str] = field(default_factory=dict)
+    _temp_path: Path | None = None
 
     @classmethod
     def open(cls, path: str | Path) -> OdbArchive:
@@ -95,6 +98,9 @@ class OdbArchive:
             self._zip.close()
         if self._tar is not None:
             self._tar.close()
+        if self._temp_path is not None:
+            self._temp_path.unlink(missing_ok=True)
+            self._temp_path = None
 
     def _index_dir(self) -> None:
         for file in self._root.rglob("*"):
@@ -138,8 +144,9 @@ class OdbArchive:
         if len(nested) != 1:
             raise OdbError("archive does not contain a single nested ODB++ archive")
         with self._zip.open(nested[0]) as handle:
-            import tempfile
-            temp = Path(tempfile.mkstemp(suffix=Path(nested[0]).suffix)[1])
+            descriptor, name = tempfile.mkstemp(suffix=Path(nested[0]).suffix)
+            os.close(descriptor)
+            temp = Path(name)
             temp.write_bytes(handle.read())
         inner = OdbArchive.open(temp)
         # Adopt the inner archive. The temporary file lives as long as the process.
@@ -149,6 +156,8 @@ class OdbArchive:
         self._root = inner._root
         self._names = inner._names
         self._originals = inner._originals
+        self._temp_path = temp
+        inner._temp_path = None
 
     def names(self) -> list[str]:
         return sorted(self._names)
