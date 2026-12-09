@@ -32,29 +32,31 @@ ARTIFACT_FILES = {
 
 
 def _interface_families(board: BoardData, graph: dict) -> list[str]:
-    text = " ".join([
-        *(net.upper() for net in graph),
-        *(f"{part.footprint} {part.value}".upper() for part in board.parts),
-    ])
+    net_text = " ".join(net.upper() for net in graph)
+    part_text = " ".join(f"{part.footprint} {part.value}".upper() for part in board.parts)
     families = []
-    for family, tokens in (
-        ("USB", ("USB", "D+", "D-", "VBUS")),
-        ("Ethernet", ("ETH", "MDI", "PHY", "RJ45", "MAGNETIC")),
-        ("SDRAM", ("SDRAM", "DDR", "DQ", "DQS")),
-        ("QSPI", ("QSPI", "QUADSPI", "QSPI_")),
-        ("CAN", ("CANH", "CANL", "CAN_")),
-        ("LCD", ("LCD", "RGB", "LTDC", "TMDS")),
-        ("Camera", ("CSI", "MIPI", "CAMERA")),
-        ("SDIO", ("SDIO", "SDMMC", "SD_CARD")),
-        ("PCIe", ("PCIE", "PCI_EXPRESS")),
-        ("HDMI", ("HDMI",)),
-        ("RF", ("RF", "ANT", "SMA", "U.FL", "MMCX")),
-        ("Power conversion", ("BUCK", "BOOST", "SW", "LX", "VIN", "VOUT", "REG")),
-        ("Analog", ("ADC", "DAC", "OPAMP", "ANALOG", "VREF")),
-        ("FPGA", ("FPGA", "ICE40", "ECP5", "ARTIX", "ZYNQ")),
-    ):
-        if any(token in text for token in tokens):
+    checks = (
+        ("USB", ("USB", "D+", "D-", "VBUS"), ()),
+        ("Ethernet", ("ETH", "MDI", "PHY", "RJ45", "MAGNETIC"), ("ETHERNET",)),
+        ("SDRAM", ("SDRAM", "DDR", "DQ", "DQS"), ()),
+        ("QSPI", ("QSPI", "QUADSPI", "QSPI_"), ()),
+        ("CAN", ("CANH", "CANL", "CAN_"), ()),
+        ("LCD", ("LCD", "RGB", "LTDC", "TMDS"), ()),
+        ("Camera", ("CSI", "MIPI", "CAMERA"), ()),
+        ("SDIO", ("SDIO", "SDMMC", "SD_CARD"), ()),
+        ("PCIe", ("PCIE", "PCI_EXPRESS"), ()),
+        ("HDMI", ("HDMI",), ("HDMI",)),
+        ("Analog", ("ADC", "DAC", "OPAMP", "ANALOG", "VREF"), ()),
+        ("FPGA", ("FPGA", "ICE40", "ECP5", "ARTIX", "ZYNQ"), ("FPGA", "ICE40", "ECP5", "ARTIX", "ZYNQ")),
+        ("Power conversion", ("BUCK", "BOOST", "VIN", "VOUT", "REG"), ("BUCK", "BOOST", "CONVERTER", "REGULATOR", "LDO")),
+    )
+    for family, net_tokens, part_tokens in checks:
+        if any(token in net_text for token in net_tokens) or any(token in part_text for token in part_tokens):
             families.append(family)
+    rf_nets = any(token in net_text for token in ("RF", "RF_", "ANT", "ANT_", "SMA", "U.FL", "MMCX"))
+    rf_parts = any(token in part_text for token in ("SMA", "U.FL", "MMCX"))
+    if rf_nets or rf_parts:
+        families.append("RF")
     return families
 
 

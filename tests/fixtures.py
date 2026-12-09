@@ -135,7 +135,7 @@ def write_kicad_fixture(path: str | Path, *, legacy: bool = False) -> Path:
     return target
 
 
-def write_odb_fixture(path: str | Path) -> Path:
+def write_odb_fixture(path: str | Path, *, prefix: str = "") -> Path:
     target = Path(path)
     target.parent.mkdir(parents=True, exist_ok=True)
     matrix = """STEP {
@@ -236,5 +236,5 @@ OE
     }
     with zipfile.ZipFile(target, "w", compression=zipfile.ZIP_DEFLATED) as archive:
         for name, text in files.items():
-            archive.writestr(name, text)
+            archive.writestr(prefix + name, text)
     return target

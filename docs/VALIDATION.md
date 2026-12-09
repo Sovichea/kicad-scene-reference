@@ -32,7 +32,7 @@ kicad-reference search outputs/package "Jetson Ethernet"
 
 `python -m pytest -q`:
 
-- 22 tests passed.
+- 23 tests passed.
 - Constructed fixtures cover modern and legacy KiCad, ODB++ component/pad/net
   Y-up conversion, local/global transforms, series and decoupling patterns,
   metrics, catalog verification/tamper detection, viewer rendering and parity.
@@ -97,15 +97,16 @@ The constructed ODB++ fixture also verifies:
 - line, pad, via, drill and profile extraction;
 - through-hole pad detection from drill features.
 
-## Catalog and package
+## Batch timing and catalog package
 
 | Item | Value |
 |---|---:|
+| Cached batch time | 20.11 s |
 | Boards | 9 |
 | Expanded catalog files | 54 |
-| Expanded bytes | 36,748,182 |
+| Expanded bytes | 36,747,948 |
 | Compressed package files | 54 |
-| Compressed package bytes | 2,176,088 |
+| Compressed package bytes | 2,176,053 |
 | Compression | Brotli quality 6, independent streams |
 | Catalog verification | pass |
 | Package verification against original | pass |
@@ -169,3 +170,5 @@ The PoC demonstrates the data flow and retrieval workflow. Before expanding to
 
 Do not expand scope solely to increase board count. Conversion fidelity and
 pattern usefulness are the gating measures.
+
+

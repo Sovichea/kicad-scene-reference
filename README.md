@@ -117,14 +117,24 @@ See [docs/PROVENANCE-AND-LICENSING.md](docs/PROVENANCE-AND-LICENSING.md).
 - 1,299 components, 4,643 pads, 25,958 routed tracks and 2,397 vias across
   the initial batch.
 - 180 functional patterns across 6 pattern kinds.
-- 36.7 MB expanded catalog; 2.18 MB compressed package.
+- 36.75 MB expanded catalog; 2.18 MB compressed package.
 - ICE40 native-vs-ODB++ parity: 0 origin, rotation, side or pad-net mismatches
   over 341 compared pads; 279 vias on both views.
-- 22 deterministic tests pass; optional integration tests pass for ICE40 and
+- 23 deterministic tests pass; optional integration tests pass for ICE40 and
   Uno when the local source cache is configured.
 
 Measured details, commands and limitations are in
-[docs/VALIDATION.md](docs/VALIDATION.md).
+[docs/VALIDATION.md](docs/VALIDATION.md). Architecture and retrieval guidance:
+
+- [Architecture](docs/ARCHITECTURE.md)
+- [PoC scope and stopping criteria](docs/POC-SCOPE.md)
+- [Placement and coordinate model](docs/PLACEMENT-MODEL.md)
+- [Routing and metrics](docs/ROUTING-AND-METRICS.md)
+- [Provenance and licensing](docs/PROVENANCE-AND-LICENSING.md)
+- [Corpus acquisition plan](docs/CORPUS.md)
+- [Agent retrieval workflow](docs/AGENT-RETRIEVAL.md)
+- [Implementation plan](docs/IMPLEMENTATION-PLAN.md)
+- [Optimizer findings](docs/OPTIMIZER-FINDINGS.md)
 
 ## Stopping criteria
 
@@ -150,3 +160,5 @@ and a failed layout-quality benchmark; it is not polished in this phase.
 Repository source code is MIT. Extracted board data inherits the upstream
 board license; see each board summary and the attribution file. Do not publish
 restricted vendor data.
+
+

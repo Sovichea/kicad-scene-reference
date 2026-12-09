@@ -1,3 +1,5 @@
+import zipfile
+
 from kicad_scene_reference.importers.odbpp import load_odb_board, parse_symbol
 from tests.fixtures import write_odb_fixture
 
@@ -28,6 +30,20 @@ def test_minimal_odb_archive(tmp_path):
     assert board.outline is not None
     assert board.outline.bounds == (0.0, 0.0, 60.0, 40.0)
     assert board.unsupported == []
+
+
+def test_odb_prefix_and_nested_archive(tmp_path):
+    prefixed = write_odb_fixture(tmp_path / "prefixed.zip", prefix="odb/")
+    board = load_odb_board(prefixed)
+    assert board.parts[0].reference == "U1"
+    assert board.outline.bounds == (0.0, 0.0, 60.0, 40.0)
+
+    nested = tmp_path / "manufacturing.zip"
+    with zipfile.ZipFile(nested, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr("MB1381B.tgz", prefixed.read_bytes())
+        archive.writestr("pick-and-place.txt", "U1 MCU TopLayer TEST 9.0 -10.0 0 desc\n")
+    board = load_odb_board(nested)
+    assert board.parts[0].reference == "U1"
 
 
 def test_symbol_units_and_shapes():
