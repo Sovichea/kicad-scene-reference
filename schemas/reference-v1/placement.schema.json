@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kicad-scene-reference-placement/1",
+  "title": "Reference placement",
+  "type": "object",
+  "required": ["schema", "board_id", "coordinate_system", "components", "counts"],
+  "properties": {
+    "schema": {"const": "kicad-scene-reference-placement/1"},
+    "board_id": {"type": "string"},
+    "tool_version": {"type": "string"},
+    "source": {"type": "object"},
+    "coordinate_system": {"type": "object"},
+    "counts": {"type": "object"},
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["reference", "side", "origin_mm", "rotation_deg", "mirrored", "assembly_centroid_mm", "pads"],
+        "properties": {
+          "reference": {"type": "string"},
+          "uuid": {"type": "string"},
+          "footprint": {"type": "string"},
+          "value": {"type": "string"},
+          "mpn": {"type": ["string", "null"]},
+          "side": {"enum": ["F", "B"]},
+          "mirrored": {"type": "boolean"},
+          "origin_mm": {"type": "array", "minItems": 2, "maxItems": 2},
+          "assembly_centroid_mm": {"type": "array", "minItems": 2, "maxItems": 2},
+          "centroid_source": {"type": "string"},
+          "rotation_deg": {"type": "number"},
+          "population": {"enum": ["populated", "dnp", "unknown"]},
+          "body_bbox_local_mm": {"type": ["array", "null"]},
+          "courtyard_bbox_local_mm": {"type": ["array", "null"]},
+          "body_bounds_board_mm": {"type": ["array", "null"]},
+          "courtyard_bounds_board_mm": {"type": ["array", "null"]},
+          "edge_distance_mm": {"type": ["number", "null"]},
+          "body": {"type": "array"},
+          "courtyard": {"type": "array"},
+          "pads": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["number", "net", "at_mm", "local_mm", "angle_deg", "size_mm", "layers"],
+              "properties": {
+                "number": {"type": "string"},
+                "name": {"type": "string"},
+                "net": {"type": ["string", "null"]},
+                "at_mm": {"type": "array", "minItems": 2, "maxItems": 2},
+                "local_mm": {"type": "array", "minItems": 2, "maxItems": 2},
+                "angle_deg": {"type": "number"},
+                "angle_delta_deg": {"type": "number"},
+                "shape": {"type": "string"},
+                "size_mm": {"type": "array", "minItems": 2, "maxItems": 2},
+                "layers": {"type": "array", "items": {"type": "string"}},
+                "drill_mm": {"type": "number"},
+                "drill_size_mm": {"type": "array", "minItems": 2, "maxItems": 2},
+                "plated": {"type": "boolean"},
+                "pad_type": {"type": "string"},
+                "pinfunction": {"type": "string"},
+                "pintype": {"type": "string"},
+                "status": {"type": "string"}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

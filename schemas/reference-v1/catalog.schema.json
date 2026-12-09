@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kicad-scene-reference-catalog/1",
+  "title": "Reference catalog manifest",
+  "type": "object",
+  "required": ["schema", "catalog_id", "source_set", "public_only", "counts", "files", "boards", "pattern_kinds"],
+  "properties": {
+    "schema": {"const": "kicad-scene-reference-catalog/1"},
+    "catalog_id": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "source_set": {"type": "string"},
+    "public_only": {"type": "boolean"},
+    "counts": {
+      "type": "object",
+      "required": ["boards", "patterns", "pattern_kinds", "skipped"],
+      "additionalProperties": {"type": "integer", "minimum": 0}
+    },
+    "skipped": {"type": "array"},
+    "files": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["path", "bytes", "sha256"],
+        "properties": {
+          "path": {"type": "string"},
+          "bytes": {"type": "integer", "minimum": 0},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        }
+      }
+    },
+    "boards": {"type": "array"},
+    "pattern_kinds": {"type": "object"}
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kicad-scene-reference-package/1",
+  "title": "Compressed reference package manifest",
+  "type": "object",
+  "required": ["schema", "package_id", "catalog_id", "counts", "compression", "files", "boards", "pattern_kinds"],
+  "properties": {
+    "schema": {"const": "kicad-scene-reference-package/1"},
+    "package_id": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "catalog_id": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "source_set": {"type": "string"},
+    "counts": {"type": "object"},
+    "compression": {
+      "type": "object",
+      "required": ["algorithm", "quality", "independent_streams"],
+      "properties": {
+        "algorithm": {"const": "brotli"},
+        "quality": {"type": "integer", "minimum": 0, "maximum": 11},
+        "independent_streams": {"type": "boolean"}
+      }
+    },
+    "files": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["path", "compressed_bytes", "uncompressed_bytes", "compressed_sha256", "uncompressed_sha256"],
+        "properties": {
+          "path": {"type": "string"},
+          "compressed_bytes": {"type": "integer", "minimum": 0},
+          "uncompressed_bytes": {"type": "integer", "minimum": 0},
+          "compressed_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "uncompressed_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        }
+      }
+    },
+    "boards": {"type": "array"},
+    "pattern_kinds": {"type": "object"}
+  }
+}

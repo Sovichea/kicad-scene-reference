@@ -1,0 +1,271 @@
+{
+  "schema": "kicad-scene-reference-sources/1",
+  "revision": "initial-poc",
+  "sources": [
+    {
+      "id": "arduino-uno-rev3e",
+      "board_id": "arduino-uno-rev3e",
+      "manufacturer": "Arduino",
+      "family": "Uno",
+      "product": "A000066",
+      "revision": "Rev3e",
+      "kind": "reference",
+      "format": "eagle",
+      "url": "https://raw.githubusercontent.com/arduino/docs-content/dab66ecbd6ad52cd742da6c19c5b6330a7f2caae/content/hardware/uno/boards/uno-rev3/downloads/A000066-cad-files.zip",
+      "source_page": "https://docs.arduino.cc/hardware/uno-rev3/",
+      "commit": "dab66ecbd6ad52cd742da6c19c5b6330a7f2caae",
+      "sha256": "532b306cb153846eafc0ca9fe991d7a4dfa0c52dcefafa2efeaebf4b845ec820",
+      "size_bytes": 303265,
+      "member": "A000066-cad-files/UNO-TH_Rev3e.brd",
+      "member_sha256": "599de43d9f8a0e1474564f75c732b474fee696529cf7f0cb38ab2511b51261f3",
+      "license": {
+        "spdx": "CC-BY-SA-4.0",
+        "name": "Creative Commons Attribution-ShareAlike 4.0 International",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "redistribution": "allowed",
+        "publish_derived": true,
+        "attribution": "Arduino Uno Rev3e CAD files, Arduino, CC BY-SA 4.0"
+      },
+      "converter": "kicad-cli pcb import --format eagle",
+      "notes": [
+        "The source archive is an Eagle board; KiCad import is the validated conversion path.",
+        "The Arduino demo in kicad-scene is a derived mechanical benchmark, not this reference extraction."
+      ]
+    },
+    {
+      "id": "antmicro-qomu-dev-board",
+      "board_id": "antmicro-qomu-dev-board",
+      "manufacturer": "Antmicro",
+      "family": "Qomu",
+      "product": "Qomu development board",
+      "revision": "main-73d7716",
+      "kind": "reference",
+      "format": "kicad",
+      "url": "https://raw.githubusercontent.com/antmicro/qomu-dev-board/73d77165bd394f650a374168129094ee2da821b9/qomu-board.kicad_pcb",
+      "source_page": "https://github.com/antmicro/qomu-dev-board",
+      "commit": "73d77165bd394f650a374168129094ee2da821b9",
+      "sha256": "a5cdd3522637a905e0d927c71ae900cdd139b6e588cde219c54b27423185c415",
+      "size_bytes": 421060,
+      "license": {
+        "spdx": "CC-BY-SA-4.0",
+        "name": "Creative Commons Attribution-ShareAlike 4.0 International",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "redistribution": "allowed",
+        "publish_derived": true,
+        "attribution": "Antmicro Qomu development board, CC BY-SA 4.0"
+      },
+      "notes": [
+        "Legacy KiCad 5 module/fp_text syntax is normalized in memory.",
+        "Six documented copper layers with conventional vias."
+      ]
+    },
+    {
+      "id": "antmicro-jetson-nano-baseboard",
+      "board_id": "antmicro-jetson-nano-baseboard",
+      "manufacturer": "Antmicro",
+      "family": "Jetson Nano baseboard",
+      "product": "Jetson Nano/TX2 NX/Xavier NX baseboard",
+      "revision": "main-d8d0b2d",
+      "kind": "reference",
+      "format": "kicad",
+      "url": "https://raw.githubusercontent.com/antmicro/jetson-nano-baseboard/d8d0b2d71ab4cc4bcdb204a09f78be40d4c8cda3/jetson-nano-baseboard.kicad_pcb",
+      "source_page": "https://github.com/antmicro/jetson-nano-baseboard",
+      "commit": "d8d0b2d71ab4cc4bcdb204a09f78be40d4c8cda3",
+      "sha256": "8fc7b361091f1ab5b2026f65fc0c0ea42e16caa705cd52e63c3c48e6ba887252",
+      "size_bytes": 26870665,
+      "license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache License 2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "redistribution": "allowed",
+        "publish_derived": true,
+        "attribution": "Antmicro Jetson Nano baseboard, Apache-2.0"
+      },
+      "notes": [
+        "Large multilayer board with high-speed interfaces; primary acquisition-scale stress case."
+      ]
+    },
+    {
+      "id": "antmicro-ict-baseboard",
+      "board_id": "antmicro-ict-baseboard",
+      "manufacturer": "Antmicro",
+      "family": "ICT baseboard",
+      "product": "FT4232H in-circuit-test baseboard",
+      "revision": "main-181d6ed",
+      "kind": "reference",
+      "format": "kicad",
+      "url": "https://raw.githubusercontent.com/antmicro/ict-baseboard/181d6ed7d2d9dfb358dd2b64046e3debdf4ee9ac/ict-baseboard.kicad_pcb",
+      "source_page": "https://github.com/antmicro/ict-baseboard",
+      "commit": "181d6ed7d2d9dfb358dd2b64046e3debdf4ee9ac",
+      "sha256": "d76de363354abeddab36c3c5caa4968446f35a13fb102bb54bfc626a8c905807",
+      "size_bytes": 11315540,
+      "license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache License 2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "redistribution": "allowed",
+        "publish_derived": true,
+        "attribution": "Antmicro ICT baseboard, Apache-2.0"
+      }
+    },
+    {
+      "id": "antmicro-environment-sensor",
+      "board_id": "antmicro-environment-sensor",
+      "manufacturer": "Antmicro",
+      "family": "Environment sensor",
+      "product": "Environment sensor",
+      "revision": "main-c876124",
+      "kind": "reference",
+      "format": "kicad",
+      "url": "https://raw.githubusercontent.com/antmicro/environment-sensor/c8761240928e3aeb25eb5d77977b3b764567f9e0/environment-sensor.kicad_pcb",
+      "source_page": "https://github.com/antmicro/environment-sensor",
+      "commit": "c8761240928e3aeb25eb5d77977b3b764567f9e0",
+      "sha256": "493b0ee9eb319d68ea5c16f3ffa0dfcabeb585e1d0c35b6c45223b357ea2febc",
+      "size_bytes": 6304983,
+      "license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache License 2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "redistribution": "allowed",
+        "publish_derived": true,
+        "attribution": "Antmicro environment sensor, Apache-2.0"
+      }
+    },
+    {
+      "id": "antmicro-job-storage-expansion",
+      "board_id": "antmicro-job-storage-expansion",
+      "manufacturer": "Antmicro",
+      "family": "Jetson Orin baseboard",
+      "product": "Storage expansion",
+      "revision": "main-ff4f684",
+      "kind": "reference",
+      "format": "kicad",
+      "url": "https://raw.githubusercontent.com/antmicro/job-storage-expansion/ff4f6849db5f23e5d651a9c7f5dddf0064ad2851/jetson-orin-baseboard-storage-expansion.kicad_pcb",
+      "source_page": "https://github.com/antmicro/job-storage-expansion",
+      "commit": "ff4f6849db5f23e5d651a9c7f5dddf0064ad2851",
+      "sha256": "e4d4e9c1ad49af05a2027e78112fbeed79c4802f272f7aa4f69c3e253db8b349",
+      "size_bytes": 7078401,
+      "license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache License 2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "redistribution": "allowed",
+        "publish_derived": true,
+        "attribution": "Antmicro Jetson Orin storage expansion, Apache-2.0"
+      }
+    },
+    {
+      "id": "antmicro-hdmi-mipi-bridge",
+      "board_id": "antmicro-hdmi-mipi-bridge",
+      "manufacturer": "Antmicro",
+      "family": "Video bridge",
+      "product": "HDMI to MIPI bridge",
+      "revision": "main-6c68328",
+      "kind": "reference",
+      "format": "kicad",
+      "url": "https://raw.githubusercontent.com/antmicro/hdmi-mipi-bridge/6c683289a3191ee6c92cf4f9065ca9b6cb2c0784/antmicro-hdmi-mipi-bridge-hw.kicad_pcb",
+      "source_page": "https://github.com/antmicro/hdmi-mipi-bridge",
+      "commit": "6c683289a3191ee6c92cf4f9065ca9b6cb2c0784",
+      "sha256": "565fee5d249c0389b434458f0e5d21a97d377ae6d861dedfbdf5b4e5d5cd86a8",
+      "size_bytes": 8634620,
+      "license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache License 2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "redistribution": "allowed",
+        "publish_derived": true,
+        "attribution": "Antmicro HDMI MIPI bridge, Apache-2.0"
+      }
+    },
+    {
+      "id": "olimex-ice40hx1k-evb",
+      "board_id": "olimex-ice40hx1k-evb",
+      "manufacturer": "Olimex",
+      "family": "iCE40",
+      "product": "iCE40HX1K-EVB",
+      "revision": "Rev_B-main-91f3b5a",
+      "kind": "reference",
+      "format": "kicad",
+      "url": "https://raw.githubusercontent.com/OLIMEX/iCE40HX1K-EVB/91f3b5aff50258ddb40c021a21d4fd871633fc80/iCE40HX1K-EVB_Rev_B.kicad_pcb",
+      "source_page": "https://github.com/OLIMEX/iCE40HX1K-EVB",
+      "commit": "91f3b5aff50258ddb40c021a21d4fd871633fc80",
+      "sha256": "18407352cb5c31bc5c93804af764220f158017b8d2e7f2da5585a5155d188ca1",
+      "size_bytes": 859725,
+      "license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache License 2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "redistribution": "allowed",
+        "publish_derived": true,
+        "attribution": "Olimex iCE40HX1K-EVB, Apache-2.0"
+      },
+      "notes": ["Legacy KiCad 4/5 module syntax is normalized in memory."]
+    },
+    {
+      "id": "olimex-bb-pwr-8009",
+      "board_id": "olimex-bb-pwr-8009",
+      "manufacturer": "Olimex",
+      "family": "Breadboard power",
+      "product": "BB-PWR-8009",
+      "revision": "Rev_A-main-7212aa3",
+      "kind": "reference",
+      "format": "kicad",
+      "url": "https://raw.githubusercontent.com/OLIMEX/BB-PWR-8009/7212aa316ec45b24c6625b199ef836c351ad1c37/BB-PWR-8009_revA.kicad_pcb",
+      "source_page": "https://github.com/OLIMEX/BB-PWR-8009",
+      "commit": "7212aa316ec45b24c6625b199ef836c351ad1c37",
+      "sha256": "7c0f75262f47fef61f292a0e7cd6cb39160c2e243065b512641f35c8179e4427",
+      "size_bytes": 69698,
+      "license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache License 2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "redistribution": "allowed",
+        "publish_derived": true,
+        "attribution": "Olimex BB-PWR-8009, Apache-2.0"
+      },
+      "notes": ["Simple two-layer power board used as a placement/pattern sanity case."]
+    },
+    {
+      "id": "st-mb1381b",
+      "board_id": "st-mb1381b",
+      "manufacturer": "STMicroelectronics",
+      "family": "STM32H745/H750 Discovery",
+      "product": "MB1381B",
+      "revision": "H745XI variant",
+      "kind": "reference",
+      "format": "odbpp",
+      "url": "https://www.st.com/resource/en/board_manufacturing_specification/mb1381-manufacturing.zip",
+      "altium_url": "https://www.st.com/resource/en/board_manufacturing_specification/mb1381-bdp.zip",
+      "source_page": "https://www.st.com/en/evaluation-tools/stm32h750b-dk.html",
+      "commit": null,
+      "sha256": null,
+      "size_bytes": null,
+      "license": {
+        "spdx": "LicenseRef-ST-Proprietary",
+        "name": "ST board design files; public availability does not grant redistribution",
+        "url": "https://www.st.com/en/evaluation-tools/stm32h750b-dk.html",
+        "redistribution": "restricted",
+        "publish_derived": false,
+        "attribution": "STMicroelectronics MB1381B board design files"
+      },
+      "acquisition": {
+        "status": "blocked",
+        "reason": "vendor ZIP endpoint timed out repeatedly from this environment; the schematic PDF endpoint is reachable",
+        "local_only": true
+      },
+      "expected": {
+        "components": 583,
+        "pads": 2292,
+        "eda_snt_matching": 2289,
+        "eda_snt_conflicting": 0,
+        "sdram_resistor_linked_paths": 38,
+        "copper_layers": 6,
+        "via_technology": "through"
+      },
+      "notes": [
+        "First conversion-validation target. Keep the vendor archive and derived geometry in the local cache; never publish it.",
+        "Do not infer population from presence alone; use the separate pick-and-place file when available."
+      ]
+    }
+  ]
+}

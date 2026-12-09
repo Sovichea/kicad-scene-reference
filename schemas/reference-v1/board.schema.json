@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kicad-scene-reference-board/1",
+  "title": "Reference board summary",
+  "type": "object",
+  "required": ["schema", "id", "kind", "source", "coordinate_system", "board", "counts", "components", "nets", "pattern_summary", "routing_summary", "extraction", "fingerprint"],
+  "properties": {
+    "schema": {"const": "kicad-scene-reference-board/1"},
+    "id": {"type": "string", "minLength": 1},
+    "kind": {"enum": ["reference", "benchmark"]},
+    "tool_version": {"type": "string"},
+    "source": {"type": "object"},
+    "coordinate_system": {"type": "object"},
+    "board": {
+      "type": "object",
+      "required": ["source_format", "bounds_mm", "frame_offset_mm", "outline", "copper_layers", "layer_count", "via_technology"],
+      "properties": {
+        "source_format": {"type": "string"},
+        "source_bounds_mm": {"type": ["array", "null"]},
+        "bounds_mm": {"type": ["array", "null"], "minItems": 4, "maxItems": 4},
+        "frame_offset_mm": {"type": "array", "minItems": 2, "maxItems": 2},
+        "outline": {"type": ["object", "null"]},
+        "copper_layers": {"type": "array", "items": {"type": "string"}},
+        "layer_count": {"type": "integer", "minimum": 1},
+        "stackup": {"type": "array"},
+        "thickness_mm": {"type": "number"},
+        "material": {"type": "string"},
+        "via_technology": {"type": "object"}
+      }
+    },
+    "counts": {
+      "type": "object",
+      "required": ["components", "pads", "nets", "tracks", "vias", "zones", "patterns"],
+      "additionalProperties": {"type": "integer", "minimum": 0}
+    },
+    "interfaces": {"type": "array", "items": {"type": "string"}},
+    "net_classes": {"type": "object"},
+    "components": {"type": "array"},
+    "nets": {"type": "array"},
+    "pattern_summary": {"type": "array"},
+    "routing_summary": {"type": "object"},
+    "metrics_summary": {"type": "object"},
+    "fingerprint": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "extraction": {
+      "type": "object",
+      "required": ["status", "unsupported", "approximations"],
+      "properties": {
+        "status": {"enum": ["complete", "approximate", "partial", "validation_failed"]},
+        "unsupported": {"type": "array", "items": {"type": "string"}},
+        "approximations": {"type": "array", "items": {"type": "string"}},
+        "normalization": {"type": "object"},
+        "conversion_report": {"type": ["object", "null"]},
+        "limitations": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

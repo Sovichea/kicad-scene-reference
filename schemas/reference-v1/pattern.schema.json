@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kicad-scene-reference-pattern/1",
+  "title": "Reference functional pattern",
+  "type": "object",
+  "required": ["schema", "id", "board_id", "kind", "label", "confidence", "anchor", "placement_frame", "members", "nets", "routing", "constraints", "evidence", "inferred_intent"],
+  "properties": {
+    "schema": {"const": "kicad-scene-reference-pattern/1"},
+    "id": {"type": "string"},
+    "board_id": {"type": "string"},
+    "kind": {
+      "enum": [
+        "series_termination",
+        "decoupling",
+        "bga_backside_decoupling",
+        "crystal_oscillator",
+        "usb_interface",
+        "power_converter",
+        "connector_edge"
+      ]
+    },
+    "label": {"type": "string"},
+    "confidence": {"enum": ["high", "medium", "low"]},
+    "tool_version": {"type": "string"},
+    "anchor": {
+      "type": "object",
+      "required": ["reference", "origin_mm", "rotation_deg", "side", "mirrored"],
+      "properties": {
+        "reference": {"type": "string"},
+        "origin_mm": {"type": "array", "minItems": 2, "maxItems": 2},
+        "rotation_deg": {"type": "number"},
+        "side": {"enum": ["F", "B"]},
+        "mirrored": {"type": "boolean"}
+      }
+    },
+    "placement_frame": {
+      "type": "object",
+      "required": ["name", "anchor", "anchor_side", "block_mirrored"],
+      "properties": {
+        "name": {"const": "anchor_local"},
+        "anchor": {"type": "string"},
+        "anchor_side": {"enum": ["F", "B"]},
+        "block_mirrored": {"type": "boolean"}
+      }
+    },
+    "members": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["reference", "role", "side", "side_relation", "origin_mm", "offset_anchor_mm", "offset_block_mm", "angle_delta_deg"],
+        "properties": {
+          "reference": {"type": "string"},
+          "role": {"type": "string"},
+          "side": {"enum": ["F", "B"]},
+          "side_relation": {"enum": ["same", "opposite"]},
+          "origin_mm": {"type": "array", "minItems": 2, "maxItems": 2},
+          "offset_anchor_mm": {"type": "array", "minItems": 2, "maxItems": 2},
+          "offset_block_mm": {"type": "array", "minItems": 2, "maxItems": 2},
+          "angle_delta_deg": {"type": "number"},
+          "pad_offsets_anchor_mm": {"type": "object"},
+          "pad_offsets_block_mm": {"type": "object"}
+        }
+      }
+    },
+    "nets": {"type": "array"},
+    "routing": {"type": "object"},
+    "constraints": {
+      "type": "object",
+      "properties": {
+        "observed": {"type": "object"},
+        "inferred": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["method", "facts"],
+      "properties": {
+        "method": {"type": "string"},
+        "facts": {"type": "array", "items": {"type": "string"}},
+        "limitations": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "inferred_intent": {"type": "array", "items": {"type": "string"}}
+  }
+}

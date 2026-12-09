@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kicad-scene-reference-routing/1",
+  "title": "Reference routing and copper",
+  "type": "object",
+  "required": ["schema", "board_id", "copper_layers", "tracks", "graphics", "vias", "zones", "summary"],
+  "properties": {
+    "schema": {"const": "kicad-scene-reference-routing/1"},
+    "board_id": {"type": "string"},
+    "tool_version": {"type": "string"},
+    "source": {"type": "object"},
+    "coordinate_system": {"type": "object"},
+    "stackup": {"type": "array"},
+    "copper_layers": {"type": "array", "items": {"type": "string"}},
+    "tracks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "net", "layer", "start_mm", "end_mm", "width_mm", "length_mm"],
+        "properties": {
+          "id": {"type": "string"},
+          "net": {"type": ["string", "null"]},
+          "layer": {"type": "string"},
+          "start_mm": {"type": "array", "minItems": 2, "maxItems": 2},
+          "end_mm": {"type": "array", "minItems": 2, "maxItems": 2},
+          "mid_mm": {"type": ["array", "null"]},
+          "width_mm": {"type": "number", "exclusiveMinimum": 0},
+          "length_mm": {"type": "number", "minimum": 0},
+          "arc": {"type": "boolean"},
+          "status": {"type": "string"}
+        }
+      }
+    },
+    "graphics": {"type": "array"},
+    "vias": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "net", "at_mm", "diameter_mm", "drill_mm", "layers", "type"],
+        "properties": {
+          "id": {"type": "string"},
+          "net": {"type": ["string", "null"]},
+          "at_mm": {"type": "array", "minItems": 2, "maxItems": 2},
+          "diameter_mm": {"type": "number", "minimum": 0},
+          "drill_mm": {"type": "number", "minimum": 0},
+          "layers": {"type": "array", "items": {"type": "string"}},
+          "span": {"type": "integer", "minimum": 0},
+          "type": {"enum": ["through", "blind", "buried", "unknown"]},
+          "status": {"type": "string"}
+        }
+      }
+    },
+    "zones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "net", "layers", "keepout", "outline", "fills"],
+        "properties": {
+          "id": {"type": "string"},
+          "net": {"type": ["string", "null"]},
+          "name": {"type": "string"},
+          "layers": {"type": "array", "items": {"type": "string"}},
+          "priority": {"type": "integer"},
+          "keepout": {"type": "boolean"},
+          "outline": {"type": ["object", "null"]},
+          "outline_area_mm2": {"type": "number", "minimum": 0},
+          "fills": {"type": "array"},
+          "status": {"type": "string"}
+        }
+      }
+    },
+    "summary": {"type": "object"}
+  }
+}

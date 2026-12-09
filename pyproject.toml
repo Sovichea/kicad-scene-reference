@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kicad-scene-reference"
+version = "0.1.0"
+description = "Searchable engineering reference corpus for PCB placement and routing patterns extracted from professional designs."
+readme = "README.md"
+requires-python = ">=3.10,<3.14"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Sovichea Tep", email = "sovichea.tep@gmail.com" }]
+keywords = ["kicad", "pcb", "placement", "routing", "reference", "engineering"]
+dependencies = [
+  "kicad-scene>=0.1.0",
+  "shapely>=2,<3",
+  "brotli>=1.1",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Electronic Design Automation (EDA)",
+]
+
+[project.urls]
+Homepage = "https://github.com/Sovichea/kicad-scene-reference"
+Repository = "https://github.com/Sovichea/kicad-scene-reference"
+Issues = "https://github.com/Sovichea/kicad-scene-reference/issues"
+
+[project.scripts]
+kicad-reference = "kicad_scene_reference.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pypdf>=4", "cairosvg>=2.7", "Pillow>=10"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+packages = [
+  "kicad_scene_reference",
+  "kicad_scene_reference.importers",
+]
+
+[tool.setuptools.package-data]
+kicad_scene_reference = ["data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
