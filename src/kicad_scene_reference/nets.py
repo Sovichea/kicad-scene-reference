@@ -19,6 +19,8 @@ def is_power_net(name: str | None) -> bool:
     if not name or is_ground_net(name):
         return False
     upper = name.upper()
+    if upper in {"D+", "D-", "DP", "DM", "TX+", "TX-", "RX+", "RX-", "MDI+", "MDI-"}:
+        return False
     return any(hint in upper for hint in POWER_NET_HINTS)
 
 

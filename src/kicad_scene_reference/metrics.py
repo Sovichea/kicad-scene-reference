@@ -10,11 +10,9 @@ from __future__ import annotations
 import math
 from collections import defaultdict
 
-from .geometry import (
-    bbox_of_points,
-    point_distance_mm,
-    turn_angle_deg,
-)
+from shapely.geometry import Point
+
+from .geometry import bbox_of_points, point_distance_mm, turn_angle_deg
 from .model import BoardData, PartData
 from .nets import is_ground_net, is_power_net, net_graph, track_length
 
@@ -274,9 +272,7 @@ def _reference_plane_proxy(board: BoardData, graph: dict) -> dict:
         checked += 1
         for zone in ground_zones:
             for layer, geometry in zone.fills:
-                if layer in adjacent and geometry is not None and geometry.covers(
-                    __import__("shapely.geometry", fromlist=["Point"]).Point(midpoint)
-                ):
+                if layer in adjacent and geometry is not None and geometry.covers(Point(midpoint)):
                     covered += 1
                     break
             else:

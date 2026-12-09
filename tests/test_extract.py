@@ -7,7 +7,7 @@ from kicad_scene_reference.extract import (
     write_artifacts,
 )
 from kicad_scene_reference.importers.kicad import load_kicad_board
-from tests.fixtures import write_kicad_fixture
+from tests.fixtures import write_kicad_fixture, write_series_bank_fixture
 
 SOURCE = {
     "id": "fixture",
@@ -60,6 +60,20 @@ def test_series_termination_and_decoupling_patterns(tmp_path):
     decoupling = [item for item in patterns if item["kind"] == "decoupling"]
     assert decoupling
     assert any(item["anchor"]["reference"] == "U1" for item in decoupling)
+
+
+def test_series_bank_matches_mb1381_shape(tmp_path):
+    path = write_series_bank_fixture(tmp_path / "series-bank.kicad_pcb", count=38)
+    board = load_kicad_board(path)
+    provenance = source_provenance(SOURCE, {"sha256": "0" * 64, "size_bytes": path.stat().st_size})
+    artifacts = extract_board(board, provenance, "series-bank-fixture")
+    series = [item for item in artifacts["patterns"]["patterns"] if item["kind"] == "series_termination"]
+    assert len(series) == 1
+    pattern = series[0]
+    assert pattern["anchor"]["reference"] == "U6"
+    assert len([item for item in pattern["members"] if item["role"] == "series_resistor"]) == 38
+    assert len(pattern["nets"]) == 38
+    assert all(item["series_value"] == "33R" for item in pattern["nets"])
 
 
 def test_metrics_and_artifact_round_trip(tmp_path):

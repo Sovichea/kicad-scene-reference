@@ -120,7 +120,7 @@ See [docs/PROVENANCE-AND-LICENSING.md](docs/PROVENANCE-AND-LICENSING.md).
 - 36.75 MB expanded catalog; 2.18 MB compressed package.
 - ICE40 native-vs-ODB++ parity: 0 origin, rotation, side or pad-net mismatches
   over 341 compared pads; 279 vias on both views.
-- 23 deterministic tests pass; optional integration tests pass for ICE40 and
+- 24 deterministic tests pass; optional integration tests pass for ICE40 and
   Uno when the local source cache is configured.
 
 Measured details, commands and limitations are in
@@ -160,5 +160,6 @@ and a failed layout-quality benchmark; it is not polished in this phase.
 Repository source code is MIT. Extracted board data inherits the upstream
 board license; see each board summary and the attribution file. Do not publish
 restricted vendor data.
+
 
 

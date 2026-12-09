@@ -135,6 +135,63 @@ def write_kicad_fixture(path: str | Path, *, legacy: bool = False) -> Path:
     return target
 
 
+def series_bank_board_text(count: int = 38) -> str:
+    """Construct the MB1381-like MCU -> series resistors -> memory topology."""
+    nets = ['  (net 0 "")', '  (net 1 "GND")']
+    for index in range(count):
+        nets.append(f'  (net {index * 2 + 2} "SDRAM_D{index}_MCU")')
+        nets.append(f'  (net {index * 2 + 3} "SDRAM_D{index}")')
+    footprints = []
+    for reference, x, net_suffix in (("U6", 15.0, "MCU"), ("U7", 55.0, "MEM")):
+        pads = []
+        for index in range(count):
+            code = index * 2 + (2 if net_suffix == "MCU" else 3)
+            net = f"SDRAM_D{index}_{net_suffix}" if net_suffix == "MCU" else f"SDRAM_D{index}"
+            pads.append(
+                f'    (pad "{index + 1}" smd rect (at {-3.0 + (index % 10) * 0.7:.3f} '
+                f'{-3.0 + (index // 10) * 0.7:.3f}) (size 0.35 0.35) '
+                f'(layers "F.Cu" "F.Paste" "F.Mask") (net {code} "{net}"))'
+            )
+        footprints.append("\n".join([
+            f'  (footprint "Test:{reference}" (layer "F.Cu") (at {x} 25 0) (uuid "{reference}-uuid")',
+            f'    (property "Reference" "{reference}" (at 0 -5 0) (layer "F.SilkS"))',
+            f'    (property "Value" "{"MCU" if reference == "U6" else "SDRAM"}" (at 0 5 0) (layer "F.Fab"))',
+            '    (attr smd)',
+            '    (fp_rect (start -4 -4) (end 4 4) (stroke (width 0.1) (type solid)) (fill none) (layer "F.Fab") (uuid "fab"))',
+            *pads,
+            "  )",
+        ]))
+    resistors = []
+    for index in range(count):
+        resistors.append("\n".join([
+            f'  (footprint "Test:R_0402" (layer "F.Cu") (at 35 {5 + index * 0.8:.3f} 0) (uuid "R{index + 1}-uuid")',
+            f'    (property "Reference" "R{index + 1}" (at 0 -1.5 0) (layer "F.SilkS"))',
+            '    (property "Value" "33R" (at 0 1.5 0) (layer "F.Fab"))',
+            '    (attr smd)',
+            f'    (pad "1" smd roundrect (at -0.5 0) (size 0.5 0.5) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.25) (net {index * 2 + 2} "SDRAM_D{index}_MCU"))',
+            f'    (pad "2" smd roundrect (at 0.5 0) (size 0.5 0.5) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.25) (net {index * 2 + 3} "SDRAM_D{index}"))',
+            "  )",
+        ]))
+    return "\n".join([
+        '(kicad_pcb (version 20240108) (generator "reference-fixture")',
+        '  (general (thickness 1.6))',
+        '  (paper "A4")',
+        '  (layers (0 "F.Cu" signal) (31 "B.Cu" signal) (37 "F.SilkS" user) (44 "Edge.Cuts" user))',
+        *nets,
+        *footprints,
+        *resistors,
+        '  (gr_rect (start 0 0) (end 70 50) (stroke (width 0.1) (type solid)) (fill none) (layer "Edge.Cuts") (uuid "edge"))',
+        "  )",
+    ]) + "\n"
+
+
+def write_series_bank_fixture(path: str | Path, count: int = 38) -> Path:
+    target = Path(path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(series_bank_board_text(count), encoding="utf-8", newline="\n")
+    return target
+
+
 def write_odb_fixture(path: str | Path, *, prefix: str = "") -> Path:
     target = Path(path)
     target.parent.mkdir(parents=True, exist_ok=True)

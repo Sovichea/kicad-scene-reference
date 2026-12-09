@@ -32,10 +32,13 @@ kicad-reference search outputs/package "Jetson Ethernet"
 
 `python -m pytest -q`:
 
-- 23 tests passed.
+- 24 tests passed.
 - Constructed fixtures cover modern and legacy KiCad, ODB++ component/pad/net
   Y-up conversion, local/global transforms, series and decoupling patterns,
   metrics, catalog verification/tamper detection, viewer rendering and parity.
+- A constructed 38-net MCU -> series resistors -> SDRAM bank reproduces the
+  MB1381B topology and extracts exactly 38 resistor-linked paths with 38
+  observed 33R series elements.
 
 Optional integration tests (`tests/test_integration_corpus.py`) were run with
 `KICAD_REFERENCE_CACHE` and `KICAD_CLI` configured:
@@ -170,5 +173,6 @@ The PoC demonstrates the data flow and retrieval workflow. Before expanding to
 
 Do not expand scope solely to increase board count. Conversion fidelity and
 pattern usefulness are the gating measures.
+
 
 
