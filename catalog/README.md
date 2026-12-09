@@ -13,7 +13,7 @@ catalog/latest.json
 catalog is:
 
 ```text
-catalog/v1/expanded-2026-12/manifest.json
+catalog/v1/expanded-2026-12-r2/manifest.json
 ```
 
 ## Contents
@@ -36,7 +36,7 @@ From the repository root:
 ```sh
 python -m pip install -e ../kicad-scene
 python -m pip install -e .
-kicad-reference verify catalog/v1/expanded-2026-12
+kicad-reference verify catalog
 ```
 
 ## Retrieval
@@ -67,3 +67,4 @@ data inherits the upstream board licenses.
 
 The catalog does not include original vendor archives or an unrestricted
 right to redistribute them.
+

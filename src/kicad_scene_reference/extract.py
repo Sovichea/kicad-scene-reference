@@ -16,8 +16,8 @@ from .geometry import (
 from .metrics import calculate_metrics
 from .model import BoardData
 from .nets import net_class_counts, net_graph, net_summary
-from .patterns import extract_patterns, pattern_summary
 from .pattern_validation import validate_series_endpoints
+from .patterns import extract_patterns, pattern_summary
 from .placement import board_frame_offset, placement_document, placement_summary
 from .provenance import board_fingerprint, write_json
 from .routing import routing_document

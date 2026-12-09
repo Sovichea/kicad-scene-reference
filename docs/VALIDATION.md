@@ -32,7 +32,7 @@ kicad-reference search outputs/package "Jetson Ethernet"
 
 `python -m pytest -q`:
 
-- 27 tests passed.
+- 31 tests passed, with 3 optional integration tests skipped.
 - Constructed fixtures cover modern and legacy KiCad, ODB++ component/pad/net
   Y-up conversion, local/global transforms, series and decoupling patterns,
   metrics, catalog verification/tamper detection, viewer rendering and parity.
@@ -67,11 +67,11 @@ hashes it and applies the license policy.
 | Extracted patterns | 1,227 |
 | Public catalog boards | 86 |
 | Public catalog patterns | 1,096 |
-| Expanded catalog files / bytes | 441 / 350,575,123 |
-| Compressed package files / bytes | 441 / 16,800,056 |
-| Catalog ID | `6b08f3f0c9eee8ee860ed376a4166d32b609e1d0224723cf63506dbb61aee513` |
-| Package ID | `23b543153342a1899daababeb8791ca9e383296ad88991ecef4c2d99986260fd` |
-| Cached full batch time | 197.09 s |
+| Expanded catalog files / bytes | 441 / 350,575,729 |
+| Compressed package files / bytes | 441 / 16,802,214 |
+| Catalog ID | `365aa9c7ee0b57f2ee235469a60654970f07857cd73aa94334048407bf8bfa85` |
+| Package ID | `a8148e0a3e4d8df7d8370294bb1a0d0899eb8f4d09f3e0a329a7a052ac0b7264` |
+| Cached full batch time | 167.19 s |
 
 Verified boards by manufacturer: Antmicro 53, Olimex 50, Arduino 1.
 By source format: native KiCad 97, Altium 6, Eagle 1. All 104 available
@@ -96,8 +96,9 @@ The public catalog excludes 18 local-only or unknown-license boards. GPL
 boards remain extractable locally but require a separate publication review.
 The compressed package and the expanded catalog both verify against their
 manifests. The verified public package is committed under
-`catalog/v1/expanded-2026-12`, with `catalog/latest.json` pinning the package
-and catalog identifiers.
+`catalog/v1/expanded-2026-12-r2`, with `catalog/latest.json` pinning the
+package and catalog identifiers. This package was regenerated after the
+manufacturing-geometry and series-endpoint validation fix.
 
 ## Initial nine-board checkpoint
 
@@ -217,6 +218,7 @@ The PoC demonstrates the data flow and retrieval workflow. Before expanding to
 
 Do not expand scope solely to increase board count. Conversion fidelity and
 pattern usefulness are the gating measures.
+
 
 
 

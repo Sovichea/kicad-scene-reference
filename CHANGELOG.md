@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.1 - regenerated catalog
+
+- Regenerated the public catalog after the manufacturing-geometry and
+  series-endpoint validation fix.
+- Replaced the committed package with `catalog/v1/expanded-2026-12-r2` and
+  updated `catalog/latest.json`.
+- New package ID: `a8148e0a3e4d8df7d8370294bb1a0d0899eb8f4d09f3e0a329a7a052ac0b7264`.
+- New catalog ID: `365aa9c7ee0b57f2ee235469a60654970f07857cd73aa94334048407bf8bfa85`.
+- All 104 available boards still validate; public catalog remains 86 boards
+  and 1,096 patterns.
+
 ## 0.2.0 - expanded corpus
 
 - Added automated GitHub candidate manifests and a reproducible promotion tool.

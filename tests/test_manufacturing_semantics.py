@@ -1,11 +1,12 @@
 """Regression cases from manufacturing import and series endpoint review."""
 from pathlib import Path
-from kicad_scene_reference.importers.odbpp import _units, _parse_features, _eda_mapping
-from kicad_scene_reference.model import BoardData, PartData, PadData
+
+from kicad_scene_reference.importers.odbpp import _eda_mapping, _parse_features, _units
+from kicad_scene_reference.model import BoardData, PadData, PartData
 from kicad_scene_reference.nets import net_graph
+from kicad_scene_reference.pattern_validation import validate_series_endpoints
 from kicad_scene_reference.patterns import _series_termination
 from kicad_scene_reference.placement import placement_document
-from kicad_scene_reference.pattern_validation import validate_series_endpoints
 
 
 def test_implicit_imperial_and_explicit_metric():

@@ -14,7 +14,7 @@ CATALOG_ROOT = ROOT / "catalog"
 def test_committed_latest_resolves_to_verified_package():
     latest = json.loads((CATALOG_ROOT / "latest.json").read_text(encoding="utf-8"))
     root = resolve_catalog_root(CATALOG_ROOT)
-    assert root == CATALOG_ROOT / "v1" / "expanded-2026-12"
+    assert root == (CATALOG_ROOT / Path(latest["catalog"]).parent).resolve()
     result = verify_package(root)
     assert result["status"] == "verified"
     assert result["package_id"] == latest["package_id"]

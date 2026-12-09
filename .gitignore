@@ -9,5 +9,6 @@ dist/
 outputs/
 cache/
 catalog-generated/
+catalog.zip
 *.review.html
 *.review.png
