@@ -82,14 +82,18 @@ Manufacturer families to prioritize next:
 
 - STMicroelectronics evaluation and discovery boards with published design
   archives.
-- Antmicro open hardware with DDR/BGA and high-speed interfaces.
-- Olimex FPGA and embedded Linux boards.
 - Raspberry Pi HAT and Compute Module carrier designs.
 - BeagleBoard open hardware.
 - Texas Instruments EVM Altium projects.
 - NXP evaluation boards.
 - Espressif reference designs.
-- Arduino, SparkFun and Adafruit Eagle designs with explicit open licenses.
+- SparkFun and Adafruit Eagle designs with explicit open licenses.
+
+GitHub discovery already identified SparkFun and Adafruit Eagle repositories,
+but their machine-readable license metadata is `NOASSERTION` or absent. They
+remain a manual license-review queue and are not silently added as public
+sources. The current public set is therefore intentionally dominated by
+Antmicro, Olimex and Arduino, where the licenses are explicit.
 
 Public availability is not redistribution permission. Record the exact license
 and publication policy before adding a board.
