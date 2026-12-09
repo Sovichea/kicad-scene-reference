@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kicad-scene-reference-latest/1",
+  "title": "Reference catalog discovery document",
+  "type": "object",
+  "required": ["schema", "catalog", "catalog_id", "package_id", "generated", "counts"],
+  "properties": {
+    "schema": {"const": "kicad-scene-reference-latest/1"},
+    "catalog": {"type": "string", "pattern": "^(?!/)(?!.*\\.\\.).+/manifest\\.json$"},
+    "catalog_id": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "package_id": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "generated": {"type": "string"},
+    "counts": {"type": "object"},
+    "license_policy": {"type": "string"}
+  }
+}

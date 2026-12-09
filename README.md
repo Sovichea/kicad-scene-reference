@@ -39,6 +39,31 @@ For each board:
   manufacturer, family, component count, layer count, via technology,
   interfaces and pattern kinds.
 
+## Precompiled catalog
+
+The repository includes the verified public catalog at `catalog/latest.json`:
+86 boards and 1,096 patterns in a 16.8 MB Brotli package. You do not need to
+rerun acquisition or packaging to use it.
+
+```sh
+kicad-reference verify catalog
+kicad-reference search catalog "DDR5 BGA"
+kicad-reference patterns catalog antmicro-ddr5-testbed --kind bga_backside_decoupling
+```
+
+```python
+from kicad_scene_reference.catalog import Catalog
+
+catalog = Catalog("catalog")
+hits = catalog.search("DDR5 BGA", limit=5)
+board = catalog.board("antmicro-ddr5-testbed")
+placement = catalog.placement("antmicro-ddr5-testbed")
+```
+
+The catalog contains derived public reference data only. GPL and
+unknown-license boards remain local and are not included in the package. See
+[`catalog/README.md`](catalog/README.md).
+
 ## Quick start
 
 Prerequisite: a checkout or installed copy of `kicad-scene` that exposes
@@ -125,7 +150,7 @@ See [docs/PROVENANCE-AND-LICENSING.md](docs/PROVENANCE-AND-LICENSING.md).
 - 350.6 MB expanded catalog; 16.8 MB compressed package.
 - ICE40 native-vs-ODB++ parity: 0 origin, rotation, side or pad-net mismatches
   over 341 compared pads; 279 vias on both views.
-- 25 deterministic tests pass; optional integration tests pass for ICE40 and
+- 27 deterministic tests pass; optional integration tests pass for ICE40 and
   Uno when the local source cache is configured.
 
 Measured details, commands and limitations are in
@@ -167,3 +192,4 @@ phase.
 Repository source code is MIT. Extracted board data inherits the upstream
 board license; see each board summary and the attribution file. Do not publish
 restricted vendor data.
+

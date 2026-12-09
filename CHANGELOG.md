@@ -11,6 +11,8 @@
   tracks, 23,232 vias and 1,227 patterns.
 - Built a 350.6 MB expanded catalog and a 16.8 MB compressed package with 441
   files and manifest verification.
+- Committed the verified public package under `catalog/v1/expanded-2026-12`
+  with `catalog/latest.json` discovery and integrity tests.
 - Added explicit batch skipping for blocked, manual and unsupported sources.
 
 ## 0.1.0 - 2026-12-09

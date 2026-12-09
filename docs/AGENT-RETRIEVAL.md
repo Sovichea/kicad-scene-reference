@@ -1,5 +1,6 @@
 # Agent retrieval workflow
 
+The repository includes the verified public package at `catalog/latest.json`.
 The catalog is a directed tree of small files. An agent should retrieve the
 search index, select candidate boards, then fetch only the needed board
 artifacts or pattern kind.
@@ -9,11 +10,11 @@ artifacts or pattern kind.
 ```python
 from kicad_scene_reference.catalog import Catalog
 
-catalog = Catalog("outputs/package")
+catalog = Catalog("catalog")
 hits = catalog.search("STM32 SDRAM 6 layers", limit=10)
-board = catalog.board("st-mb1381b")              # summary only
-patterns = catalog.patterns("st-mb1381b", kind="series_termination")
-metrics = catalog.metrics("st-mb1381b")
+board = catalog.board("antmicro-stm32h7-renode-reference-platform")
+patterns = catalog.patterns(board["id"], kind="series_termination")
+metrics = catalog.metrics(board["id"])
 ```
 
 `Catalog.search` reads only `search.json.br`. `board()` reads one summary
@@ -23,9 +24,9 @@ shard. `patterns()` reads one board's pattern artifact. `placement()` and
 ## CLI
 
 ```sh
-kicad-reference search outputs/package "Jetson Ethernet"
-kicad-reference board outputs/package antmicro-jetson-nano-baseboard
-kicad-reference patterns outputs/package antmicro-jetson-nano-baseboard --kind decoupling
+kicad-reference search catalog "Jetson Ethernet"
+kicad-reference board catalog antmicro-jetson-nano-baseboard
+kicad-reference patterns catalog antmicro-jetson-nano-baseboard --kind decoupling
 ```
 
 ## Choosing a reference

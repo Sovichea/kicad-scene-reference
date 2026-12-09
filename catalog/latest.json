@@ -1,0 +1,14 @@
+{
+  "schema": "kicad-scene-reference-latest/1",
+  "catalog": "v1/expanded-2026-12/manifest.json",
+  "catalog_id": "6b08f3f0c9eee8ee860ed376a4166d32b609e1d0224723cf63506dbb61aee513",
+  "package_id": "23b543153342a1899daababeb8791ca9e383296ad88991ecef4c2d99986260fd",
+  "generated": "2026-12-09",
+  "counts": {
+    "boards": 86,
+    "patterns": 1096,
+    "pattern_kinds": 7,
+    "skipped": 18
+  },
+  "license_policy": "public boards only; GPL and unknown-license boards remain local"
+}

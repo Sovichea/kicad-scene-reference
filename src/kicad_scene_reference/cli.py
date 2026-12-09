@@ -24,6 +24,7 @@ from .catalog import (
     CatalogError,
     build_catalog,
     pack_catalog,
+    resolve_catalog_root,
     verify_catalog,
     verify_package,
 )
@@ -246,12 +247,13 @@ def command_pack(args) -> int:
 
 
 def command_verify(args) -> int:
-    manifest = read_json(Path(args.directory) / "manifest.json")
+    root = resolve_catalog_root(args.directory)
+    manifest = read_json(root / "manifest.json")
     schema = manifest.get("schema")
     if schema == "kicad-scene-reference-package/1":
-        _print(verify_package(args.directory, args.original))
+        _print(verify_package(root, args.original))
     else:
-        _print(verify_catalog(args.directory))
+        _print(verify_catalog(root))
     return 0
 
 

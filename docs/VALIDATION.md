@@ -32,7 +32,7 @@ kicad-reference search outputs/package "Jetson Ethernet"
 
 `python -m pytest -q`:
 
-- 25 tests passed.
+- 27 tests passed.
 - Constructed fixtures cover modern and legacy KiCad, ODB++ component/pad/net
   Y-up conversion, local/global transforms, series and decoupling patterns,
   metrics, catalog verification/tamper detection, viewer rendering and parity.
@@ -95,7 +95,9 @@ Public catalog pattern distribution:
 The public catalog excludes 18 local-only or unknown-license boards. GPL
 boards remain extractable locally but require a separate publication review.
 The compressed package and the expanded catalog both verify against their
-manifests.
+manifests. The verified public package is committed under
+`catalog/v1/expanded-2026-12`, with `catalog/latest.json` pinning the package
+and catalog identifiers.
 
 ## Initial nine-board checkpoint
 
@@ -215,6 +217,7 @@ The PoC demonstrates the data flow and retrieval workflow. Before expanding to
 
 Do not expand scope solely to increase board count. Conversion fidelity and
 pattern usefulness are the gating measures.
+
 
 
 

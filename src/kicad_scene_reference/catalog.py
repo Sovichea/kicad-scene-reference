@@ -21,10 +21,46 @@ from .provenance import (
 
 MAX_UNCOMPRESSED = 256 * 1024 * 1024
 DEFAULT_QUALITY = 6
+LATEST_SCHEMA = "kicad-scene-reference-latest/1"
 
 
 class CatalogError(ValueError):
     pass
+
+
+def resolve_catalog_root(source: str | Path) -> Path:
+    """Resolve a package directory, a ``latest.json`` file or a catalog root."""
+    root = Path(source).resolve()
+    if root.is_file():
+        if root.name != "latest.json":
+            raise CatalogError("catalog source file must be latest.json")
+        base = root.parent
+        latest_path = root
+    else:
+        base = root
+        latest_path = root / "latest.json"
+    if (base / "manifest.json").exists():
+        return base
+    if not latest_path.exists() and (base / "catalog" / "latest.json").exists():
+        base = base / "catalog"
+        latest_path = base / "latest.json"
+    if not latest_path.exists():
+        raise CatalogError("catalog manifest or latest.json not found")
+    latest = read_json(latest_path)
+    if latest.get("schema") != LATEST_SCHEMA:
+        raise CatalogError("unsupported latest catalog schema")
+    rel = str(latest.get("catalog", ""))
+    if not rel.endswith("/manifest.json") or rel.startswith("/") or ".." in Path(rel).parts or "\\" in rel:
+        raise CatalogError("invalid catalog path in latest.json")
+    target = (base / rel).resolve()
+    if not target.is_relative_to(base) or not target.is_file():
+        raise CatalogError("latest catalog target is missing or unsafe")
+    manifest = read_json(target)
+    if latest.get("package_id") and manifest.get("package_id") != latest["package_id"]:
+        raise CatalogError("latest.json package_id does not match manifest")
+    if latest.get("catalog_id") and manifest.get("catalog_id") != latest["catalog_id"]:
+        raise CatalogError("latest.json catalog_id does not match manifest")
+    return target.parent
 
 
 def _descriptor(path: str, data: bytes) -> dict:
@@ -211,7 +247,7 @@ def _read_descriptor(root: Path, descriptor: dict) -> bytes:
 
 
 def verify_catalog(catalog_dir: str | Path) -> dict:
-    root = Path(catalog_dir)
+    root = resolve_catalog_root(catalog_dir)
     manifest = read_json(root / "manifest.json")
     if manifest.get("schema") != CATALOG_SCHEMA:
         raise CatalogError(f"unsupported catalog schema {manifest.get('schema')!r}")
@@ -335,7 +371,7 @@ class Catalog:
     """Lazy reader for an unpacked catalog or a compressed package directory."""
 
     def __init__(self, source: str | Path, *, max_cache: int = 8):
-        self.root = Path(source)
+        self.root = resolve_catalog_root(source)
         self.max_cache = max_cache
         self.cache: OrderedDict[str, dict] = OrderedDict()
         if (self.root / "manifest.json").exists():
