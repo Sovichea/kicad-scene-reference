@@ -37,7 +37,7 @@ def _interface_families(board: BoardData, graph: dict) -> list[str]:
     families = []
     checks = (
         ("USB", ("USB", "D+", "D-", "VBUS"), ()),
-        ("Ethernet", ("ETH", "MDI", "PHY", "RJ45", "MAGNETIC"), ("ETHERNET",)),
+        ("Ethernet", ("ETH", "MDI", "PHY", "RGMII", "SGMII", "GBE", "RJ45", "MAGNETIC"), ("ETHERNET",)),
         ("SDRAM", ("SDRAM", "DDR", "DQ", "DQS"), ()),
         ("QSPI", ("QSPI", "QUADSPI", "QSPI_"), ()),
         ("CAN", ("CANH", "CANL", "CAN_"), ()),
