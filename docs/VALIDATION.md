@@ -107,9 +107,9 @@ The constructed ODB++ fixture also verifies:
 | Cached batch time | 20.11 s |
 | Boards | 9 |
 | Expanded catalog files | 54 |
-| Expanded bytes | 36,747,948 |
+| Expanded bytes | 36,747,928 |
 | Compressed package files | 54 |
-| Compressed package bytes | 2,176,053 |
+| Compressed package bytes | 2,175,993 |
 | Compression | Brotli quality 6, independent streams |
 | Catalog verification | pass |
 | Package verification against original | pass |
@@ -173,6 +173,7 @@ The PoC demonstrates the data flow and retrieval workflow. Before expanding to
 
 Do not expand scope solely to increase board count. Conversion fidelity and
 pattern usefulness are the gating measures.
+
 
 
 
